@@ -1,0 +1,7 @@
+# Verification override: separate project/volume, same runtime controls.
+services:
+  app:
+    image: ixtli:s3-clean
+    ports: !override ["127.0.0.1:8081:8080"]
+  worker:
+    image: ixtli:s3-clean

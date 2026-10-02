@@ -1,0 +1,69 @@
+{
+  "executed_at_utc": "2026-10-01T03:25:36.485841+00:00",
+  "engine": "29.6.2",
+  "compose": "5.3.1",
+  "project": "ixtli-s3-clean",
+  "base_url": "http://127.0.0.1:8081",
+  "empty_initial_database": true,
+  "frontend_assets_served": [
+    "/assets/index-D6hKcGce.js",
+    "/assets/index-B2veGONo.css"
+  ],
+  "authorization": {
+    "id": "df4739e4-cd0f-4934-9cf3-7199678b23ea",
+    "approval_id": "e9ebf282-29ba-4cdd-82d6-10e9658174ca",
+    "asset": "demo.example.test",
+    "expires_at": 1790828728.2797294,
+    "config_hash": "0bdfd35652cb2fe53c10a4d6ae68325ed08173252dcb93e0fb89a63cc5b58f36"
+  },
+  "health": {
+    "status": "ok",
+    "database": "ok",
+    "worker": true,
+    "scope": "synthetic-only",
+    "mode": "PASSIVE_PROD",
+    "config_hash": "0bdfd35652cb2fe53c10a4d6ae68325ed08173252dcb93e0fb89a63cc5b58f36"
+  },
+  "denied": {
+    "detail": "Falta autorización explícita"
+  },
+  "job": {
+    "id": "9edb1df7-94d8-4ff8-a997-c926adaea2c1",
+    "authorization_id": "df4739e4-cd0f-4934-9cf3-7199678b23ea",
+    "asset": "demo.example.test",
+    "operation": "fixture_certificate",
+    "mode": "PASSIVE_PROD",
+    "config_hash": "0bdfd35652cb2fe53c10a4d6ae68325ed08173252dcb93e0fb89a63cc5b58f36",
+    "state": "COMPLETED",
+    "created_at": 1790825128.29333,
+    "lease_until": null,
+    "attempts": 1,
+    "result": "{\"asset\": \"demo.example.test\", \"source\": \"synthetic-fixture-v1\", \"observed_at\": \"2026-09-01T00:00:00Z\", \"finding\": \"Certificado sint\\u00e9tico pr\\u00f3ximo a expirar\", \"synthetic\": true}"
+  },
+  "events": [
+    {
+      "id": 5,
+      "job_id": "9edb1df7-94d8-4ff8-a997-c926adaea2c1",
+      "created_at": 1790825128.7707202,
+      "kind": "COMPLETED",
+      "message": "Evidencia sintética persistida"
+    },
+    {
+      "id": 4,
+      "job_id": "9edb1df7-94d8-4ff8-a997-c926adaea2c1",
+      "created_at": 1790825128.7637236,
+      "kind": "CLAIMED",
+      "message": "Worker reclamó exclusivamente el trabajo"
+    },
+    {
+      "id": 3,
+      "job_id": "9edb1df7-94d8-4ff8-a997-c926adaea2c1",
+      "created_at": 1790825128.2933724,
+      "kind": "QUEUED",
+      "message": "Trabajo sintético preparado"
+    }
+  ],
+  "worker_network_probe": "ENETUNREACH",
+  "stop_start_persistence": "PASS",
+  "runtime_controls": "10001:10001 none true [\"ALL\"] [\"no-new-privileges:true\"]"
+}

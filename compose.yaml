@@ -1,0 +1,49 @@
+name: ixtli
+x-runtime: &runtime
+  image: ixtli:dev
+  build:
+    context: .
+    target: runtime
+  restart: unless-stopped
+  user: "10001:10001"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:rw,noexec,nosuid,size=64m"]
+  pids_limit: 128
+  mem_limit: 512m
+  cpus: 1.0
+  environment:
+    IXTLI_DATABASE_PATH: /data/ixtli.sqlite3
+    IXTLI_HMAC_KEY_FILE: /run/secrets/evidence_hmac
+  secrets: [evidence_hmac]
+  volumes: ["data:/data"]
+services:
+  app:
+    <<: *runtime
+    security_opt: ['no-new-privileges:true', 'seccomp=./security/seccomp-app.json']
+    ports: ["127.0.0.1:8080:8080"]
+    networks: [local]
+    healthcheck:
+      test: ['CMD', 'python', '-c', "import sqlite3; sqlite3.connect('/data/ixtli.sqlite3').execute('SELECT 1')"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 10s
+  worker:
+    <<: *runtime
+    command: ["python", "-m", "ixtli.worker"]
+    network_mode: none
+    healthcheck:
+      test: ["CMD", "python", "-c", "import pathlib,time; assert time.time()-pathlib.Path('/tmp/ixtli-worker-heartbeat').stat().st_mtime<10"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 10s
+volumes:
+  data:
+networks:
+  local: {}
+secrets:
+  evidence_hmac:
+    file: ./runtime/evidence-hmac.key

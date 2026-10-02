@@ -1,0 +1,82 @@
+"""Restricted synthetic evidence contract. No raw-response persistence."""
+import hashlib
+import hmac
+import json
+import os
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+from time import time
+
+POLICY = "synthetic-allowlist-v1"
+SENSITIVE = re.compile(r"(?i)(?:password|passwd|secret|token|api[_-]?key|authorization)\s*[:=]\s*[^\s,;]+|(?:AKIA[A-Z0-9]{16})|(?:gh[pousr]_[A-Za-z0-9_]+)|-----BEGIN[\s\S]*?PRIVATE KEY-----[\s\S]*?-----END[\s\S]*?PRIVATE KEY-----")
+
+def redact(text):
+    return SENSITIVE.sub("[REDACTED]", str(text))
+
+def key():
+    path = os.environ.get("IXTLI_HMAC_KEY_FILE")
+    if not path:
+        raise ValueError("Clave HMAC no configurada")
+    value = Path(path).read_bytes()
+    if len(value) < 32:
+        raise ValueError("Clave HMAC inválida")
+    return value
+
+def normalize(raw, job, now=None):
+    now = time() if now is None else now
+    # Only known fixtures are supported: unknown text/fields are never stored.
+    if raw.get("synthetic") is not True or raw.get("asset") != job["asset"]:
+        raise ValueError("Evidencia fuera del contrato sintético")
+    if raw.get("source") not in ("synthetic-fixture-v1", "isolated-lab-v1", "owned-asset-export-v1", "owned-ct-export-v1"):
+        raise ValueError("Fuente no permitida")
+    observed = raw.get("observed_at")
+    dt = datetime.fromisoformat(observed.replace("Z", "+00:00"))
+    if dt.tzinfo is None or dt.timestamp() > now:
+        raise ValueError("Fecha de observación inválida")
+    days = int(os.environ.get("IXTLI_SYNTHETIC_RETENTION_DAYS", "7"))
+    if not 1 <= days <= 30:
+        raise ValueError("Retención sintética inválida")
+    clean = {"asset": job["asset"], "mode": job["mode"], "capability": "certificates",
+             "source": raw["source"], "observed_at": observed,
+             "ingested_at": datetime.fromtimestamp(now, timezone.utc).isoformat(),
+             "provenance": "owned-synthetic-fixture", "synthetic": True,
+             "redaction_policy": POLICY, "finding": "Señal sintética de certificado",
+             "validity": "STALE" if now-dt.timestamp() > 86400*7 else "CURRENT"}
+    if raw['source'] in ('owned-asset-export-v1','owned-ct-export-v1'):
+        from .adapters import Result
+        result = Result.model_validate(raw.get('adapter_result'))
+        # Canonical dates, never retain arbitrary strings inside metadata fields.
+        from .adapters import timestamp
+        result.observation_dates=[datetime.fromtimestamp(timestamp(v),timezone.utc).isoformat() for v in result.observation_dates]
+        result.certificate_expiries=[datetime.fromtimestamp(timestamp(v),timezone.utc).isoformat() for v in result.certificate_expiries]
+        if any(a != job['asset'] for a in result.matched_assets):
+            raise ValueError('Resultado amplía el alcance')
+        expected = {'asset_discovery':('owned-asset-export-v1','asset_correlation'),
+                    'certificate_evidence':('owned-ct-export-v1','certificates_ct')}
+        if expected.get(job.get('operation')) != (raw['source'],result.capability):
+            raise ValueError('Procedencia no corresponde al adaptador')
+        clean['capability']=result.capability
+        clean['adapter_result']=result.model_dump()
+        digest=raw.get('dataset_digest','')
+        if not re.fullmatch('[0-9a-f]{64}',digest):
+            raise ValueError('Huella de dataset inválida')
+        clean['dataset_digest']=digest
+        clean['finding']={'FOUND':'Señal sintética corroborada o histórica',
+                          'NO_SIGNAL':'Sin señal en el conjunto sintético disponible',
+                          'UNKNOWN':'Datos insuficientes, antiguos o contradictorios'}[result.status]
+    # Deduplicate only within the same scope/mode/source, excluding ingest time.
+    canonical = {k:v for k,v in clean.items() if k not in ("ingested_at", "validity")}
+    key_material = key()
+    clean["dedup_hmac"] = hmac.new(key_material, json.dumps(canonical, sort_keys=True).encode(), hashlib.sha256).hexdigest()
+    clean["hmac_key_id"] = hashlib.sha256(key_material).hexdigest()[:16]
+    clean["expires_at"] = now + days*86400
+    return clean
+
+def purge(db, now=None):
+    now = time() if now is None else now
+    rows = db.execute("SELECT job_id FROM evidence WHERE expires_at <= ?", (now,)).fetchall()
+    for row in rows:
+        db.execute("UPDATE jobs SET result=NULL WHERE id=?", (row[0],))
+        db.execute("DELETE FROM evidence WHERE job_id=?", (row[0],))
+    return len(rows)

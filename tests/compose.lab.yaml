@@ -1,0 +1,24 @@
+# Owned synthetic lab ONLY. No TCP/IP network, DNS, proxy or target credentials.
+services:
+  app:
+    environment:
+      IXTLI_LAB_ENABLED: '1'
+  worker:
+    environment:
+      IXTLI_LAB_ENABLED: '1'
+    volumes:
+      - lab:/lab
+  lab-fixture:
+    image: ixtli:dev
+    user: '10001:10001'
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    network_mode: none
+    command: ['python', '-m', 'ixtli.lab']
+    volumes: ['lab:/lab']
+    pids_limit: 32
+    mem_limit: 128m
+    cpus: 0.25
+volumes:
+  lab:

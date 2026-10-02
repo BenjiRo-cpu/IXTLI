@@ -1,0 +1,3 @@
+NAME             IMAGE       COMMAND                  SERVICE   CREATED          STATUS                   PORTS
+ixtli-app-1      ixtli:dev   "python -m uvicorn i…"   app       17 seconds ago   Up 7 seconds (healthy)   127.0.0.1:8080->8080/tcp
+ixtli-worker-1   ixtli:dev   "python -m ixtli.wor…"   worker    17 seconds ago   Up 7 seconds (healthy)   

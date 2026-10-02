@@ -1,0 +1,72 @@
+{
+  "executed_at_utc": "2026-10-01T04:04:54.343210+00:00",
+  "engine": "29.6.2",
+  "compose": "5.3.1",
+  "project": "ixtli",
+  "base_url": "http://127.0.0.1:8080",
+  "empty_initial_database": false,
+  "frontend_assets_served": [
+    "/assets/index-u8dI22C_.js",
+    "/assets/index-B2veGONo.css"
+  ],
+  "authorization": {
+    "id": "09911ac5-342a-4dc0-8bd2-e984b7384c57",
+    "approval_id": "00ad25fc-982b-449a-a338-067418647017",
+    "asset": "demo.example.test",
+    "mode": "PASSIVE_PROD",
+    "expires_at": 1790831085.6972628,
+    "config_hash": "0bdfd35652cb2fe53c10a4d6ae68325ed08173252dcb93e0fb89a63cc5b58f36"
+  },
+  "health": {
+    "status": "ok",
+    "database": "ok",
+    "worker": true,
+    "scope": "synthetic-only",
+    "mode": "PASSIVE_PROD",
+    "config_hash": "0bdfd35652cb2fe53c10a4d6ae68325ed08173252dcb93e0fb89a63cc5b58f36",
+    "laboratory_enabled": false,
+    "evidence_policy": "synthetic-allowlist-v1"
+  },
+  "denied": {
+    "detail": "Falta autorización explícita"
+  },
+  "job": {
+    "id": "a8f3bd44-e97b-4b95-a9e0-8e877a713fbe",
+    "authorization_id": "09911ac5-342a-4dc0-8bd2-e984b7384c57",
+    "asset": "demo.example.test",
+    "operation": "fixture_certificate",
+    "mode": "PASSIVE_PROD",
+    "config_hash": "0bdfd35652cb2fe53c10a4d6ae68325ed08173252dcb93e0fb89a63cc5b58f36",
+    "state": "COMPLETED",
+    "created_at": 1790827485.7095299,
+    "lease_until": null,
+    "attempts": 1,
+    "result": "{\"asset\": \"demo.example.test\", \"mode\": \"PASSIVE_PROD\", \"capability\": \"certificates\", \"source\": \"synthetic-fixture-v1\", \"observed_at\": \"2026-09-01T00:00:00Z\", \"ingested_at\": \"2026-10-01T04:04:46.592222+00:00\", \"provenance\": \"owned-synthetic-fixture\", \"synthetic\": true, \"redaction_policy\": \"synthetic-allowlist-v1\", \"finding\": \"Se\\u00f1al sint\\u00e9tica de certificado\", \"validity\": \"STALE\", \"dedup_hmac\": \"30e011e461a93cd8f79721a204e2b8c1ea98e4e127a76b1bdd39779488fdcaf9\", \"hmac_key_id\": \"7a94d1d02f67b659\", \"expires_at\": 1791432286.5922222, \"duplicate_of\": null}"
+  },
+  "events": [
+    {
+      "id": 29,
+      "job_id": "a8f3bd44-e97b-4b95-a9e0-8e877a713fbe",
+      "created_at": 1790827486.595863,
+      "kind": "COMPLETED",
+      "message": "Evidencia sintética persistida"
+    },
+    {
+      "id": 28,
+      "job_id": "a8f3bd44-e97b-4b95-a9e0-8e877a713fbe",
+      "created_at": 1790827486.562009,
+      "kind": "CLAIMED",
+      "message": "Worker reclamó exclusivamente el trabajo"
+    },
+    {
+      "id": 27,
+      "job_id": "a8f3bd44-e97b-4b95-a9e0-8e877a713fbe",
+      "created_at": 1790827485.709575,
+      "kind": "QUEUED",
+      "message": "Trabajo sintético preparado"
+    }
+  ],
+  "worker_network_probe": "ENETUNREACH",
+  "stop_start_persistence": "PASS",
+  "runtime_controls": "10001:10001 none true [\"ALL\"] [\"no-new-privileges:true\"]"
+}
