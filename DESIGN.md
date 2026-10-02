@@ -44,7 +44,7 @@ components:
 
 Dirección visual aprobada por Javier el 2 de octubre de 2026: interfaz oscura, limpia, con fracturas sutiles de obsidiana y acentos amatista. Identidad mexica contemporánea mediante lettering y geometría escalonada, con la tarea como protagonista.
 
-La referencia implementada es la maqueta académica una maqueta académica local, conservada fuera del repositorio, disponible localmente en el puerto 8092 mientras el servidor está activo. El diseño se integró en frontend/src/main.tsx y frontend/src/style.css. La aplicación local del puerto 8080 usa la API y el worker reales; la maqueta del puerto 8092 sigue siendo una simulación.
+La referencia implementada es una maqueta académica local, conservada fuera del repositorio, disponible localmente en el puerto 8092 mientras el servidor está activo. El diseño se integró en frontend/src/main.tsx y frontend/src/style.css. La aplicación local del puerto 8080 usa la API y el worker reales; la maqueta del puerto 8092 sigue siendo una simulación.
 
 **Regla de verdad funcional.** Los controles visibles corresponden a capacidades implementadas. El MVP usa datos sintéticos; los resultados de la maqueta son simulaciones explícitas. La apariencia no acredita aislamiento, cifrado, aprobación ni resultados.
 
