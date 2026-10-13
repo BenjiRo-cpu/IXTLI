@@ -41,3 +41,29 @@ LAB se probó temporalmente en 8080 porque la protección de origen existente re
 
 Capturas locales, excluidas de Git: `.impeccable/review/ui-final-desktop-dark.png`, `ui-final-desktop-light.png`, `ui-final-mobile-dark.png` y `ui-final-mobile-light.png`. La revisión fue manual; no implica conformidad WCAG completa.
 
+
+
+## Auditoría de lenguaje — 12 de octubre de 2026
+
+Incremento frontend 0.5; lectura de las cinco secciones, código y navegación real en 8080. No se ejecutó detector Impeccable; motor local no instalado. Se aplicaron manualmente Impeccable/clarify y Emil. Sin cambios de backend, API, permisos, base ni dependencias. No se asigna puntuación WCAG global.
+
+| Prioridad | Before | After | Why |
+| --- | --- | --- | --- |
+| P1 | Estados ingleses y UUID como información principal | Estados españoles e identificadores en Vista técnica | Comprensión sin interpretar códigos |
+| P1 | Trabajos/Evidencia casi idénticos | Seguimiento en Mis evaluaciones y explicación por evaluación en Resultados | Funciones diferenciadas |
+| P1 | SPF/DMARC/RSA/políticas sin contexto | Razones cotidianas, valores originales separados | Evitar conclusiones exageradas |
+| P1 | Error: seguido de texto interno | Mensaje de problema y recuperación; detalle en vista técnica | Recuperación comprensible |
+| P2 | COMPLETED sin resultado visible | Se explica que ya no está disponible sin inventar causa | Compatibilidad con registros anteriores |
+| P2 | API/worker/SQLite y opciones de fixtures dominaban el recorrido | Estado general y opciones secundarias | Reducir carga cognitiva |
+
+Primera ronda: desktop claro y móvil 390 px. Hallazgos: acceso técnico demasiado prominente y explicación global repetida cuando existe detalle. Corregidos en un lote: botón transparente y eliminación de la repetición. Segunda ronda: desktop oscuro/claro, móvil, ampliación CSS 200 % y detalle de correo. Sin desbordamiento observado. Usuario confirmó «Así está claro; conservarlo» durante la ronda conjunta.
+
+Resultados: 8 pruebas de presentación + 7 de renderizado SSR con Node/TypeScript/React existentes; 113 pytest Windows y las mismas 113 Linux sin red. Compilación TypeScript local y TypeScript/Vite en Docker aprobadas. Cuatro revisiones positivas iniciadas desde el formulario y finalizadas; actor conservado y consentimiento retirado al ejecutar/cambiar selección. Apertura de opciones y cambio de apariencia conservaron consentimiento; teclado Enter/flechas/Escape y retorno de foco comprobaron selectores y vista técnica.
+
+LAB: prueba de formulario con respuesta health de prueba interceptada solo en la pestaña; no se ejecutó ni habilitó laboratorio en el servidor principal. Con un consentimiento la acción seguía deshabilitada; con ambos quedó habilitada; volver a modo pasivo retiró consentimientos. Intercepción eliminada al terminar. El auxiliar de 8082 estuvo saludable, pero el módulo frontend fue bloqueado por la lista de orígenes existente, limitada a 8080; no se cambió esa política. Pruebas backend existentes cubren LAB_VERIFY. Auxiliar detenido sin borrar volúmenes.
+
+Movimiento: nodo SVG conservó nodeId durante varios ciclos de polling; reducido ocultó el reflejo y devolvió animation:none en la sección. La selección se conservó al volver de Vista técnica. Zoom comprobado con CSS zoom:2 temporal, retirado después; no equivale a prueba manual del zoom nativo de todos los navegadores. Viewport y preferencias de emulación restaurados. No lector de pantalla físico ni toque real. Cancelación y error se comprueban en suite backend y presentación/SSR; no se declara cancelación interactiva nueva.
+
+Contraste nominal de tokens de texto frente a superficies extremas: oscuro secundario 7.02:1 y principal 14.88:1; claro secundario 5.63:1 y principal 13.81:1. Son valores calculados, no una certificación de todos los fondos vectoriales o controles.
+
+Ver detalle y reproducción en LENGUAJE_CLARO.md. Capturas en docs/evidence/ui-lenguaje-*.jpg. Avisos: Vite local no pudo resolver el binario opcional Rollup de Windows; build Docker pasó. Primer pytest dentro del sandbox se bloqueó y se detuvo; corrida con permisos adecuados aprobó. Advertencia httpx/Starlette y cache pytest de solo lectura en Linux no impidieron aprobación.

@@ -112,6 +112,7 @@ summary{min-height:44px;display:list-item;align-content:center;cursor:pointer;co
 summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
 .section-actions,.job-heading,.row-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .section-actions{margin-bottom:20px}.section-actions h1{margin:0}.job-heading h2{font:600 17px/1.5 'Segoe UI',sans-serif;margin:0;max-width:65ch}
+.section-actions .quiet-button{background:transparent;font-weight:400}
 .row-actions{justify-content:flex-start;margin-top:18px}.resource-name{color:var(--foreground);font-size:17px;overflow-wrap:anywhere}
 .friendly-result{margin-top:30px;padding-top:24px;border-top:1px solid var(--separator)}
 .result-conclusion{font-size:20px;line-height:1.5;color:var(--foreground);font-weight:600;max-width:60ch}

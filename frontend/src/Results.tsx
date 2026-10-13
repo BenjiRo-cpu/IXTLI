@@ -10,7 +10,7 @@ export function FriendlyResult({job}:{job:Job}){
     <div className="job-heading"><h2>{capabilityName(job.operation??'')}</h2><span className="tag">{stateName(job.state)}</span></div>
     <p className="resource-name">{job.asset||text(parsed.envelope?.asset)||'Recurso no disponible'}</p>
     <p className="result-conclusion" role="status" aria-live="polite">{resultSummary(job)}</p>
-    {parsed.adapter&&<p>{reasonDescription(text(parsed.adapter.reason))}</p>}
+    {parsed.adapter&&(!Array.isArray(rows)||rows.length===0)&&<p>{reasonDescription(text(parsed.adapter.reason))}</p>}
     <dl className="result-dates"><div><dt>Inicio de la evaluación</dt><dd>{formatDate(job.created_at)}</dd></div>{parsed.envelope&&<div><dt>Información del ejemplo</dt><dd>{formatDate(parsed.envelope.observed_at)}</dd></div>}</dl>
     {details&&<p>{coverageName(text(details.coverage))}</p>}
     {Array.isArray(rows)&&rows.length>0&&<ul className="friendly-checks">{rows.map((value,index)=>{const row=asRecord(value)!;return <li key={index}>
