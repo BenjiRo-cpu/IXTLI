@@ -94,7 +94,7 @@ class MailObservation(Strict):
         return self
 
 class Snapshot(Strict):
-    synthetic: Literal[True] = True
+    synthetic: Literal[True]
     asset: str = Field(max_length=253)
     exported_at: str
     as_of: str
@@ -112,7 +112,7 @@ class Snapshot(Strict):
         return self
 
 class MailDataset(Snapshot):
-    source: Literal['owned-mail-export-v1'] = 'owned-mail-export-v1'
+    source: Literal['owned-mail-export-v1']
     known_selectors: list[str] = Field(default_factory=list, max_length=5)
     observations: list[MailObservation] = Field(default_factory=list, max_length=20)
 
@@ -140,7 +140,7 @@ class ServiceObservation(Strict):
         return canonical_date(value)
 
 class ServicesDataset(Snapshot):
-    source: Literal['owned-services-export-v1'] = 'owned-services-export-v1'
+    source: Literal['owned-services-export-v1']
     observations: list[ServiceObservation] = Field(default_factory=list, max_length=20)
 
 def aggregate(statuses, complete):

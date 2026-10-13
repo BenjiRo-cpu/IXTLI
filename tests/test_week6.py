@@ -255,7 +255,7 @@ def test_hmac_dedupe_retention_and_sanitization(client,op):
         assert all(r[0] is None for r in db.execute('SELECT result FROM jobs'))
 
 def test_no_network_or_subprocess_imports():
-    root=Path(__file__).resolve().parents[1]/'backend/src/ixtli'
+    root=Path(adapters.__file__).resolve().parent
     for filename in ('email_posture.py','indexed_services.py','passive_contracts.py','week6_fixtures.py'):
         tree=ast.parse((root/filename).read_text())
         modules=[n.module for n in ast.walk(tree) if isinstance(n,ast.ImportFrom)]
