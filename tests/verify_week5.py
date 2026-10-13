@@ -1,4 +1,5 @@
 """End-to-end passive fixtures only; requires local ixtli Compose group."""
+import argparse
 import json
 import time
 from datetime import datetime,timezone
@@ -22,6 +23,10 @@ def api(path,body=None,status=200):
         return json.load(e)
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,default=ROOT/'docs/evidence/semana-5-integration.json',
+                        help='Evidence file; use a dated path to preserve earlier verification.')
+    args=parser.parse_args()
     a=api('authorizations',{'actor':'Synthetic S5 evaluator','accepted':True},201)['id']
     rows=[]
     for op in ('asset_discovery','certificate_evidence'):
@@ -51,7 +56,7 @@ def main():
     record={'executed_at_utc':datetime.now(timezone.utc).isoformat(),'scenarios':rows,
             'scope_inheritance_denied':True,'network_probes':probes,'stop_start_persistence':'PASS',
             'provider':'owned synthetic exports, zero paid/external calls','real_assets_contacted':False}
-    (ROOT/'docs/evidence/semana-5-integration.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')
+    args.output.write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')
     print('PASS: F01-F06, normalized provenance, scope isolation, kernel egress blocks, persistence')
 
 if __name__=='__main__':main()

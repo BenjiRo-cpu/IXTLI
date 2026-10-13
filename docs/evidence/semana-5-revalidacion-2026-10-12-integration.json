@@ -1,0 +1,148 @@
+{
+  "executed_at_utc": "2026-10-13T03:05:49.715882+00:00",
+  "scenarios": [
+    {
+      "operation": "asset_discovery",
+      "scenario": "positive",
+      "id": "741a3968-c7ee-4367-aacf-3f7e3907dc31",
+      "expected": "FOUND",
+      "observed": {
+        "capability": "asset_correlation",
+        "status": "FOUND",
+        "reason": "CORROBORATED",
+        "matched_assets": [
+          "demo.example.test"
+        ],
+        "rejected_out_of_scope": 1,
+        "current_posture": "UNKNOWN",
+        "observation_count": 1,
+        "observation_dates": [
+          "2026-09-30T18:00:00+00:00"
+        ],
+        "certificate_expiries": []
+      },
+      "dataset_digest": "c0f4a71b12f8c53210f870717cac2ac2ecb9d0ed611246656df98ddd09b16f2d"
+    },
+    {
+      "operation": "asset_discovery",
+      "scenario": "negative",
+      "id": "97a5dc9d-5a30-4105-86af-b10f71c775d9",
+      "expected": "NO_SIGNAL",
+      "observed": {
+        "capability": "asset_correlation",
+        "status": "NO_SIGNAL",
+        "reason": "NO_CORROBORATION",
+        "matched_assets": [],
+        "rejected_out_of_scope": 1,
+        "current_posture": "UNKNOWN",
+        "observation_count": 1,
+        "observation_dates": [
+          "2026-09-30T18:00:00+00:00"
+        ],
+        "certificate_expiries": []
+      },
+      "dataset_digest": "0f304eed84638929e6592beb1d8e1eadc56bdd7f9471bdef52cf5805ffb8f321"
+    },
+    {
+      "operation": "asset_discovery",
+      "scenario": "ambiguous",
+      "id": "bc504542-b1ff-4e8e-8d13-80d3c382e24f",
+      "expected": "UNKNOWN",
+      "observed": {
+        "capability": "asset_correlation",
+        "status": "UNKNOWN",
+        "reason": "STALE_OR_CONFLICT",
+        "matched_assets": [],
+        "rejected_out_of_scope": 1,
+        "current_posture": "UNKNOWN",
+        "observation_count": 2,
+        "observation_dates": [
+          "2026-01-01T00:00:00+00:00",
+          "2026-09-30T18:00:00+00:00"
+        ],
+        "certificate_expiries": []
+      },
+      "dataset_digest": "317c8ac5f47892d83135b573a4ebd3371e36e569c41d7f30b39fd399e3543592"
+    },
+    {
+      "operation": "certificate_evidence",
+      "scenario": "positive",
+      "id": "029a6d4e-a941-4f63-863c-f9f6d1e907dd",
+      "expected": "FOUND",
+      "observed": {
+        "capability": "certificates_ct",
+        "status": "FOUND",
+        "reason": "HISTORICAL_EXPIRY",
+        "matched_assets": [
+          "demo.example.test"
+        ],
+        "rejected_out_of_scope": 0,
+        "current_posture": "UNKNOWN",
+        "observation_count": 1,
+        "observation_dates": [
+          "2026-09-30T18:00:00+00:00"
+        ],
+        "certificate_expiries": [
+          "2026-09-01T00:00:00+00:00"
+        ]
+      },
+      "dataset_digest": "baa9e35644fe1d2779a3e654e009973e69443a535a61d2324ea44eb346479db6"
+    },
+    {
+      "operation": "certificate_evidence",
+      "scenario": "negative",
+      "id": "8dd51dd5-450a-40b3-a7de-3332d30b195b",
+      "expected": "NO_SIGNAL",
+      "observed": {
+        "capability": "certificates_ct",
+        "status": "NO_SIGNAL",
+        "reason": "NO_HISTORICAL_SIGNAL",
+        "matched_assets": [
+          "demo.example.test"
+        ],
+        "rejected_out_of_scope": 0,
+        "current_posture": "UNKNOWN",
+        "observation_count": 1,
+        "observation_dates": [
+          "2026-09-30T18:00:00+00:00"
+        ],
+        "certificate_expiries": [
+          "2027-01-01T00:00:00+00:00"
+        ]
+      },
+      "dataset_digest": "0613efbcd547ec951c28091e727439139aba6d9fad1d507badf8d07a9c2662d7"
+    },
+    {
+      "operation": "certificate_evidence",
+      "scenario": "ambiguous",
+      "id": "b08c85b3-0eaf-41a9-a29c-1407905652a9",
+      "expected": "UNKNOWN",
+      "observed": {
+        "capability": "certificates_ct",
+        "status": "UNKNOWN",
+        "reason": "STALE_OR_CONFLICT",
+        "matched_assets": [
+          "demo.example.test"
+        ],
+        "rejected_out_of_scope": 0,
+        "current_posture": "UNKNOWN",
+        "observation_count": 1,
+        "observation_dates": [
+          "2026-01-01T00:00:00+00:00"
+        ],
+        "certificate_expiries": [
+          "2027-01-01T00:00:00+00:00"
+        ]
+      },
+      "dataset_digest": "b07d4464f0326be163d8b56fc5c1b9c308c265a669702f8eb1ce9bf18bfae932"
+    }
+  ],
+  "scope_inheritance_denied": true,
+  "network_probes": {
+    "app": "DENIED",
+    "worker": "DENIED"
+  },
+  "stop_start_persistence": "PASS",
+  "provider": "owned synthetic exports, zero paid/external calls",
+  "real_assets_contacted": false
+}

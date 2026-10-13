@@ -1,31 +1,53 @@
 ---
-name: IXTLI — Obsidiana y amatista
+name: IXTLI — Obsidiana, amatista y ámbar
 description: Investigación de superficie externa con evidencia trazable y alcance explícito.
 colors:
-  primary: "#B58AFF"
-  primary-deep: "#453064"
-  neutral-bg: "#080D0C"
-  surface: "#19151F"
-  foreground: "#E8EEE7"
-  secondary-text: "#AAA0B5"
-  mineral-edge: "#59436E"
+  primary: "#b58aff"
+  primary-hover: "#c9a8ff"
+  selection: "#45306466"
+  neutral-bg: "#080d0c"
+  surface: "#19151f"
+  control-bg: "#100d16"
+  foreground: "#e8eee7"
+  secondary-text: "#aaa0b5"
+  mineral-edge: "#59436e"
+  focus-edge: "#a586d0"
+  on-primary: "#21122f"
+  error: "#f3b3bd"
+  light-bg: "#FFFBF3"
+  light-surface: "#FFFFFF"
+  light-primary: "#8A5700"
+  light-primary-hover: "#704500"
+  light-foreground: "#30261A"
+  light-secondary: "#726047"
+  light-selection: "#FAEAC7"
+  light-edge: "#DFCBA6"
+  light-error: "#992C39"
 typography:
   display:
-    fontFamily: "IXTLIDisplay, Cormorant Garamond, Georgia, serif"
+    fontFamily: "IXTLIDisplay, Georgia, serif"
     fontSize: "clamp(38px, 4.4vw, 60px)"
     fontWeight: 400
     lineHeight: 1.1
     letterSpacing: "-0.035em"
+  title:
+    fontFamily: "IXTLIDisplay, Georgia, serif"
+    fontSize: "29px"
+    fontWeight: 400
+    lineHeight: 1.25
   body:
     fontFamily: "Segoe UI, sans-serif"
     fontSize: "15px"
     lineHeight: 1.7
   label:
     fontFamily: "Segoe UI, sans-serif"
-    fontSize: "12px"
+    fontSize: "13px"
 rounded:
   surface: "14px"
+  overlay: "10px"
   control: "8px"
+  option: "6px"
+  tag: "5px"
 spacing:
   compact: "12px"
   group: "22px"
@@ -33,84 +55,121 @@ spacing:
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "#21122F"
+    textColor: "{colors.on-primary}"
     rounded: "{rounded.control}"
-    padding: "13px 19px"
+    padding: "12px 18px"
+    height: "44px"
+  button-quiet:
+    backgroundColor: "{colors.selection}"
+    textColor: "{colors.foreground}"
+    rounded: "{rounded.control}"
+    padding: "12px 18px"
+  input:
+    backgroundColor: "{colors.control-bg}"
+    textColor: "{colors.foreground}"
+    rounded: "{rounded.control}"
+    padding: "12px"
+  card:
+    rounded: "{rounded.surface}"
+    padding: "27px"
+  tag:
+    backgroundColor: "{colors.selection}"
+    rounded: "{rounded.tag}"
+    padding: "6px 9px"
 ---
+
+# Design System: IXTLI
 
 ## Overview
 
 **Creative North Star: "La evidencia abre el camino."**
 
-Dirección visual aprobada por Javier el 2 de octubre de 2026: interfaz oscura, limpia, con fracturas sutiles de obsidiana y acentos amatista. Identidad mexica contemporánea mediante lettering y geometría escalonada, con la tarea como protagonista.
+Dirección visual aprobada por Javier el 2 de octubre de 2026: interfaz limpia, con fracturas sutiles de obsidiana y acentos amatista en oscuro; papel claro y ámbar en claro. Identidad mexica contemporánea mediante lettering y geometría escalonada, con la tarea como protagonista. La variante hueso, la estrella y el ojo fueron descartados por el usuario.
 
-La referencia implementada es una maqueta académica local, conservada fuera del repositorio, disponible localmente en el puerto 8092 mientras el servidor está activo. El diseño se integró en frontend/src/main.tsx y frontend/src/style.css. La aplicación local del puerto 8080 usa la API y el worker reales; la maqueta del puerto 8092 sigue siendo una simulación.
+El frontend real conserva la identidad de la maqueta académica separada. La aplicación usa API y worker reales sobre datos sintéticos del MVP; una apariencia cuidada no acredita aislamiento, cifrado, aprobación ni resultados. El estado operativo y la evidencia deben describir lo observado.
 
-**Regla de verdad funcional.** Los controles visibles corresponden a capacidades implementadas. El MVP usa datos sintéticos; los resultados de la maqueta son simulaciones explícitas. La apariencia no acredita aislamiento, cifrado, aprobación ni resultados.
+**Key Characteristics:**
+- Obsidiana sutil y papel claro.
+- Amatista y ámbar funcionales.
+- Autorización explícita.
+- Evidencia trazable.
 
 ## Colors
 
-Amatista luminosa para la acción principal y el foco. Morado profundo para selección. Fondo obsidiana y superficies ligeramente más claras sostienen texto hueso y secundarios verdes grisáceos. El borde mineral delimita formularios sin halos luminosos.
+Amatista luminosa para acción y foco en oscuro; ámbar para los mismos roles en claro. Neutros cálidos y bordes minerales sostienen una lectura tranquila. Los colores del frontmatter son normativos; las variables semánticas de `frontend/src/theme.css` aplican cada apariencia.
 
-**Regla del acento.** El amatista indica dónde actuar o qué está seleccionado; no rellena grandes regiones decorativas. FOUND, NO_SIGNAL y UNKNOWN deben conservar etiquetas legibles, sin depender solo del color. UNKNOWN no se representa como éxito ni vulnerabilidad confirmada.
+### Primary
+
+Amatista de acción y ámbar de acción indican dónde actuar. El color sobre acción mantiene legibilidad en cada apariencia. Selección y foco tienen tratamientos propios; el foco añade contorno separado del borde.
+
+### Neutral
+
+Obsidiana, superficie mineral y entrada oscura forman capas discretas. Papel claro, superficie blanca y entrada clara cumplen los mismos roles en claro. Texto principal, secundario y borde mineral permanecen diferenciados.
+
+**The Acento funcional Rule.** El acento indica acción o selección; no rellena grandes regiones decorativas. FOUND, NO_SIGNAL y UNKNOWN conservan etiquetas legibles sin depender solo del color. UNKNOWN no representa éxito ni vulnerabilidad confirmada.
 
 ## Typography
 
-Cormorant Garamond variable autoalojada para titulares; licencia OFL junto al archivo de fuente en la maqueta. El nombre interno es IXTLIDisplay. El wordmark IXTLI se dibuja en SVG y no depende de una fuente comercial.
+Cormorant Garamond variable autoalojada, con nombre interno IXTLIDisplay, para titulares; Georgia como respaldo. El wordmark IXTLI se dibuja en SVG. Segoe UI sostiene texto y controles. La inspiración angular se concentra en la marca; advertencias, etiquetas y datos deben ser fáciles de leer.
 
-Segoe UI es la fuente de interfaz observada en la maqueta; una sustitución futura deberá conservar legibilidad, medidas y estados. La inspiración angular se concentra en la marca. Texto general, advertencias y controles deben ser fáciles de leer. Monoespaciada únicamente para identificadores, direcciones y datos técnicos si se necesita.
+La portada usa la escala display; encabezados de sección y títulos usan la escala title. Texto introductorio usa body y un máximo de lectura de 72ch. Campos llevan etiquetas de 13px y valores de 14px; estados y notas pequeñas conservan texto explícito. Monoespaciada únicamente para identificadores y datos técnicos si se necesita.
 
 ## Layout
 
-Superficie de operación con navegación lateral y región central de hasta 820px. Escritorio: navegación de 220px; bajo 850px, rail de 78px; bajo 540px, navegación superior compacta. Controles se reorganizan en móvil, sin comprimir etiquetas para mantener una fila.
+Navegación lateral anclada arriba (220px, 100dvh) y contenido central de hasta 820px. Bajo 850px, rail de 78px; bajo 540px, navegación superior compacta con desplazamiento horizontal. En ventanas bajas la navegación se desplaza internamente. Los eventos pasan a dos columnas bajo 1000px y una bajo 540px; la cabecera se reorganiza bajo 650px.
 
-La navegación lateral permanece anclada arriba y ocupa la altura de la pantalla (100dvh); el contenido central se desplaza independientemente de su posición. En pantallas de hasta 540px se transforma en navegación superior compacta, anclada arriba y con altura automática. En ventanas bajas, la navegación puede desplazarse internamente para mantener accesibles sus opciones. El fondo de obsidiana permanece fijo al viewport mientras se recorre el formulario.
-
-El flujo principal selecciona activo, capacidad y escenario; después recoge operador y aprobación explícita. Trabajos y evidencia son secundarios consultables. La bitácora real debe conservar acceso visible al integrar el diseño al frontend.
+El fondo vectorial permanece fijo al viewport. El contenido central se desplaza, con grupos separados y campos a ancho disponible. Superficies usan el espaciado surface; en móvil se reduce a 20px. Controles, opciones y navegación mantienen un objetivo mínimo de 44px. Texto largo de activos, evidencia y eventos se ajusta sin forzar desbordamiento.
 
 ## Elevation & Depth
 
-Profundidad mediante tono y un borde fino, sin tarjetas flotantes o sombras verdes. Fracturas de obsidiana como geometría vectorial decorativa fija, trazos poco contrastados y pequeñas facetas translúcidas. Sin fotografías pegadas. Un barrido luminoso recorre exclusivamente las líneas de arriba hacia abajo cada 7 segundos, con pausa entre ciclos; las facetas quedan estáticas. Movimiento reducido oculta el barrido.
+Profundidad mediante tono y borde fino, sin tarjetas flotantes o sombras ambientales. Los overlays portados usan una capa superior (z-index 30), superficie opaca y el mismo borde mineral. El único relieve de opciones resaltadas es un borde interior de foco.
 
-**Regla del mineral discreto.** Las fracturas se perciben alrededor de la tarea; las superficies de entrada son suficientemente opacas para que no interfieran con texto ni foco. Los vectores decorativos tienen `aria-hidden` y no capturan eventos.
+Fracturas de obsidiana como geometría vectorial fija, poco contrastada y con facetas estáticas. Un barrido luminoso recorre exclusivamente las líneas de arriba hacia abajo cada siete segundos, con pausa entre ciclos. El SVG conserva su grosor mediante non-scaling-stroke y su marcado estable evita que la consulta periódica reinicie el barrido.
+
+**The Mineral discreto Rule.** Las fracturas rodean la tarea; entradas y overlays mantienen superficies legibles. Los vectores decorativos son aria-hidden y no capturan eventos. Movimiento reducido oculta el barrido.
 
 ## Shapes
 
-Superficies curvas moderadas, controles más compactos y geometría escalonada de inspiración arquitectónica. Iconos SVG de trazo consistente. La estrella y el ojo fueron descartados por el usuario; no reintroducirlos.
+Superficies curvas moderadas, controles compactos y geometría escalonada de inspiración arquitectónica. Los radios del frontmatter distinguen superficie, overlay, control, opción y etiqueta. Iconos SVG de trazo consistente; Apariencia usa una piedra facetada en punta de lanza, e Información un marco octagonal.
 
 ## Components
 
-- **Evaluación autorizada:** activo exacto, capacidad y escenario sintético. Dominio raíz, subdominios, IP y repositorios tienen alcances independientes.
-- **Capacidades:** descubrimiento y correlación (`asset_discovery`), certificados y CT (`certificate_evidence`). Repositorios no admitidos por certificados. No añadir modelos de IA o razonamiento como controles operativos hasta contar con integración real.
-- **Aprobación:** nombre del operador y checkbox explícito. Cambiar activo, capacidad o escenario reinicia su selección. Botón deshabilitado mientras falten requisitos. En la maqueta la aprobación no se guarda ni produce ejecución.
-- **Modos:** PASSIVE_PROD sobre conjuntos sintéticos en el MVP actual. LAB_VERIFY se muestra solo cuando el backend lo habilita, con su destino y aprobación independientes; no lo simula esta maqueta.
-- **Trabajos:** conservar estados reales, cancelación donde corresponda y mensajes de error recuperables al integrar. La maqueta solo conserva simulaciones en memoria hasta recargar.
-- **Evidencia:** mostrar hallazgo, fuente, fecha del conjunto, observaciones y FOUND / NO_SIGNAL / UNKNOWN. La evidencia histórica no acredita el estado actual del activo.
-- **Conexión:** API y worker deben reflejar estado observado. No reemplazarlo por sellos de seguridad inventados.
+### Buttons and fields
 
-Foco visible amatista con separación del borde. Caret y scrollbar tematizados. Acción de pulsación breve (160ms), cambios de color discretos (180ms) y movimiento reducido respetado. Evitar movimiento ornamental repetitivo durante trabajo.
+Acción principal con acento y texto de contraste; alternativa discreta con fondo seleccionado y borde mineral. Entradas y selectores comparten superficie semántica, borde, radio y altura mínima. Foco visible con contorno de 2px y separación de 4px. Pulsación de puntero reduce la escala a .98; deshabilitado usa opacidad .4 y no responde a pulsación. Caret, selección y scrollbar siguen el tema.
+
+### Shared selectors and overlays
+
+Activo, capacidad y escenario usan Radix Select. Apariencia usa Radix Dropdown Menu con opciones radio; Información usa Radix Popover. Comparten borde mineral, opciones resaltadas, marca SVG de selección y overlay portado; las variables raíz heredan también fuera del árbol visual del formulario. Menús y selectores admiten navegación por teclado, flechas, Home/End, búsqueda por texto y Escape; Radix gestiona foco, cierre exterior, restauración al disparador y límites de colisión. Información incluye cierre explícito y relaciones accesibles de título/descripción.
+
+### Appearance
+
+Primer inicio: Sistema; sigue cambios del dispositivo. Claro y Oscuro manuales tienen prioridad y se guardan con `ixtli.appearance`, independiente de `ixtli.mock.appearance`. El script previo a React aplica data-theme y color-scheme sin destello; almacenamiento inválido o bloqueado usa Sistema y permite cambios de sesión. La piedra del disparador refleja el tema aplicado; cada opción representa ámbar, amatista o ambos. Cambiar apariencia conserva formulario y aprobación, sin modificar políticas ni API.
+
+### Authorization and evidence
+
+Evaluación con activo exacto, capacidad, escenario sintético, operador y aprobación explícita. Dominio raíz, subdominios, IP y repositorios tienen alcances independientes. Cambiar activo, capacidad o escenario reinicia aprobación; cambiar apariencia no la reinicia. Botón deshabilitado mientras falten requisitos. Descubrimiento y correlación (`asset_discovery`) y certificados/CT (`certificate_evidence`) conservan sus compatibilidades; certificados no admite repositorios.
+
+PASSIVE_PROD usa conjuntos sintéticos en el MVP. LAB_VERIFY aparece únicamente cuando el backend lo habilita, con destino y aprobación independientes. Trabajos mantienen estados reales, cancelación cuando corresponda y errores recuperables. Evidencia muestra hallazgo, fuente, fecha del conjunto, observaciones y estado textual; la evidencia histórica no acredita el estado actual del activo. API y worker reflejan conexión observada; la bitácora conserva acceso visible.
+
+### Motion and job feedback
+
+Puntero: pulsación 120ms, apertura 180ms, cierre 120ms, entrada de sección 220ms y respuesta de estado/color 160ms, con `cubic-bezier(.23,1,.32,1)`. Overlays se desplazan 4px con escala .98; secciones 4px y estados 2px. Trabajos animan únicamente firmas nuevas de id/estado/resultado; la consulta repetida no reinicia respuesta ni anuncios. El estado se anuncia con role=status y aria-live=polite.
+
+**The Respuesta inmediata Rule.** La modalidad de teclado se registra en la raíz, también para overlays portados, y elimina transiciones, entradas animadas y escala de pulsación. Movimiento reducido elimina animaciones y transiciones y oculta el barrido. No añadir movimiento ornamental repetitivo durante trabajo.
 
 ## Do's and Don'ts
 
-- Mantener la leyenda de demostración sintética y distinguir maqueta de ejecución real.
-- Preservar estados vacío, error, conexión, pendiente, cancelado y completado al integrar con el MVP.
-- Usar etiquetas específicas y autorización comprensible antes de ejecutar.
-- No inventar métricas, usuarios activos, niveles de integridad ni afirmaciones de cifrado.
-- No inferir autorización de otros activos ni tratar UNKNOWN como una evaluación favorable.
-- No introducir estrellas, ojos, texturas ruidosas o resplandor permanente.
-- No publicar ni persistir información de esta maqueta como evidencia técnica.
+### Do:
+- Do mantener la leyenda de datos sintéticos y distinguir maqueta de ejecución real.
+- Do preservar estados vacío, error, conexión, pendiente, cancelado y completado.
+- Do usar etiquetas específicas y autorización comprensible antes de ejecutar.
+- Do compartir selectores, foco y tokens semánticos entre todas las apariencias.
+- Do conservar formulario y aprobación al cambiar apariencia.
 
-
-## Apariencia Claro / Oscuro / Sistema
-
-Integrada al frontend real del puerto 8080 el 2 de octubre de 2026. Primer inicio: Sistema; sigue los cambios del dispositivo. Las elecciones manuales tienen prioridad y se guardan con ixtli.appearance, independiente de ixtli.mock.appearance. El script previo a React aplica data-theme y color-scheme sin destello; almacenamiento inválido o bloqueado usa Sistema y permite cambios de sesión.
-
-Claro: fondo #FFFBF3, superficies #FFFFFF, texto #30261A, secundarios #726047, acción #8A5700, selección #FAEAC7 y bordes #DFCBA6. Oscuro conserva obsidiana y amatista. La variante hueso fue descartada.
-
-El menú accesible anuncia la selección, admite flechas, Home/End, Escape y cierre exterior. Cada opción lleva una piedra facetada en punta de lanza: ámbar, amatista o ambas para Sistema. El botón refleja el tema aplicado. Información usa un marco octagonal. Cambiar apariencia conserva el formulario y la aprobación; no modifica políticas ni API.
-
-Los SVG locales se insertan como arte vectorial estático para heredar variables semánticas. Facetas estáticas y barrido descendente exclusivo sobre líneas cada siete segundos; movimiento reducido lo oculta.
-
-El fondo vectorial queda fijo al viewport mientras el formulario y el documento se desplazan sobre él. El SVG ajusta su recorrido a la pantalla sin recortar el barrido; los trazos conservan su grosor mediante non-scaling-stroke.
-
-El arte SVG usa objetos de marcado estables entre renders. La consulta de API cada dos segundos no reemplaza sus nodos ni reinicia el barrido de siete segundos. Verificar continuidad durante varias actualizaciones, no solo altura del fondo.
+### Don't:
+- Don't inventar métricas, usuarios activos, capacidades de IA, niveles de integridad ni afirmaciones de cifrado.
+- Don't inferir autorización de otros activos ni tratar UNKNOWN como evaluación favorable.
+- Don't introducir estrellas, ojos, texturas ruidosas o resplandor permanente.
+- Don't publicar información de la maqueta como evidencia técnica.
+- Don't reiniciar animaciones o anuncios por consultas sin cambios.
