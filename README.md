@@ -6,11 +6,15 @@
 
 ### Investigación con evidencia. Alcance explícito.
 
-**Un MVP local para explorar superficie externa autorizada, correlacionar señales y conservar evidencia trazable.**
+**Explora superficie externa autorizada. Comprende las señales. Conserva la evidencia.**
+
+Un MVP local con resultados en lenguaje cotidiano y una vista técnica para profundizar.
 
 `MVP sintético` · `FastAPI` · `React + TypeScript` · `SQLite` · `Docker Compose`
 
-[Comenzar](#arranque-local) · [Interfaz](#una-identidad-propia) · [Arquitectura](#del-permiso-a-la-evidencia) · [Documentación](#explora-el-proyecto)
+[Comenzar](#arranque-local) · [Interfaz](#una-identidad-propia) · [Arquitectura](#del-permiso-a-la-evidencia) · [Desarrollo agéntico](#cómo-construimos-ixtli) · [Documentación](#explora-el-proyecto)
+
+**4 capacidades** &nbsp; / &nbsp; **12 escenarios de integración** &nbsp; / &nbsp; **113 pruebas backend + 15 frontend**
 
 </div>
 
@@ -24,29 +28,42 @@ La versión actual implementa ese recorrido con conjuntos sintéticos propios. P
 
 > **Estado actual:** instancia local de un operador, con API, interfaz, worker y persistencia. Ingesta real, proveedores externos, modelos de IA operativos y publicación de reportes permanecen pendientes.
 
+<table>
+<tr>
+<th>01 · Autoriza</th>
+<th>02 · Comprende</th>
+<th>03 · Profundiza</th>
+</tr>
+<tr>
+<td>Elige un recurso y concede permiso explícito para revisarlo.</td>
+<td>Consulta qué se observó, de cuándo es la información y qué falta comprobar.</td>
+<td>Abre Vista técnica para consultar los datos originales y el historial de ejecución.</td>
+</tr>
+</table>
+
 ## Lo que puedes hacer hoy
 
 | Capacidad | Qué hace | Qué conserva |
 | :--- | :--- | :--- |
-| **Descubrimiento y correlación** | Procesa exportaciones sintéticas y relaciona señales de activos. | Activo, procedencia, fechas y contexto del conjunto. |
-| **Certificados y CT** | Examina datos sintéticos de certificados y Certificate Transparency. | Observaciones históricas y límites de interpretación. |
-| **Postura de correo** | Interpreta SPF/DMARC exactos y metadatos de selectores DKIM conocidos. | Checks, cobertura, fechas y perfil RFC 9989; no autentica mensajes. |
-| **Servicios indexados** | Examina servicios y tecnologías reportados en snapshots sintéticos. | Puerto, transporte, versión reportada y conflictos; no comprueba CVE ni exposición actual. |
+| **Sitios y recursos relacionados** | Relaciona señales de activos mediante descubrimiento y correlación sobre exportaciones sintéticas. | Activo, procedencia, fechas y contexto del conjunto. |
+| **Certificados del sitio** | Examina datos sintéticos de certificados y Certificate Transparency (CT). | Observaciones históricas y límites de interpretación. |
+| **Configuración del correo** | Explica reglas de envío, tratamiento del correo no reconocido y configuración de firma. | SPF/DMARC exactos y metadatos DKIM conocidos en Vista técnica; no autentica mensajes. |
+| **Servicios registrados** | Examina servicios y tecnologías reportados en conjuntos sintéticos. | Puerto, transporte, versión reportada y conflictos; no comprueba CVE ni exposición actual. |
 | **Ejecución autorizada** | Exige operador, consentimiento y permiso por activo/modo; el worker revalida. | Aprobación independiente y bitácora de ejecución. |
 | **Evidencia trazable** | Normaliza campos permitidos, aplica HMAC y referencia duplicados. | Fuente, vigencia, huellas y retención sintética. |
-| **Operación local** | Permite consultar trabajos, cancelación y eventos persistentes. | Estado real del trabajo y salud observada de API/worker. |
+| **Operación local** | Permite seguir evaluaciones, solicitar cancelación y consultar el historial. | Estado del trabajo y eventos persistentes; infraestructura disponible en Vista técnica. |
 
 Tres escenarios —**positivo, negativo y ambiguo**— permiten explorar las cuatro capacidades. Aprobar un dominio raíz no autoriza sus subdominios, IP ni repositorios; cada activo descubierto necesita su propio permiso.
 
 ### La incertidumbre también es un resultado
 
-| Estado | Lectura |
-| :--- | :--- |
-| `FOUND` | El adaptador encontró una señal en el conjunto evaluado. No equivale automáticamente a una vulnerabilidad. |
-| `NO_SIGNAL` | No se encontró una señal en ese conjunto. No acredita ausencia de riesgo. |
-| `UNKNOWN` | La evidencia no permite concluir: puede ser antigua, incompleta o contradictoria. |
+| En la interfaz | Código original | Lectura |
+| :--- | :--- | :--- |
+| **Hay aspectos por revisar** | `FOUND` | Se encontró una señal en el conjunto. No equivale automáticamente a una vulnerabilidad. |
+| **Sin señales para revisar en estos datos** | `NO_SIGNAL` | No se encontró una señal en esa cobertura. No acredita ausencia de riesgo. |
+| **No hay información suficiente para concluir** | `UNKNOWN` | La evidencia puede ser antigua, incompleta o contradictoria. |
 
-Un certificado histórico **no confirma la postura TLS actual** del activo.
+**Finalizada** describe el procesamiento de una evaluación. Su conclusión puede ser cualquiera de las anteriores. Un certificado histórico, por ejemplo, **no confirma la postura TLS actual** del activo.
 
 ## Una identidad propia
 
@@ -55,19 +72,40 @@ Obsidiana discreta, geometría escalonada de inspiración mexica contemporánea 
 <table>
 <tr>
 <th>Oscuro · Obsidiana y amatista</th>
-<th>Claro · Marfil y ámbar</th>
+<th>Claro · Papel y ámbar</th>
 </tr>
 <tr>
-<td><img src="docs/assets/ixtli-dark.png" alt="Captura real de IXTLI en modo oscuro con formulario de autorización sintética" width="100%" /></td>
-<td><img src="docs/assets/ixtli-light.png" alt="Captura real de IXTLI en modo claro con acentos ámbar" width="100%" /></td>
+<td><img src="docs/evidence/ui-lenguaje-oscuro-escritorio.jpg" alt="Resultados de configuración del correo explicados en lenguaje cotidiano, con acceso a Vista técnica, en modo oscuro" width="100%" /></td>
+<td><img src="docs/evidence/ui-lenguaje-claro-escritorio.jpg" alt="Resultados de IXTLI en modo claro con acentos ámbar y explicaciones de la evidencia sintética" width="100%" /></td>
 </tr>
 </table>
 
-*Capturas de la aplicación local, tomadas el 2 de octubre de 2026. La portada es una ilustración editorial; no representa funciones adicionales.*
+*Capturas del incremento de lenguaje claro verificado el 12 de octubre de 2026. La portada es una ilustración editorial; no representa funciones adicionales.*
+
+### Una revisión que puedes entender
+
+**Nueva evaluación → Mis evaluaciones → Resultados → Vista técnica opcional.**
+
+El resumen explica lo observado y sus límites. Las siglas, identificadores, políticas y registros originales quedan disponibles al profundizar. **Qué puedo revisar** ayuda a elegir un recurso compatible; **Historial** presenta los acontecimientos en español. Volver de Vista técnica conserva la evaluación seleccionada.
+
+<details>
+<summary><strong>Ver el formulario actual y la adaptación móvil</strong></summary>
+
+<table>
+<tr><th>Preparar una revisión</th><th>Consultar resultados en móvil</th></tr>
+<tr>
+<td><img src="docs/assets/ixtli-evaluation.jpg" alt="Formulario actual con recurso autorizado, Opciones de demostración plegadas y consentimiento explícito" width="100%" /></td>
+<td><img src="docs/evidence/ui-lenguaje-oscuro-movil.jpg" alt="Resultados sintéticos de IXTLI en una pantalla móvil de 390 píxeles" width="100%" /></td>
+</tr>
+</table>
+
+Formulario capturado el 13 de octubre de 2026; vista móvil correspondiente a la verificación del incremento del 12 de octubre.
+
+</details>
 
 La apariencia **Claro / Oscuro / Sistema** se conserva entre visitas. Navegación y fondo permanecen anclados mientras el contenido central se desplaza. Un reflejo descendente recorre únicamente las líneas de obsidiana; las facetas son estáticas y el movimiento reducido desactiva el barrido. Cambiar de tema conserva el formulario y su aprobación.
 
-[Consulta el sistema visual →](DESIGN.md)
+[Sistema visual →](DESIGN.md) · [Lenguaje, interacción y validación →](docs/ui/LENGUAJE_CLARO.md)
 
 ## Del permiso a la evidencia
 
@@ -90,6 +128,8 @@ flowchart LR
 ```
 
 La instancia principal contiene **app** —API y frontend compilado— y **worker**, con un volumen SQLite compartido. El worker no tiene red. No se requieren Redis, Celery ni servicios de inferencia para el flujo actual.
+
+En el frontend, `presentation.ts` centraliza textos, estados, errores y fechas; `Results.tsx` separa el resumen de la Vista técnica. Esta capa presenta las conclusiones calculadas por el backend, conserva los originales y maneja resultados ausentes o antiguos sin inventar certezas.
 
 ```text
     ACTIVO EXACTO
@@ -120,9 +160,10 @@ docker compose up -d --wait
 
 Abre **[http://127.0.0.1:8080](http://127.0.0.1:8080/)**. Al ser un repositorio privado, necesitas acceso para clonarlo. El primer build descarga imágenes y paquetes; la ejecución de fixtures funciona offline.
 
-1. Selecciona capacidad, activo y escenario.
-2. Indica el operador y aprueba explícitamente el activo/modo.
-3. Ejecuta el fixture y consulta su trabajo, evidencia y eventos.
+1. En **Nueva evaluación**, elige qué quieres revisar y el recurso que autorizas. Puedes cambiar el ejemplo en **Opciones de demostración**.
+2. Escribe tu nombre, lee el alcance y marca el consentimiento correspondiente.
+3. Inicia la revisión de ejemplo y sigue su avance en **Mis evaluaciones**.
+4. Abre **Resultados** para comprender la evidencia; consulta **Vista técnica** si necesitas los datos originales.
 
 <details>
 <summary><strong>Operación, persistencia y clave local</strong></summary>
@@ -142,9 +183,19 @@ SQLite se conserva en el volumen `ixtli_data`. **No uses `docker compose down -v
 
 ## Verificación reproducible
 
-La suite actual contiene **113 pruebas**, aprobadas en Windows y Linux el **12 de octubre de 2026**. La integración Docker comprobó F01–F12, permisos exactos, egreso bloqueado y persistencia. Son resultados de ejecuciones identificadas, no un sello de seguridad ni una garantía de otros entornos.
+Verificación registrada el **12 de octubre de 2026**:
 
-[Resultados y límites de Semana 6 →](docs/evidence/SEMANA_06_verificacion.md)
+| Capa | Evidencia |
+| :--- | :--- |
+| **Backend** | 113 pruebas aprobadas en Windows y las mismas 113 en Linux. |
+| **Frontend** | 15 pruebas: ocho de presentación y siete de renderizado SSR. |
+| **Integración** | F01–F12 por API/worker, permisos exactos, egreso bloqueado y persistencia Stop/Start. |
+| **Interfaz** | Cuatro ejecuciones sintéticas desde navegador; temas, móvil, teclado, retorno de foco y movimiento reducido revisados. |
+| **Compilación** | TypeScript y build Vite/Docker aprobados. |
+
+Son resultados de ejecuciones identificadas. El zoom al 200 % se comprobó mediante CSS; no se acredita certificación WCAG completa ni pruebas físicas de lector de pantalla o toque. Los controles LAB se revisaron con una respuesta de prueba en la pestaña, sin ejecutar LAB desde esa simulación; la ejecución del laboratorio está cubierta por pruebas backend.
+
+[Resultados de Semana 6 →](docs/evidence/SEMANA_06_verificacion.md) · [Validación de la interfaz →](docs/ui/LENGUAJE_CLARO.md)
 
 <details>
 <summary><strong>Ejecutar pruebas e integración</strong></summary>
@@ -157,10 +208,19 @@ docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64
 Con Compose encendido y Python en el host:
 
 ```powershell
-python tests/verify_week5.py
+python tests/verify_week6.py --output runtime/semana-6-reproduction.json
 ```
 
-Las verificaciones de integración agregan fixtures y reinician exclusivamente el grupo configurado, conservando el volumen. Revisa sus opciones antes de ejecutarlas contra otra instancia.
+El verificador espera la instancia `ixtli` en el puerto 8080 y los contenedores `ixtli-app-1` / `ixtli-worker-1`. Agrega doce evaluaciones sintéticas y realiza Stop/Start del grupo Compose del proyecto, conservando el volumen. `runtime/` ya existe tras la preparación de la clave; el archivo de salida queda excluido de Git.
+
+Para las pruebas frontend, con **Node.js 24 y npm** en el host:
+
+```powershell
+npm --prefix frontend ci
+npm --prefix frontend test
+```
+
+No se necesita Node en el host para arrancar la aplicación mediante Docker.
 
 </details>
 
@@ -205,7 +265,7 @@ Las verificaciones de integración agregan fixtures y reinician exclusivamente e
 ```text
 IXTLI/
 |-- backend/src/ixtli/    API, politicas, evidencia y worker
-|-- frontend/            React, TypeScript y recursos autoalojados
+|-- frontend/            React, presentacion, vistas y pruebas SSR
 |-- tests/               Contratos, fixtures e integracion
 |-- security/            Perfil seccomp y licencia
 |-- scripts/             Preparacion de clave local
@@ -220,6 +280,8 @@ IXTLI/
 | [Arquitectura](docs/architecture/README.md) | Entender módulos y recorrido de ejecución. |
 | [Decisiones](docs/decisions/README.md) | Consultar elecciones técnicas y consecuencias. |
 | [Diseño](DESIGN.md) | Conservar identidad, temas, movimiento y accesibilidad. |
+| [Lenguaje claro y Vista técnica](docs/ui/LENGUAJE_CLARO.md) | Entender la presentación de resultados y su validación. |
+| [Auditoría de UI](docs/ui/AUDIT.md) | Consultar hallazgos, correcciones y límites de revisión. |
 | [Especificación](docs/requirements/SEMANA_02_especificacion_v0.1.md) | Revisar requisitos y alcance. |
 | [Capacidades de Semana 5](docs/requirements/SEMANA_05_capacidades_1_2.md) | Descubrimiento y certificados sintéticos. |
 | [Plan de Semana 6](docs/requirements/SEMANA_06_capacidades_3_4.md) | Postura de correo y servicios indexados. |
@@ -241,9 +303,45 @@ IXTLI/
 
 </details>
 
+## Cómo construimos IXTLI
+
+El desarrollo asistido por agentes forma parte del proceso de ingeniería: **encargos acotados, revisiones con fuentes e integración comprobada**. El responsable del proyecto define prioridades y valida propuestas; el agente principal de Codex implementa, coordina e integra las aportaciones.
+
+```mermaid
+flowchart LR
+    H["Dirección humana"] --> P["Principal · implementación e integración"]
+    P --> R["Revisión visual y semántica"]
+    P --> D["Documentación del producto"]
+    P --> G["Graphify · mapa del proyecto"]
+    G --> S["Documentos y capturas"]
+    R --> V["Hallazgos → correcciones → comprobación"]
+    D --> V
+    S --> V
+    V --> P
+    P --> H
+```
+
+| Responsabilidad | Encargos utilizados en el desarrollo |
+| :--- | :--- |
+| **Revisar diseño y comportamiento** | `design_review`, `ui_review`, `s6_finish_reviewer`: capturas, código, movimiento y significado de la evidencia. |
+| **Documentar lo implementado** | `impeccable_documenter`, `s6_documenter`: sistema visual, capacidades, decisiones y límites comprobados. |
+| **Mantener el mapa del proyecto** | `graphify`, `graphify/semantic`, `graphify/s6_images`: coordinación, extracción de documentos y lectura de capturas. |
+
+Son ocho instancias históricas del chat de desarrollo hasta el cierre S6, con reutilización para nuevas rondas; el diagrama no implica ejecución simultánea. Los nombres describen encargos. Las skills aportan procedimientos y criterios; cada tarea necesita contexto, fuentes, alcance y un entregable verificable.
+
+Una revisión de S6 detectó que una frase sobre SPF excedía lo demostrado por el conjunto sintético. El principal ajustó la explicación y el revisor comprobó las recapturas. Ese recorrido —**hallazgo, corrección y evidencia**— es lo que se registra al cerrar un incremento.
+
+La coordinación de Codex pertenece al desarrollo del proyecto. La orquestación de IA dentro de IXTLI sigue pendiente. Las revisiones de agentes tienen alcance limitado y se complementan con las pruebas; no se ha medido el ahorro real de tokens. Skills y grafo se mantienen como herramientas locales, fuera de las dependencias del producto.
+
 ### Lo siguiente
 
-Ingesta real, conectores a proveedores, modelos de IA operativos, priorización completa, publicación y multiusuario siguen **pendientes**. Cualquier ampliación debe conservar autorización explícita, trazabilidad y distinción entre señal e incertidumbre.
+| Etapa | Alcance |
+| :--- | :--- |
+| **Implementado y verificado** | Cuatro capacidades sintéticas, permisos explícitos, ejecución persistente, resumen comprensible y Vista técnica. |
+| **Próximo incremento planificado** | Capacidades 5 y 6: metadatos de identidades en brechas y señales en repositorios autorizados, con contratos y pruebas propios. |
+| **Pendiente de implementación** | Ingesta real, proveedores externos, modelos de IA operativos, priorización completa y publicación de reportes. |
+
+Multiusuario permanece fuera del alcance actual y requeriría una decisión de arquitectura. Cada ampliación debe conservar autorización explícita, trazabilidad y distinción entre señal e incertidumbre.
 
 Herramientas del asistente, skills, grafos, runtime, credenciales y documentos personales quedan fuera de Git. El código propio aún no tiene una licencia de distribución elegida; las licencias de terceros se conservan.
 

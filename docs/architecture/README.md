@@ -10,6 +10,7 @@ La instancia local se compone de app (FastAPI y bundle React), worker y un volum
 4. El worker revalida permisos y ejecuta el adaptador sintético correspondiente.
 5. Se persisten resultado normalizado, procedencia, fechas, HMAC y eventos.
 6. La interfaz consulta salud, trabajos y eventos cada dos segundos. El SVG decorativo permanece estable durante estas actualizaciones.
+7. La capa de presentación traduce estados, motivos, errores y fechas; Resultados explica la evidencia y Vista técnica conserva los datos originales. La fecha de ejecución se distingue de la fecha de información consultada.
 
 ## Módulos
 
@@ -17,12 +18,28 @@ La instancia local se compone de app (FastAPI y bundle React), worker y un volum
 - policy.py: catálogo y reglas de alcance/modo/operación.
 - storage.py: SQLite, migraciones, autorizaciones, reclamación y persistencia.
 - worker.py: ciclo de ejecución y heartbeat.
-- adapters.py: descubrimiento/correlación y certificados sintéticos.
+- adapters.py: fachada y registro de adaptadores; descubrimiento/correlación y certificados sintéticos.
+- passive_contracts.py: contratos acotados de los conjuntos y detalles de evidencia pasiva.
+- email_posture.py: interpretación sintética de SPF/DMARC exactos y metadatos DKIM conocidos.
+- indexed_services.py: interpretación de servicios/tecnologías reportados en conjuntos sintéticos.
+- week6_fixtures.py: datos propios de correo y servicios para escenarios positivos, negativos y ambiguos.
 - evidence.py: normalización, HMAC, duplicados y retención.
 - lab.py: fixture de laboratorio aislado opcional.
 
 La aprobación no se amplía a activos descubiertos. UNKNOWN no implica éxito ni vulnerabilidad confirmada. El laboratorio requiere autorización propia.
 
+## Presentación y estado de la interfaz
+
+- `frontend/src/presentation.ts`: tipos frontend, vocabulario, estados, conclusiones, errores, acontecimientos y fechas. `readResult` maneja resultados ausentes, históricos o malformados sin fabricar conclusiones.
+- `frontend/src/Results.tsx`: `FriendlyResult`, `FriendlyHistory`, `EvaluationPicker` y `TechnicalView`. Los originales se muestran como texto escapado; el cambio de vista conserva la evaluación elegida.
+- `frontend/src/main.tsx`: navegación, formulario, consentimiento, polling e integración de vistas. Escenario y laboratorio se agrupan en Opciones de demostración.
+- `frontend/src/JobRow.tsx`: seguimiento y cancelación disponible según el estado de ejecución.
+- `frontend/src/SelectField.tsx` y `Appearance.tsx`: controles accesibles y preferencia Claro/Oscuro/Sistema.
+
+Cambiar recurso, capacidad, escenario o modo retira el consentimiento correspondiente. Abrir opciones, navegar o cambiar apariencia conserva el formulario. La simplificación del lenguaje no cambia API, permisos ni almacenamiento. Finalizada describe la ejecución y es independiente de la conclusión de la evidencia.
+
+El incremento de presentación tiene ocho pruebas de normalización y siete de renderizado SSR. Sus comprobaciones y límites se documentan en [Lenguaje claro y Vista técnica](../ui/LENGUAJE_CLARO.md).
+
 ## Referencias
 
-[Especificación](../requirements/SEMANA_02_especificacion_v0.1.md), [Semana 5](../requirements/SEMANA_05_capacidades_1_2.md), [decisiones](../decisions/README.md), [verificación](../evidence/SEMANA_05_verificacion.md) y [diseño](../../DESIGN.md). El anteproyecto administrativo se conserva fuera del repositorio.
+[Especificación](../requirements/SEMANA_02_especificacion_v0.1.md), [Semana 5](../requirements/SEMANA_05_capacidades_1_2.md), [Semana 6](../requirements/SEMANA_06_capacidades_3_4.md), [decisiones](../decisions/README.md), [verificación S6](../evidence/SEMANA_06_verificacion.md), [auditoría UI](../ui/AUDIT.md) y [diseño](../../DESIGN.md). El anteproyecto administrativo se conserva fuera del repositorio.
