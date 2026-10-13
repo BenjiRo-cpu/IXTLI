@@ -30,7 +30,7 @@ export function Appearance(){
     <Popover.Root open={panel==='about'} onOpenChange={open=>changePanel('about',open)}>
       <Popover.Trigger asChild><button id="info" aria-label="Acerca de IXTLI"><svg className="info-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".8"/></svg></button></Popover.Trigger>
       <Popover.Portal><Popover.Content className="about-ixtli overlay" sideOffset={8} collisionPadding={12} align="end" aria-labelledby="about-title" aria-describedby="about-description">
-        <h2 id="about-title">Acerca de IXTLI</h2><p id="about-description">Instancia local con descubrimiento y certificados sobre datos sintéticos. Cada evaluación requiere autorización explícita del activo y modo. La evidencia histórica no acredita su estado actual.</p>
+        <h2 id="about-title">Acerca de IXTLI</h2><p id="about-description">Instancia local con cuatro capacidades: activos, certificados, postura de correo y servicios indexados sobre datos sintéticos. Cada evaluación requiere autorización explícita del activo y modo. La evidencia histórica no acredita su estado actual.</p>
         <Popover.Close asChild><button className="quiet-button">Cerrar</button></Popover.Close>
       </Popover.Content></Popover.Portal>
     </Popover.Root>

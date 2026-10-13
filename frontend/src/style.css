@@ -1,4 +1,13 @@
 @import './theme.css';
+
+.capability-description{font-size:14px;line-height:1.6;color:var(--secondary)}
+.evidence-details{margin-top:20px;padding-top:20px;border-top:1px solid var(--separator)}
+.evidence-details h3{font:600 16px/1.4 'Segoe UI',sans-serif;margin:0 0 10px}
+.detail-list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.detail-list li{border:1px solid var(--quiet-border);border-radius:8px;padding:16px;overflow-wrap:anywhere}
+.detail-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.detail-list p{margin:10px 0 0;line-height:1.6;font-size:14px}
+.detail-meta{color:var(--secondary);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
 @font-face{font-family:IXTLIDisplay;src:url(/fonts/display.ttf) format('truetype');font-weight:300 700;font-display:swap}
 
 /* Shared surface, browser affordances and motion tokens. */
