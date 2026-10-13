@@ -11,7 +11,7 @@ def client(tmp_path,monkeypatch):
 
 EXPECTED={'positive':'FOUND','negative':'NO_SIGNAL','ambiguous':'UNKNOWN'}
 
-@pytest.mark.parametrize('operation',adapters.OPERATIONS)
+@pytest.mark.parametrize('operation',adapters.S5_OPERATIONS)
 @pytest.mark.parametrize('scenario',['positive','negative','ambiguous'])
 def test_six_functional_scenarios(client,operation,scenario):
     auth=client.post('/api/authorizations',json={'actor':'Synthetic evaluator','accepted':True}).json()

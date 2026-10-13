@@ -6,10 +6,28 @@ tests, not in the input to decision rules.
 import hashlib
 from datetime import datetime, timezone
 from typing import Literal, Protocol
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+from .passive_contracts import Details
+from .email_posture import EmailPostureAdapter
+from .indexed_services import IndexedServicesAdapter
 
 ASSETS = ('demo.example.test', 'api.demo.example.test', '192.0.2.10', 'repo:synthetic/demo')
-OPERATIONS = ('asset_discovery', 'certificate_evidence')
+S5_OPERATIONS = ('asset_discovery', 'certificate_evidence')
+OPERATIONS = (*S5_OPERATIONS, 'email_posture', 'indexed_services')
+CATALOG = {
+    'asset_discovery': {'label':'Descubrimiento y correlación', 'assets':list(ASSETS),
+        'source':'owned-asset-export-v1','capability':'asset_correlation',
+        'description':'Correlación sobre conjuntos sintéticos; los candidatos vecinos no heredan autorización.'},
+    'certificate_evidence': {'label':'Certificados y CT', 'assets':list(ASSETS[:3]),
+        'source':'owned-ct-export-v1','capability':'certificates_ct',
+        'description':'Observaciones históricas de certificados; no comprueba TLS actual.'},
+    'email_posture': {'label':'Postura de correo', 'assets':list(ASSETS[:2]),
+        'source':'owned-mail-export-v1','capability':'email_posture',
+        'description':'SPF y DMARC del registro exacto; DKIM solo con selectores conocidos. No autentica mensajes.'},
+    'indexed_services': {'label':'Servicios y tecnologías indexados', 'assets':list(ASSETS[:3]),
+        'source':'owned-services-export-v1','capability':'indexed_services',
+        'description':'Servicios reportados por índices sintéticos; no sondea puertos ni confirma versiones actuales o vulnerabilidades.'},
+}
 OBSERVED = '2026-09-30T18:00:00Z'
 
 class Association(BaseModel):
@@ -39,9 +57,9 @@ class Dataset(BaseModel):
 
 class Result(BaseModel):
     model_config=ConfigDict(extra='forbid')
-    capability: Literal['asset_correlation','certificates_ct']
+    capability: Literal['asset_correlation','certificates_ct','email_posture','indexed_services']
     status: Literal['FOUND','NO_SIGNAL','UNKNOWN']
-    reason: Literal['CORROBORATED','NO_CORROBORATION','STALE_OR_CONFLICT','HISTORICAL_EXPIRY','NO_HISTORICAL_SIGNAL','INCOMPLETE']
+    reason: Literal['CORROBORATED','NO_CORROBORATION','STALE_OR_CONFLICT','HISTORICAL_EXPIRY','NO_HISTORICAL_SIGNAL','INCOMPLETE','OBSERVED_SIGNAL','NO_SUPPORTED_SIGNAL']
     matched_assets: list[str] = Field(default_factory=list,max_length=4)
     rejected_out_of_scope: int = Field(default=0,ge=0)
     # No certificate claim establishes live TLS posture.
@@ -49,6 +67,18 @@ class Result(BaseModel):
     observation_count: int = Field(ge=0)
     observation_dates: list[str] = Field(default_factory=list,max_length=20)
     certificate_expiries: list[str] = Field(default_factory=list,max_length=20)
+    details: Details | None = None
+    envelope_version: Literal[0,1] = 0
+    policy_version: Literal['passive-snapshot-v1'] | None = None
+
+    @model_validator(mode='after')
+    def matching_details(self):
+        if self.capability in ('email_posture', 'indexed_services'):
+            if self.details is None or self.details.kind != self.capability or self.envelope_version != 1 or self.policy_version is None:
+                raise ValueError('Detalles no corresponden a capacidad')
+        elif self.details is not None or self.envelope_version != 0 or self.policy_version is not None:
+            raise ValueError('Detalles no admitidos en evidencia anterior')
+        return self
 
 def timestamp(value):
     dt=datetime.fromisoformat(value.replace('Z','+00:00'))
@@ -102,6 +132,11 @@ class CTAdapter:
 def fixture(operation,scenario,asset):
     if operation not in OPERATIONS or scenario not in ('positive','negative','ambiguous') or asset not in ASSETS:
         raise ValueError('Fixture fuera del catálogo')
+    if asset not in CATALOG[operation]['assets']:
+        raise ValueError('Operación incompatible con activo')
+    if operation not in S5_OPERATIONS:
+        from .week6_fixtures import fixture as week6_fixture
+        return week6_fixture(operation, scenario, asset)
     old='2026-01-01T00:00:00Z'
     base={'synthetic':True,'source':'owned-asset-export-v1' if operation=='asset_discovery' else 'owned-ct-export-v1',
           'asset':asset,'observed_at':OBSERVED,'complete':True}
@@ -123,10 +158,15 @@ def fixture(operation,scenario,asset):
                               'observed_at':old if scenario=='ambiguous' else OBSERVED}]
     return Dataset.model_validate(base)
 
-REGISTRY={'asset_discovery':AssetAdapter(),'certificate_evidence':CTAdapter()}
+REGISTRY={'asset_discovery':AssetAdapter(),'certificate_evidence':CTAdapter(),
+          'email_posture':EmailPostureAdapter(),'indexed_services':IndexedServicesAdapter()}
 
 def collect(job):
     dataset=fixture(job['operation'],job.get('scenario','positive'),job['asset'])
-    result=REGISTRY[job['operation']].evaluate(dataset,job['asset'],dataset.observed_at)
-    return {'synthetic':True,'asset':job['asset'],'source':dataset.source,'observed_at':dataset.observed_at,
-            'adapter_result':result.model_dump(),'dataset_digest':hashlib.sha256(dataset.model_dump_json().encode()).hexdigest()}
+    observed = dataset.observed_at if job['operation'] in S5_OPERATIONS else dataset.exported_at
+    as_of = observed if job['operation'] in S5_OPERATIONS else dataset.as_of
+    result=REGISTRY[job['operation']].evaluate(dataset,job['asset'],as_of)
+    import json
+    canonical=json.dumps(dataset.model_dump(),sort_keys=True,separators=(',',':')).encode()
+    return {'synthetic':True,'asset':job['asset'],'source':dataset.source,'observed_at':observed,
+            'adapter_result':result.model_dump(),'dataset_digest':hashlib.sha256(canonical).hexdigest()}

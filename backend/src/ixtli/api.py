@@ -14,6 +14,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from . import storage
 from .policy import ASSET, MODE, OPERATION, CONFIG_HASH, denial, config_hash
 from .evidence import redact
+from .adapters import CATALOG
 
 @asynccontextmanager
 async def lifespan(app):
@@ -62,7 +63,8 @@ def health():
     return {"status": "ok", "database": "ok", "worker": bool(h and time()-h[0]<10),
             "scope": "synthetic-only", "mode": MODE, "config_hash": CONFIG_HASH,
             "laboratory_enabled": os.environ.get('IXTLI_LAB_ENABLED') == '1',
-            "evidence_policy": 'synthetic-allowlist-v1'}
+            "evidence_policy": 'synthetic-allowlist-v1',
+            "capabilities": [dict(operation=op,**entry) for op,entry in CATALOG.items()]}
 
 @app.post("/api/authorizations", status_code=201)
 def approve(body: Approval):

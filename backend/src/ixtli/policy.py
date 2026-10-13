@@ -2,18 +2,18 @@ import hashlib
 import json
 import os
 from time import time
-from .adapters import ASSETS, OPERATIONS
+from .adapters import ASSETS, OPERATIONS, CATALOG
 
 ASSET = "demo.example.test"
 OPERATION = "fixture_certificate"
 MODE = "PASSIVE_PROD"
 CONFIG_HASH = hashlib.sha256(json.dumps(
-    {"asset": ASSET, "operations": [OPERATION,*OPERATIONS], "mode": MODE, "fixture_version": 2},
+    {"asset": ASSET, "operations": [OPERATION,*OPERATIONS], "mode": MODE, "fixture_version": 3},
     sort_keys=True).encode()).hexdigest()
 
 def config_hash(mode, asset=ASSET):
     if mode == MODE:
-        return hashlib.sha256(json.dumps({'asset':asset,'operations':[OPERATION,*OPERATIONS],'mode':MODE,'fixture_version':2},sort_keys=True).encode()).hexdigest()
+        return hashlib.sha256(json.dumps({'asset':asset,'operations':[OPERATION,*OPERATIONS],'mode':MODE,'fixture_version':3},sort_keys=True).encode()).hexdigest()
     return hashlib.sha256(b'lab.example.test|LAB_VERIFY|fixture_lab|/lab/fixture.sock|v1').hexdigest()
 
 def denial(job, authorization):
@@ -26,7 +26,8 @@ def denial(job, authorization):
         return "Operación fuera del catálogo sintético"
     if job["asset"] not in (('lab.example.test',) if lab else ASSETS):
         return "Activo o modo fuera del alcance sintético"
-    if job['operation']==OPERATION and job['asset']!=ASSET or job['operation']=='certificate_evidence' and job['asset'].startswith('repo:'):
+    if (job['operation']==OPERATION and job['asset']!=ASSET or
+            job['operation'] in CATALOG and job['asset'] not in CATALOG[job['operation']]['assets']):
         return 'Operación no compatible con el activo'
     if not authorization:
         return "Falta autorización explícita"

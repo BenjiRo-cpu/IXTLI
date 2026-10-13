@@ -28,7 +28,9 @@ def normalize(raw, job, now=None):
     # Only known fixtures are supported: unknown text/fields are never stored.
     if raw.get("synthetic") is not True or raw.get("asset") != job["asset"]:
         raise ValueError("Evidencia fuera del contrato sintético")
-    if raw.get("source") not in ("synthetic-fixture-v1", "isolated-lab-v1", "owned-asset-export-v1", "owned-ct-export-v1"):
+    from .adapters import CATALOG
+    sources = {entry['source'] for entry in CATALOG.values()}
+    if raw.get("source") not in ("synthetic-fixture-v1", "isolated-lab-v1", *sources):
         raise ValueError("Fuente no permitida")
     observed = raw.get("observed_at")
     dt = datetime.fromisoformat(observed.replace("Z", "+00:00"))
@@ -43,7 +45,7 @@ def normalize(raw, job, now=None):
              "provenance": "owned-synthetic-fixture", "synthetic": True,
              "redaction_policy": POLICY, "finding": "Señal sintética de certificado",
              "validity": "STALE" if now-dt.timestamp() > 86400*7 else "CURRENT"}
-    if raw['source'] in ('owned-asset-export-v1','owned-ct-export-v1'):
+    if raw['source'] in sources:
         from .adapters import Result
         result = Result.model_validate(raw.get('adapter_result'))
         # Canonical dates, never retain arbitrary strings inside metadata fields.
@@ -52,17 +54,28 @@ def normalize(raw, job, now=None):
         result.certificate_expiries=[datetime.fromtimestamp(timestamp(v),timezone.utc).isoformat() for v in result.certificate_expiries]
         if any(a != job['asset'] for a in result.matched_assets):
             raise ValueError('Resultado amplía el alcance')
-        expected = {'asset_discovery':('owned-asset-export-v1','asset_correlation'),
-                    'certificate_evidence':('owned-ct-export-v1','certificates_ct')}
+        expected = {op:(entry['source'],entry['capability']) for op,entry in CATALOG.items()}
         if expected.get(job.get('operation')) != (raw['source'],result.capability):
             raise ValueError('Procedencia no corresponde al adaptador')
+        if result.details is not None:
+            from .passive_contracts import canonical_date, seconds
+            detail_rows = result.details.checks if result.details.kind == 'email_posture' else result.details.services
+            for row in detail_rows:
+                if row.observed_at is not None:
+                    if seconds(row.observed_at) > dt.timestamp():
+                        raise ValueError('Detalle posterior a exportación')
+                    row.observed_at = canonical_date(row.observed_at)
+            if any(timestamp(value) > dt.timestamp() for value in result.observation_dates):
+                raise ValueError('Observación posterior a exportación')
+        if any(timestamp(value) > now for value in result.observation_dates):
+            raise ValueError('Observación futura')
         clean['capability']=result.capability
         clean['adapter_result']=result.model_dump()
         digest=raw.get('dataset_digest','')
         if not re.fullmatch('[0-9a-f]{64}',digest):
             raise ValueError('Huella de dataset inválida')
         clean['dataset_digest']=digest
-        clean['finding']={'FOUND':'Señal sintética corroborada o histórica',
+        clean['finding']={'FOUND':'Señal sintética para revisión; postura actual desconocida',
                           'NO_SIGNAL':'Sin señal en el conjunto sintético disponible',
                           'UNKNOWN':'Datos insuficientes, antiguos o contradictorios'}[result.status]
     # Deduplicate only within the same scope/mode/source, excluding ingest time.
