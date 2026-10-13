@@ -19,6 +19,7 @@ htmlcov/
 *.db-shm
 *.db-wal
 *.log
+docs/evidence/*.txt
 runtime/
 reports/private/
 gitleaks*.json

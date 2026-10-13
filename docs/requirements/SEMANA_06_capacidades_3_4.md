@@ -3,6 +3,7 @@
 Fecha de preparación: 12/10/2026, America/Mexico_City.
 Periodo original: 08–19/10/2026. Carga original: 48 horas planeadas, ocho jornadas L–V.
 Estado: planificación investigada; adaptadores nuevos y pruebas de Semana 6 todavía no implementados.
+Actualización de ejecución: implementada y verificada el 12/10/2026; consultar ../evidence/SEMANA_06_verificacion.md. Los estados pendientes y fechas objetivo descritos abajo corresponden al plan original, conservado para trazabilidad.
 Objetivo: entregar postura pasiva de correo y servicios/tecnologías indexados, integrados en el flujo existente y verificables con F07–F12.
 
 ## 1. Línea base y autoridad

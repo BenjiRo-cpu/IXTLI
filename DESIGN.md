@@ -148,9 +148,17 @@ Primer inicio: Sistema; sigue cambios del dispositivo. Claro y Oscuro manuales t
 
 ### Authorization and evidence
 
-Evaluación con activo exacto, capacidad, escenario sintético, operador y aprobación explícita. Dominio raíz, subdominios, IP y repositorios tienen alcances independientes. Cambiar activo, capacidad o escenario reinicia aprobación; cambiar apariencia no la reinicia. Botón deshabilitado mientras falten requisitos. Descubrimiento y correlación (`asset_discovery`) y certificados/CT (`certificate_evidence`) conservan sus compatibilidades; certificados no admite repositorios.
+Evaluación con activo exacto, capacidad, escenario sintético, operador y aprobación explícita. Dominio raíz, subdominios, IP y repositorios tienen alcances independientes. Cambiar activo, capacidad o escenario reinicia aprobación; cambiar apariencia no la reinicia. Botón deshabilitado mientras falten requisitos. El catálogo recibido de la API ofrece cuatro capacidades mediante el mismo Radix Select: descubrimiento y correlación (`asset_discovery`), certificados/CT (`certificate_evidence`), postura de correo (`email_posture`) y servicios y tecnologías indexados (`indexed_services`). La descripción de cada capacidad acompaña al selector en texto secundario; sus activos compatibles delimitan las opciones del selector de autorización. Descubrimiento admite los cuatro tipos de activo sintético; certificados y servicios indexados admiten dominios, subdominios e IP; correo admite dominios y subdominios. Ningún activo vecino hereda autorización.
 
 PASSIVE_PROD usa conjuntos sintéticos en el MVP. LAB_VERIFY aparece únicamente cuando el backend lo habilita, con destino y aprobación independientes. Trabajos mantienen estados reales, cancelación cuando corresponda y errores recuperables. Evidencia muestra hallazgo, fuente, fecha del conjunto, observaciones y estado textual; la evidencia histórica no acredita el estado actual del activo. API y worker reflejan conexión observada; la bitácora conserva acceso visible.
+
+### Evidence details
+
+Los trabajos con detalle de correo o servicios añaden una sección con nombre accesible debajo del resumen, compartida entre Trabajos y Evidencia. Un separador tonal y espacio de 20px distinguen el detalle sin otra superficie elevada. Encabezado en Segoe UI semibold (16px, interlineado 1.4), lista con separación de 16px y filas con borde discreto, radio control y relleno de 16px. Las cabeceras reúnen el dato principal y una etiqueta de estado, con ajuste a varias líneas; datos largos se parten para conservar el ancho disponible. Explicaciones usan 14px y metadatos secundarios 12px, ambos con interlineado 1.6. No añaden interacción ni movimiento propios.
+
+Las etiquetas traducen FOUND como «Señal para revisión», NO_SIGNAL como «Sin señal» y UNKNOWN como «Desconocido». Cobertura y versión del parser preceden a las filas; «Completa en el snapshot» delimita la lectura al conjunto observado. Correo distingue SPF, DMARC y selectores DKIM conocidos, con motivo textual, política y modo de prueba cuando existen, tipo y bits de clave reportados, fecha de observación y aviso de `pct` legacy ignorado cuando corresponde. Describe checks de configuración soportados: las dependencias SPF sin resolver y la falta de selectores conocidos mantienen incertidumbre; no autentica mensajes ni verifica firmas.
+
+Servicios muestra nombre, puerto/transporte, producto y versión reportados, motivo y fecha por observación. El estado vacío se refiere a la cobertura del conjunto y no demuestra ausencia global de exposición. Las observaciones indexadas no verifican puertos, versiones actuales ni CVE; una señal identifica interés para revisión, sin confirmar vulnerabilidad.
 
 ### Motion and job feedback
 

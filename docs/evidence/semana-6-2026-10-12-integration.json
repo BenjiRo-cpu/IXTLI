@@ -1,0 +1,540 @@
+{
+  "executed_at_utc": "2026-10-13T03:35:58.550802+00:00",
+  "scenarios": [
+    {
+      "fixture": "F01",
+      "operation": "asset_discovery",
+      "scenario": "positive",
+      "id": "3eb01823-3b58-498a-aff0-97c2d9cacb49",
+      "expected": "FOUND",
+      "observed": {
+        "capability": "asset_correlation",
+        "status": "FOUND",
+        "reason": "CORROBORATED",
+        "matched_assets": [
+          "demo.example.test"
+        ],
+        "rejected_out_of_scope": 1,
+        "current_posture": "UNKNOWN",
+        "observation_count": 1,
+        "observation_dates": [
+          "2026-09-30T18:00:00+00:00"
+        ],
+        "certificate_expiries": [],
+        "details": null,
+        "envelope_version": 0,
+        "policy_version": null
+      },
+      "dataset_digest": "3efd142866dbc09194588e14217e0d1f2d432061de3eb38a5b7b56f8d1fde96e"
+    },
+    {
+      "fixture": "F02",
+      "operation": "asset_discovery",
+      "scenario": "negative",
+      "id": "cf0c329f-2408-4850-a5a4-a5c00b62691b",
+      "expected": "NO_SIGNAL",
+      "observed": {
+        "capability": "asset_correlation",
+        "status": "NO_SIGNAL",
+        "reason": "NO_CORROBORATION",
+        "matched_assets": [],
+        "rejected_out_of_scope": 1,
+        "current_posture": "UNKNOWN",
+        "observation_count": 1,
+        "observation_dates": [
+          "2026-09-30T18:00:00+00:00"
+        ],
+        "certificate_expiries": [],
+        "details": null,
+        "envelope_version": 0,
+        "policy_version": null
+      },
+      "dataset_digest": "864ef87f383ab78069e70bb02d7b8408482458b78c525338195bae97ee9953c6"
+    },
+    {
+      "fixture": "F03",
+      "operation": "asset_discovery",
+      "scenario": "ambiguous",
+      "id": "0f805b7a-e396-4177-858f-8a62a385fc72",
+      "expected": "UNKNOWN",
+      "observed": {
+        "capability": "asset_correlation",
+        "status": "UNKNOWN",
+        "reason": "STALE_OR_CONFLICT",
+        "matched_assets": [],
+        "rejected_out_of_scope": 1,
+        "current_posture": "UNKNOWN",
+        "observation_count": 2,
+        "observation_dates": [
+          "2026-01-01T00:00:00+00:00",
+          "2026-09-30T18:00:00+00:00"
+        ],
+        "certificate_expiries": [],
+        "details": null,
+        "envelope_version": 0,
+        "policy_version": null
+      },
+      "dataset_digest": "817ed9b82e8ea35d4dcaf373ac30a7d4e56b4ab3a5dab37d9f27c3ebac16fe30"
+    },
+    {
+      "fixture": "F04",
+      "operation": "certificate_evidence",
+      "scenario": "positive",
+      "id": "de395199-39a0-48e8-9b07-c31ffb021718",
+      "expected": "FOUND",
+      "observed": {
+        "capability": "certificates_ct",
+        "status": "FOUND",
+        "reason": "HISTORICAL_EXPIRY",
+        "matched_assets": [
+          "demo.example.test"
+        ],
+        "rejected_out_of_scope": 0,
+        "current_posture": "UNKNOWN",
+        "observation_count": 1,
+        "observation_dates": [
+          "2026-09-30T18:00:00+00:00"
+        ],
+        "certificate_expiries": [
+          "2026-09-01T00:00:00+00:00"
+        ],
+        "details": null,
+        "envelope_version": 0,
+        "policy_version": null
+      },
+      "dataset_digest": "f552108e1243bdc867107abba20f396419de4e8e75be68e05b8f7252582e637b"
+    },
+    {
+      "fixture": "F05",
+      "operation": "certificate_evidence",
+      "scenario": "negative",
+      "id": "57436f26-7e8e-426f-be7e-3c56966ae999",
+      "expected": "NO_SIGNAL",
+      "observed": {
+        "capability": "certificates_ct",
+        "status": "NO_SIGNAL",
+        "reason": "NO_HISTORICAL_SIGNAL",
+        "matched_assets": [
+          "demo.example.test"
+        ],
+        "rejected_out_of_scope": 0,
+        "current_posture": "UNKNOWN",
+        "observation_count": 1,
+        "observation_dates": [
+          "2026-09-30T18:00:00+00:00"
+        ],
+        "certificate_expiries": [
+          "2027-01-01T00:00:00+00:00"
+        ],
+        "details": null,
+        "envelope_version": 0,
+        "policy_version": null
+      },
+      "dataset_digest": "2aac8a6acbcf79edba3e735435ebf5164d9949047409146700f75fadd81f0ee5"
+    },
+    {
+      "fixture": "F06",
+      "operation": "certificate_evidence",
+      "scenario": "ambiguous",
+      "id": "58d8c23d-fd23-4553-b22e-70346d7e2120",
+      "expected": "UNKNOWN",
+      "observed": {
+        "capability": "certificates_ct",
+        "status": "UNKNOWN",
+        "reason": "STALE_OR_CONFLICT",
+        "matched_assets": [
+          "demo.example.test"
+        ],
+        "rejected_out_of_scope": 0,
+        "current_posture": "UNKNOWN",
+        "observation_count": 1,
+        "observation_dates": [
+          "2026-01-01T00:00:00+00:00"
+        ],
+        "certificate_expiries": [
+          "2027-01-01T00:00:00+00:00"
+        ],
+        "details": null,
+        "envelope_version": 0,
+        "policy_version": null
+      },
+      "dataset_digest": "1cceeffb46d77cfe5d107d3904f22ef07893060ef70f48e735b9bbed96bca117"
+    },
+    {
+      "fixture": "F07",
+      "operation": "email_posture",
+      "scenario": "positive",
+      "id": "fdd8c660-4c71-4e5b-8508-041d51f2ead6",
+      "expected": "FOUND",
+      "observed": {
+        "capability": "email_posture",
+        "status": "FOUND",
+        "reason": "OBSERVED_SIGNAL",
+        "matched_assets": [
+          "demo.example.test"
+        ],
+        "rejected_out_of_scope": 0,
+        "current_posture": "UNKNOWN",
+        "observation_count": 3,
+        "observation_dates": [
+          "2026-10-12T18:00:00+00:00"
+        ],
+        "certificate_expiries": [],
+        "details": {
+          "kind": "email_posture",
+          "coverage": "COMPLETE",
+          "parser_version": "mail-snapshot-rfc9989-v1",
+          "scope": "EXACT_RECORD_ONLY",
+          "checks": [
+            {
+              "kind": "SPF",
+              "status": "FOUND",
+              "reason": "PERMISSIVE_SPF",
+              "observed_at": "2026-10-12T18:00:00+00:00",
+              "coverage": "COMPLETE",
+              "selector": null,
+              "policy": "+",
+              "testing": false,
+              "key_type": null,
+              "reported_key_bits": null,
+              "legacy_pct_ignored": false,
+              "alignment_spf": null,
+              "alignment_dkim": null
+            },
+            {
+              "kind": "DMARC",
+              "status": "FOUND",
+              "reason": "NO_ENFORCEMENT",
+              "observed_at": "2026-10-12T18:00:00+00:00",
+              "coverage": "COMPLETE",
+              "selector": null,
+              "policy": "none",
+              "testing": false,
+              "key_type": null,
+              "reported_key_bits": null,
+              "legacy_pct_ignored": false,
+              "alignment_spf": "r",
+              "alignment_dkim": "r"
+            },
+            {
+              "kind": "DKIM",
+              "status": "NO_SIGNAL",
+              "reason": "SUPPORTED_SNAPSHOT",
+              "observed_at": "2026-10-12T18:00:00+00:00",
+              "coverage": "COMPLETE",
+              "selector": "selector1",
+              "policy": null,
+              "testing": false,
+              "key_type": "rsa",
+              "reported_key_bits": 2048,
+              "legacy_pct_ignored": false,
+              "alignment_spf": null,
+              "alignment_dkim": null
+            }
+          ]
+        },
+        "envelope_version": 1,
+        "policy_version": "passive-snapshot-v1"
+      },
+      "dataset_digest": "1e7ca9cc8308dff1f512a8527c76a3527f22f9dacc872fd6393447b0091a17b7"
+    },
+    {
+      "fixture": "F08",
+      "operation": "email_posture",
+      "scenario": "negative",
+      "id": "7cb4a1fb-c406-40ab-8329-7f161a03e5fc",
+      "expected": "NO_SIGNAL",
+      "observed": {
+        "capability": "email_posture",
+        "status": "NO_SIGNAL",
+        "reason": "NO_SUPPORTED_SIGNAL",
+        "matched_assets": [
+          "demo.example.test"
+        ],
+        "rejected_out_of_scope": 0,
+        "current_posture": "UNKNOWN",
+        "observation_count": 3,
+        "observation_dates": [
+          "2026-10-12T18:00:00+00:00"
+        ],
+        "certificate_expiries": [],
+        "details": {
+          "kind": "email_posture",
+          "coverage": "COMPLETE",
+          "parser_version": "mail-snapshot-rfc9989-v1",
+          "scope": "EXACT_RECORD_ONLY",
+          "checks": [
+            {
+              "kind": "SPF",
+              "status": "NO_SIGNAL",
+              "reason": "SUPPORTED_SNAPSHOT",
+              "observed_at": "2026-10-12T18:00:00+00:00",
+              "coverage": "COMPLETE",
+              "selector": null,
+              "policy": "-",
+              "testing": false,
+              "key_type": null,
+              "reported_key_bits": null,
+              "legacy_pct_ignored": false,
+              "alignment_spf": null,
+              "alignment_dkim": null
+            },
+            {
+              "kind": "DMARC",
+              "status": "NO_SIGNAL",
+              "reason": "SUPPORTED_SNAPSHOT",
+              "observed_at": "2026-10-12T18:00:00+00:00",
+              "coverage": "COMPLETE",
+              "selector": null,
+              "policy": "reject",
+              "testing": false,
+              "key_type": null,
+              "reported_key_bits": null,
+              "legacy_pct_ignored": false,
+              "alignment_spf": "r",
+              "alignment_dkim": "r"
+            },
+            {
+              "kind": "DKIM",
+              "status": "NO_SIGNAL",
+              "reason": "SUPPORTED_SNAPSHOT",
+              "observed_at": "2026-10-12T18:00:00+00:00",
+              "coverage": "COMPLETE",
+              "selector": "selector1",
+              "policy": null,
+              "testing": false,
+              "key_type": "rsa",
+              "reported_key_bits": 2048,
+              "legacy_pct_ignored": false,
+              "alignment_spf": null,
+              "alignment_dkim": null
+            }
+          ]
+        },
+        "envelope_version": 1,
+        "policy_version": "passive-snapshot-v1"
+      },
+      "dataset_digest": "1f8afefc63d632e7562851526e4ee00d88316cae1be043baeaa16df45b995e64"
+    },
+    {
+      "fixture": "F09",
+      "operation": "email_posture",
+      "scenario": "ambiguous",
+      "id": "252e1a31-724a-4616-928d-faee302dd42c",
+      "expected": "UNKNOWN",
+      "observed": {
+        "capability": "email_posture",
+        "status": "UNKNOWN",
+        "reason": "INCOMPLETE",
+        "matched_assets": [
+          "demo.example.test"
+        ],
+        "rejected_out_of_scope": 0,
+        "current_posture": "UNKNOWN",
+        "observation_count": 2,
+        "observation_dates": [
+          "2026-01-01T00:00:00+00:00"
+        ],
+        "certificate_expiries": [],
+        "details": {
+          "kind": "email_posture",
+          "coverage": "COMPLETE",
+          "parser_version": "mail-snapshot-rfc9989-v1",
+          "scope": "EXACT_RECORD_ONLY",
+          "checks": [
+            {
+              "kind": "SPF",
+              "status": "UNKNOWN",
+              "reason": "STALE",
+              "observed_at": "2026-01-01T00:00:00+00:00",
+              "coverage": "COMPLETE",
+              "selector": null,
+              "policy": null,
+              "testing": false,
+              "key_type": null,
+              "reported_key_bits": null,
+              "legacy_pct_ignored": false,
+              "alignment_spf": null,
+              "alignment_dkim": null
+            },
+            {
+              "kind": "DMARC",
+              "status": "UNKNOWN",
+              "reason": "STALE",
+              "observed_at": "2026-01-01T00:00:00+00:00",
+              "coverage": "COMPLETE",
+              "selector": null,
+              "policy": null,
+              "testing": false,
+              "key_type": null,
+              "reported_key_bits": null,
+              "legacy_pct_ignored": false,
+              "alignment_spf": null,
+              "alignment_dkim": null
+            },
+            {
+              "kind": "DKIM",
+              "status": "UNKNOWN",
+              "reason": "MISSING_SELECTOR",
+              "observed_at": null,
+              "coverage": "COMPLETE",
+              "selector": null,
+              "policy": null,
+              "testing": false,
+              "key_type": null,
+              "reported_key_bits": null,
+              "legacy_pct_ignored": false,
+              "alignment_spf": null,
+              "alignment_dkim": null
+            }
+          ]
+        },
+        "envelope_version": 1,
+        "policy_version": "passive-snapshot-v1"
+      },
+      "dataset_digest": "0e69c0ca5b34aebf41b582b4834f079b603c7c489b0dd99e3bc25b7558fcec5b"
+    },
+    {
+      "fixture": "F10",
+      "operation": "indexed_services",
+      "scenario": "positive",
+      "id": "928f99ce-1420-4568-89c4-5500bbe06b19",
+      "expected": "FOUND",
+      "observed": {
+        "capability": "indexed_services",
+        "status": "FOUND",
+        "reason": "OBSERVED_SIGNAL",
+        "matched_assets": [
+          "demo.example.test"
+        ],
+        "rejected_out_of_scope": 1,
+        "current_posture": "UNKNOWN",
+        "observation_count": 1,
+        "observation_dates": [
+          "2026-10-12T18:00:00+00:00"
+        ],
+        "certificate_expiries": [],
+        "details": {
+          "kind": "indexed_services",
+          "coverage": "COMPLETE",
+          "parser_version": "indexed-snapshot-v1",
+          "review_catalog": "services-review-v1",
+          "services": [
+            {
+              "port": 23,
+              "transport": "tcp",
+              "service": "telnet",
+              "product": "TelnetServer",
+              "version": "1.0",
+              "observed_at": "2026-10-12T18:00:00+00:00",
+              "source_record_id": "idx-1",
+              "status": "FOUND",
+              "reason": "SERVICE_REVIEW"
+            }
+          ]
+        },
+        "envelope_version": 1,
+        "policy_version": "passive-snapshot-v1"
+      },
+      "dataset_digest": "4cbbd4bd6480b7b9bf38a802f3643204fc4c27cb8af4a907fdeb0d04ab8140bc"
+    },
+    {
+      "fixture": "F11",
+      "operation": "indexed_services",
+      "scenario": "negative",
+      "id": "231603a5-59dd-4c0b-b6fb-e15d68bc93b5",
+      "expected": "NO_SIGNAL",
+      "observed": {
+        "capability": "indexed_services",
+        "status": "NO_SIGNAL",
+        "reason": "NO_SUPPORTED_SIGNAL",
+        "matched_assets": [
+          "demo.example.test"
+        ],
+        "rejected_out_of_scope": 1,
+        "current_posture": "UNKNOWN",
+        "observation_count": 1,
+        "observation_dates": [
+          "2026-10-12T18:00:00+00:00"
+        ],
+        "certificate_expiries": [],
+        "details": {
+          "kind": "indexed_services",
+          "coverage": "COMPLETE",
+          "parser_version": "indexed-snapshot-v1",
+          "review_catalog": "services-review-v1",
+          "services": [
+            {
+              "port": 443,
+              "transport": "tcp",
+              "service": "https",
+              "product": "nginx",
+              "version": "1.24.0",
+              "observed_at": "2026-10-12T18:00:00+00:00",
+              "source_record_id": "idx-1",
+              "status": "NO_SIGNAL",
+              "reason": "NO_INDEXED_SIGNAL"
+            }
+          ]
+        },
+        "envelope_version": 1,
+        "policy_version": "passive-snapshot-v1"
+      },
+      "dataset_digest": "b51f1d8d99673d83733237e06f663864a472d791624007f860e6855672e8faaf"
+    },
+    {
+      "fixture": "F12",
+      "operation": "indexed_services",
+      "scenario": "ambiguous",
+      "id": "5f247e13-f57c-48d3-a6db-7d621bff8c27",
+      "expected": "UNKNOWN",
+      "observed": {
+        "capability": "indexed_services",
+        "status": "UNKNOWN",
+        "reason": "INCOMPLETE",
+        "matched_assets": [
+          "demo.example.test"
+        ],
+        "rejected_out_of_scope": 1,
+        "current_posture": "UNKNOWN",
+        "observation_count": 1,
+        "observation_dates": [
+          "2026-01-01T00:00:00+00:00"
+        ],
+        "certificate_expiries": [],
+        "details": {
+          "kind": "indexed_services",
+          "coverage": "COMPLETE",
+          "parser_version": "indexed-snapshot-v1",
+          "review_catalog": "services-review-v1",
+          "services": [
+            {
+              "port": 443,
+              "transport": "tcp",
+              "service": "https",
+              "product": "nginx",
+              "version": "1.24.0",
+              "observed_at": "2026-01-01T00:00:00+00:00",
+              "source_record_id": "idx-1",
+              "status": "UNKNOWN",
+              "reason": "STALE"
+            }
+          ]
+        },
+        "envelope_version": 1,
+        "policy_version": "passive-snapshot-v1"
+      },
+      "dataset_digest": "be68cd35efe091d93d8d7360b6458579283bfc64418f2f29fd86aaf3c238b959"
+    }
+  ],
+  "scope_inheritance_denied": true,
+  "mail_ip_denied": true,
+  "kernel_egress": {
+    "app": "DENIED",
+    "worker": "DENIED"
+  },
+  "stop_start_persistence": "PASS",
+  "raw_canaries_absent": true,
+  "real_assets_contacted": false,
+  "provider": "owned synthetic snapshots"
+}

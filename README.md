@@ -20,7 +20,7 @@
 
 IXTLI nace como un proyecto académico de investigación de superficie externa y evaluación de activos autorizados. Su principio operativo es concreto: **cada evaluación necesita un alcance explícito; cada resultado necesita evidencia y contexto**.
 
-La versión actual implementa ese recorrido con conjuntos sintéticos propios. Permite experimentar con descubrimiento, correlación y certificados sin consultar proveedores ni enviar tráfico a activos reales. La autorización, las políticas y el cálculo son deterministas.
+La versión actual implementa ese recorrido con conjuntos sintéticos propios. Permite experimentar con descubrimiento, certificados, postura de correo y servicios indexados sin consultar proveedores ni enviar tráfico a activos reales. La autorización, las políticas y el cálculo son deterministas.
 
 > **Estado actual:** instancia local de un operador, con API, interfaz, worker y persistencia. Ingesta real, proveedores externos, modelos de IA operativos y publicación de reportes permanecen pendientes.
 
@@ -30,11 +30,13 @@ La versión actual implementa ese recorrido con conjuntos sintéticos propios. P
 | :--- | :--- | :--- |
 | **Descubrimiento y correlación** | Procesa exportaciones sintéticas y relaciona señales de activos. | Activo, procedencia, fechas y contexto del conjunto. |
 | **Certificados y CT** | Examina datos sintéticos de certificados y Certificate Transparency. | Observaciones históricas y límites de interpretación. |
+| **Postura de correo** | Interpreta SPF/DMARC exactos y metadatos de selectores DKIM conocidos. | Checks, cobertura, fechas y perfil RFC 9989; no autentica mensajes. |
+| **Servicios indexados** | Examina servicios y tecnologías reportados en snapshots sintéticos. | Puerto, transporte, versión reportada y conflictos; no comprueba CVE ni exposición actual. |
 | **Ejecución autorizada** | Exige operador, consentimiento y permiso por activo/modo; el worker revalida. | Aprobación independiente y bitácora de ejecución. |
 | **Evidencia trazable** | Normaliza campos permitidos, aplica HMAC y referencia duplicados. | Fuente, vigencia, huellas y retención sintética. |
 | **Operación local** | Permite consultar trabajos, cancelación y eventos persistentes. | Estado real del trabajo y salud observada de API/worker. |
 
-Tres escenarios —**positivo, negativo y ambiguo**— permiten explorar las dos capacidades. Aprobar un dominio raíz no autoriza sus subdominios, IP ni repositorios; cada activo descubierto necesita su propio permiso.
+Tres escenarios —**positivo, negativo y ambiguo**— permiten explorar las cuatro capacidades. Aprobar un dominio raíz no autoriza sus subdominios, IP ni repositorios; cada activo descubierto necesita su propio permiso.
 
 ### La incertidumbre también es un resultado
 
@@ -140,9 +142,9 @@ SQLite se conserva en el volumen `ixtli_data`. **No uses `docker compose down -v
 
 ## Verificación reproducible
 
-La suite actual contiene **52 pruebas**; su última ejecución local de Windows pasó el **2 de octubre de 2026**. La evidencia histórica de Semana 5 documenta también Windows/Linux y seis escenarios integrados en Docker. Son resultados de ejecuciones identificadas, no un sello de seguridad ni una garantía de otros entornos.
+La suite actual contiene **113 pruebas**, aprobadas en Windows y Linux el **12 de octubre de 2026**. La integración Docker comprobó F01–F12, permisos exactos, egreso bloqueado y persistencia. Son resultados de ejecuciones identificadas, no un sello de seguridad ni una garantía de otros entornos.
 
-[Resultados y límites de Semana 5 →](docs/evidence/SEMANA_05_verificacion.md)
+[Resultados y límites de Semana 6 →](docs/evidence/SEMANA_06_verificacion.md)
 
 <details>
 <summary><strong>Ejecutar pruebas e integración</strong></summary>
@@ -219,7 +221,9 @@ IXTLI/
 | [Decisiones](docs/decisions/README.md) | Consultar elecciones técnicas y consecuencias. |
 | [Diseño](DESIGN.md) | Conservar identidad, temas, movimiento y accesibilidad. |
 | [Especificación](docs/requirements/SEMANA_02_especificacion_v0.1.md) | Revisar requisitos y alcance. |
-| [Capacidades de Semana 5](docs/requirements/SEMANA_05_capacidades_1_2.md) | Consultar los adaptadores sintéticos actuales. |
+| [Capacidades de Semana 5](docs/requirements/SEMANA_05_capacidades_1_2.md) | Descubrimiento y certificados sintéticos. |
+| [Plan de Semana 6](docs/requirements/SEMANA_06_capacidades_3_4.md) | Postura de correo y servicios indexados. |
+| [Puntos de recuperación](docs/operations/SEMANA_06_recuperacion.md) | Commits, imagen y backup SQLite previo. |
 | [Materiales de terceros](THIRD_PARTY_NOTICES.md) | Licencias y atribuciones. |
 
 <details>
