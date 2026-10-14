@@ -1,5 +1,6 @@
 import {useId, useState} from 'react';
 import * as Select from '@radix-ui/react-select';
+import {MorphingIcon} from './MorphingIcon';
 
 export function CheckIcon(){
   return <svg viewBox="0 0 24 24" className="control-icon" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>;
@@ -15,7 +16,7 @@ export function SelectField({label,value,options,onValueChange}:Props){
     <label htmlFor={id}>{label}</label>
     <Select.Root value={value} onValueChange={onValueChange} open={open} onOpenChange={setOpen}>
       <Select.Trigger id={id} className="select-trigger">
-        <Select.Value/><Select.Icon className="select-chevron"><svg viewBox="0 0 24 24" className="control-icon" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></Select.Icon>
+        <Select.Value/><Select.Icon className="select-chevron"><MorphingIcon icon={open?'chevronUp':'chevronDown'}/></Select.Icon>
       </Select.Trigger>
       <Select.Portal>
         <Select.Content className="select-content overlay" position="popper" sideOffset={8} collisionPadding={12} align="start" aria-label={label}>

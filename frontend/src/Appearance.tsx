@@ -2,6 +2,7 @@ import {useEffect,useState} from 'react';
 import * as Menu from '@radix-ui/react-dropdown-menu';
 import * as Popover from '@radix-ui/react-popover';
 import {CheckIcon} from './SelectField';
+import {MorphingIcon} from './MorphingIcon';
 type Preference='light'|'dark'|'system';
 declare global {interface Window {IxtliAppearance:{get:()=>Preference;set:(value:Preference)=>void}}}
 const labels:Record<Preference,string>={light:'Claro',dark:'Oscuro',system:'Sistema'};
@@ -28,7 +29,7 @@ export function Appearance(){
       </Menu.Content></Menu.Portal>
     </Menu.Root>
     <Popover.Root open={panel==='about'} onOpenChange={open=>changePanel('about',open)}>
-      <Popover.Trigger asChild><button id="info" aria-label="Acerca de IXTLI"><svg className="info-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".8"/></svg></button></Popover.Trigger>
+      <Popover.Trigger asChild><button id="info" aria-label={panel==='about'?'Cerrar información de IXTLI':'Acerca de IXTLI'}><MorphingIcon className="info-glyph" icon={panel==='about'?'close':'information'}/></button></Popover.Trigger>
       <Popover.Portal><Popover.Content className="about-ixtli overlay" sideOffset={8} collisionPadding={12} align="end" aria-labelledby="about-title" aria-describedby="about-description">
         <h2 id="about-title">Acerca de IXTLI</h2><p id="about-description">IXTLI te ayuda a entender información sobre sitios, certificados, correo y servicios registrados. Esta versión usa datos de ejemplo y no revisa recursos reales. Cada revisión necesita tu permiso. Los datos anteriores no permiten confirmar la situación actual.</p>
         <Popover.Close asChild><button className="quiet-button">Cerrar</button></Popover.Close>

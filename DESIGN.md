@@ -164,6 +164,10 @@ Resultados usa tipografía de cuerpo para la conclusión, grupos separados sin t
 
 ### Motion and job feedback
 
+Los selectores usan Morphicons 1.7.1 para transformar el chevron entre abierto y cerrado; Información transforma su interior de i a cierre conservando el marco octagonal. Los paths propios viven en `MorphingIcon.tsx`, con tamaño estable, trazo heredado y SVG decorativo; la etiqueta accesible pertenece al botón. El botón de Información cambia su nombre a Cerrar información de IXTLI mientras está abierto. La piedra de Apariencia y el barrido de obsidiana conservan su implementación.
+
+La física compartida usa stiffness 1200 y damping 65, sin rotación CSS superpuesta. La duración depende del motor, no de un timeout fijo; la muestra inspeccionada se estabilizó en aproximadamente 270 ms. `reducedMotion="user"` respeta el sistema y la modalidad de teclado fuerza `always`, con intercambio inmediato. `useInputModality` comunica los cambios a los iconos mediante un evento; paths y configuración estables evitan reiniciar el morph por polling. Inspección y límites: [Morphicons](docs/ui/MORPHICONS.md).
+
 Puntero: pulsación 120ms, apertura 180ms, cierre 120ms, entrada de sección 220ms y respuesta de estado/color 160ms, con `cubic-bezier(.23,1,.32,1)`. Overlays se desplazan 4px con escala .98; secciones 4px y estados 2px. Trabajos animan únicamente firmas nuevas de id/estado/resultado; la consulta repetida no reinicia respuesta ni anuncios. El estado se anuncia con role=status y aria-live=polite.
 
 **The Respuesta inmediata Rule.** La modalidad de teclado se registra en la raíz, también para overlays portados, y elimina transiciones, entradas animadas y escala de pulsación. Movimiento reducido elimina animaciones y transiciones y oculta el barrido. No añadir movimiento ornamental repetitivo durante trabajo.

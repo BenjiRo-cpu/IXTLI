@@ -14,7 +14,7 @@ Un MVP local con resultados en lenguaje cotidiano y una vista técnica para prof
 
 [Comenzar](#arranque-local) · [Interfaz](#una-identidad-propia) · [Arquitectura](#del-permiso-a-la-evidencia) · [Desarrollo agéntico](#cómo-construimos-ixtli) · [Documentación](#explora-el-proyecto)
 
-**4 capacidades** &nbsp; / &nbsp; **12 escenarios de integración** &nbsp; / &nbsp; **113 pruebas backend + 15 frontend**
+**4 capacidades** &nbsp; / &nbsp; **12 escenarios de integración** &nbsp; / &nbsp; **113 pruebas backend + 17 frontend**
 
 </div>
 
@@ -105,6 +105,8 @@ Formulario capturado el 13 de octubre de 2026; vista móvil correspondiente a la
 
 La apariencia **Claro / Oscuro / Sistema** se conserva entre visitas. Navegación y fondo permanecen anclados mientras el contenido central se desplaza. Un reflejo descendente recorre únicamente las líneas de obsidiana; las facetas son estáticas y el movimiento reducido desactiva el barrido. Cambiar de tema conserva el formulario y su aprobación.
 
+Los desplegables y el botón de información incorporan pequeñas transformaciones de iconos con **Morphicons**, usando trazos propios. Las acciones de teclado y el movimiento reducido tienen respuesta inmediata. [Implementación e inspección visual →](docs/ui/MORPHICONS.md)
+
 [Sistema visual →](DESIGN.md) · [Lenguaje, interacción y validación →](docs/ui/LENGUAJE_CLARO.md)
 
 ## Del permiso a la evidencia
@@ -183,12 +185,12 @@ SQLite se conserva en el volumen `ixtli_data`. **No uses `docker compose down -v
 
 ## Verificación reproducible
 
-Verificación registrada el **12 de octubre de 2026**:
+Verificación base registrada el **12 de octubre de 2026**, con pruebas frontend e inspección de Morphicons actualizadas el **14 de octubre**:
 
 | Capa | Evidencia |
 | :--- | :--- |
 | **Backend** | 113 pruebas aprobadas en Windows y las mismas 113 en Linux. |
-| **Frontend** | 15 pruebas: ocho de presentación y siete de renderizado SSR. |
+| **Frontend** | 17 pruebas: ocho de presentación y nueve de renderizado SSR, incluidos los iconos. |
 | **Integración** | F01–F12 por API/worker, permisos exactos, egreso bloqueado y persistencia Stop/Start. |
 | **Interfaz** | Cuatro ejecuciones sintéticas desde navegador; temas, móvil, teclado, retorno de foco y movimiento reducido revisados. |
 | **Compilación** | TypeScript y build Vite/Docker aprobados. |

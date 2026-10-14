@@ -35,6 +35,7 @@ La aprobación no se amplía a activos descubiertos. UNKNOWN no implica éxito n
 - `frontend/src/main.tsx`: navegación, formulario, consentimiento, polling e integración de vistas. Escenario y laboratorio se agrupan en Opciones de demostración.
 - `frontend/src/JobRow.tsx`: seguimiento y cancelación disponible según el estado de ejecución.
 - `frontend/src/SelectField.tsx` y `Appearance.tsx`: controles accesibles y preferencia Claro/Oscuro/Sistema.
+- `frontend/src/MorphingIcon.tsx`: paths propios y binding React de Morphicons 1.7.1 para chevrons e información/cierre; `motion.ts` notifica la modalidad de entrada para que el teclado tenga respuesta inmediata. La preferencia de movimiento reducido se respeta dentro del motor JavaScript.
 
 Cambiar recurso, capacidad, escenario o modo retira el consentimiento correspondiente. Abrir opciones, navegar o cambiar apariencia conserva el formulario. La simplificación del lenguaje no cambia API, permisos ni almacenamiento. Finalizada describe la ejecución y es independiente de la conclusión de la evidencia.
 

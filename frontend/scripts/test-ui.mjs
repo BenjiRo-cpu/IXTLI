@@ -1,4 +1,4 @@
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
@@ -11,15 +11,32 @@ function moduleUrl(url){
   const source=readFileSync(url,'utf8');
   const js=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext,jsx:ts.JsxEmit.ReactJSX}}).outputText;
   const resolved=js.replace(/from (["'])([^"']+)\1/g,(_,quote,spec)=>{
-    const target=spec.startsWith('.')?moduleUrl(new URL(spec+(spec==='./SelectField'?'.tsx':'.ts'),url)):new URL('file:///'+require.resolve(spec).replaceAll('\\','/')).href;
+    const target=spec.startsWith('.')?moduleUrl(new URL(spec+(existsSync(new URL(spec+'.tsx',url))?'.tsx':'.ts'),url)):new URL('file:///'+require.resolve(spec).replaceAll('\\','/')).href;
     return `from ${quote}${target}${quote}`;
   });
   const result='data:text/javascript;base64,'+Buffer.from(resolved).toString('base64');cache.set(url.href,result);return result;
 }
 const {FriendlyResult,FriendlyHistory,TechnicalView}=await import(moduleUrl(new URL('../src/Results.tsx',import.meta.url)));
 const {JobRow}=await import(moduleUrl(new URL('../src/JobRow.tsx',import.meta.url)));
+const {MorphingIcon}=await import(moduleUrl(new URL('../src/MorphingIcon.tsx',import.meta.url)));
 const job=(result,state='COMPLETED')=>({id:'private-id',asset:'demo.example.test',operation:'email_posture',state,result,created_at:0});
 const render=(Component,props)=>renderToStaticMarkup(createElement(Component,props));
+
+test('morphing controls have a static decorative SVG without requiring browser globals',()=>{
+  for(const icon of ['chevronDown','chevronUp','information','close']){
+    const html=render(MorphingIcon,{icon});
+    assert.match(html,/aria-hidden="true"/);assert.match(html,/focusable="false"/);
+    assert.match(html,/<path[^>]+d="[^"]+"/);assert.match(html,/viewBox="0 0 24 24"/);
+    assert.doesNotMatch(html,/<title|role="img"/);
+  }
+});
+test('open and closed morphing controls render distinct states at the same dimensions',()=>{
+  for(const [from,to] of [['chevronDown','chevronUp'],['information','close']]){
+    const a=render(MorphingIcon,{icon:from}),b=render(MorphingIcon,{icon:to});
+    assert.notEqual(a.match(/ d="([^"]+)"/)[1],b.match(/ d="([^"]+)"/)[1]);
+    assert.equal(a.match(/viewBox="[^"]+"/)[0],b.match(/viewBox="[^"]+"/)[0]);
+  }
+});
 const mail=status=>JSON.stringify({asset:'demo.example.test',source:'owned-mail-export-v1',observed_at:'2026-10-12T18:00:00Z',adapter_result:{status,reason:'OBSERVED_SIGNAL',details:{kind:'email_posture',coverage:'COMPLETE',parser_version:'internal-parser',checks:[{kind:'SPF',status,reason:'PERMISSIVE_SPF',policy:'+',key_type:'rsa',reported_key_bits:2048,observed_at:'2026-01-01T00:00:00Z'}]}}});
 test('ordinary results explain mail without raw identifiers, siglas or policy values',()=>{
   const html=render(FriendlyResult,{job:job(mail('FOUND'))});

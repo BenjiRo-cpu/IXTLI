@@ -53,7 +53,7 @@ article input:not([type=checkbox]){display:block}
 .select-trigger{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;font-size:14px}
 .select-trigger>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .select-trigger[data-state=open]{border-color:var(--focus-border)}
-.select-chevron{display:flex;flex-shrink:0;transition:transform var(--open) var(--ease-out);color:var(--title-accent)}.select-trigger[data-state=open] .select-chevron{transform:rotate(180deg)}
+.select-chevron{display:flex;flex-shrink:0;color:var(--title-accent)}
 article input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px;flex-shrink:0}
 article label.check{min-height:44px;display:flex;gap:10px;align-items:center;line-height:1.7;margin-top:14px}.check input{margin:0}
 .action-button,.quiet-button{min-height:44px;border-radius:8px;padding:12px 18px;font-size:14px;font-weight:600}
