@@ -8,6 +8,8 @@ Preparación: 21/10/2026. Los procedimientos de restauración siguientes son una
 | --- | --- |
 | `402cefa` | Referencia remota observada antes de Fase 0 |
 | `d3fd300` | Línea base local funcional: cuatro capacidades, lenguaje simplificado y Morphicons |
+| `48d9af0` | Fase 0 cerrada; base previa a los contratos S7 |
+| `2d4291f` | Contratos y permisos Fase 1; catálogo v4, cuatro capacidades ejecutables y dos preparadas |
 | Commit `docs: define S7 and S8 implementation and recovery plan` | Plan, matriz, acta y esta guía. Consultar hash con `git log` |
 | Backup `pre-s7-d3fd300-20261021.sqlite3` | Snapshot consistente SQLite v4, conservado en volumen y host ignorado |
 
@@ -46,6 +48,14 @@ Las imágenes `ixtli:dev` y `ixtli:test` y sus digests de Fase 0 están en el ac
 
 La restauración al snapshot de Fase 0 descartaría cambios posteriores. No se proporcionan comandos destructivos automáticos: la elección de datos y esquema debe revisarse con el estado real al momento de la recuperación.
 
-## Preparación para Fase 1
+## Checkpoint adicional de Fase 1
 
-La siguiente fase está descrita en el [plan S7/S8](../requirements/S7_S8_plan_desarrollo.md). Requiere aprobación explícita. Confirmar Git limpio, respaldo disponible y runtime compatible al comenzar. Registrar hashes reales al cerrar cada incremento; los mensajes de commit propuestos en el plan aún no son checkpoints existentes.
+Antes de desplegar Fase 1 se preservó la imagen `ixtli:s7-f1-baseline-48d9af0` y un segundo snapshot consistente. Copia host: `runtime/backups/pre-s7-f1-48d9af0-20261021.sqlite3`; copia volumen: `/data/backups/pre-s7-f1-48d9af0-20261021.sqlite3`. Tamaño: 192512 bytes; SHA-256: `bcfc45957514a3d71cdd50dbb7b79d0b83f7094457c8860111285dfc2dc16170`. Integridad correcta, cero violaciones FK. Sigue fuera de Git.
+
+Fase 1 no cambia el esquema SQLite v4. Para retirar sólo este incremento, tras conservar trabajo posterior y revisar estado, `git revert 2d4291f` revierte contratos/política/pruebas; después reconstruir app y arrancar app/worker con el volumen existente. No se ejecutó esa reversión durante la entrega. La documentación puede conservarse como registro histórico. La imagen preservada permite un retorno temporal con override local del mismo modo que la [guía S6](SEMANA_06_recuperacion.md), usando el tag S7 indicado y comprobando compatibilidad antes de arrancar.
+
+El catálogo cambia de huella: las aprobaciones pasivas anteriores se rechazan en Fase 1 sin alterar sus filas. Revertir a la política anterior puede hacerlas válidas otra vez si siguen vigentes; renovar consentimiento después de una recuperación y no utilizar rollback para ampliar permisos. No restaurar datos automáticamente al revertir código.
+
+## Preparación para Fase 2
+
+La siguiente fase es el [adaptador de identidades](../requirements/S7_fase_2_identidades.md), pendiente de aprobación explícita. Confirmar Git limpio, respaldo disponible y runtime compatible al comenzar. Registrar hashes reales al cerrar cada incremento; los mensajes propuestos para fases futuras todavía no son checkpoints existentes.

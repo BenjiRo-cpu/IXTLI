@@ -1,6 +1,6 @@
 # Semanas 7 y 8 — plan de desarrollo por fases
 
-Preparación efectiva: 21/10/2026, America/Mexico_City. Fase 0 cerrada; Fases 1–7 pendientes. El inicio de Fase 1 requiere aprobación explícita del usuario.
+Preparación y ejecución efectiva: 21/10/2026, America/Mexico_City. Fases 0 y 1 cerradas; Fases 2–7 pendientes. El usuario autorizó Fase 1 después del cierre de Fase 0. El inicio de Fase 2 requiere una aprobación nueva.
 
 ## Fuentes, calendario y alcance
 
@@ -8,7 +8,7 @@ La autoridad de alcance sigue en [especificación S2](SEMANA_02_especificacion_v
 
 La semana calendario 8 corresponde al 19–23 de octubre. Los periodos técnicos originales son S7: 20–29 de octubre y S8: 30 de octubre–5 de noviembre. Se mantienen; la preparación del 21 de octubre no acredita ejecución futura. Riesgo/confianza corresponde a S9 (6–13 de noviembre), fuera de este incremento.
 
-El plan completo cubrirá capacidades 5/6, orquestación acotada e inferencia simulada con conector preparado. No requiere llamadas reales a AWS ni gasto para cerrar S8. Esta entrega ejecuta exclusivamente Fase 0: no incorpora capacidades, migraciones, dependencias ni cambios visuales.
+El plan completo cubrirá capacidades 5/6, orquestación acotada e inferencia simulada con conector preparado. No requiere llamadas reales a AWS ni gasto para cerrar S8. Fase 0 preparó la recuperación; Fase 1 incorporó contratos y permisos, sin adaptadores nuevos, migraciones, dependencias ni cambios visuales. Las cuatro capacidades anteriores continúan siendo las únicas ejecutables.
 
 ## Invariantes de arquitectura
 
@@ -39,7 +39,7 @@ Salida: [línea base verificada](../evidence/S7_S8_fase_0_2026-10-21.md), [recup
 3. Versionar catálogo y huella de autorización para rechazar aprobaciones antiguas cuando cambie el alcance.
 4. Probar rechazo por activo/modo/operación incorrectos, datos extra, consentimiento ausente y compatibilidad histórica antes de implementar adaptadores.
 
-Salida: contratos y permisos verificados; ninguna consulta externa. Commit sugerido: `feat: define synthetic identity and repository contracts`.
+Salida realizada: contratos y permisos verificados; ninguna consulta externa. Commit `2d4291f` (`feat: define synthetic identity and repository contracts`). [Acta de Fase 1](../evidence/S7_fase_1_2026-10-21.md): 184 pruebas backend correctas en Windows y Linux, y 17 frontend. Catálogo `synthetic-catalog-v4`: cuatro operaciones disponibles y dos preparadas/bloqueadas; SQLite sigue en v4.
 
 ### Fase 2 — exposición de identidades
 
@@ -49,6 +49,8 @@ Salida: contratos y permisos verificados; ninguna consulta externa. Commit suger
 4. Verificar agregación, cobertura, entradas inválidas y evidencia HMAC sin datos sensibles.
 
 Salida: F13–F15 y rechazos en verde. Commit sugerido: `feat: implement synthetic identity exposure adapter`.
+
+La [propuesta detallada de Fase 2](S7_fase_2_identidades.md) queda preparada para aprobación; aún no se implementó el adaptador ni se crearon los fixtures funcionales F13–F15.
 
 ### Fase 3 — señales en repositorios
 
@@ -101,11 +103,11 @@ Salida: revisión guiada sintética acotada, trazable y recuperable. Commits sug
 
 ## Matriz de trazabilidad y aceptación
 
-| Requisito | Fase | Evidencia de salida | Estado al cerrar Fase 0 |
+| Requisito | Fase | Evidencia de salida | Estado al cerrar Fase 1 |
 | --- | --- | --- | --- |
 | Línea base y recuperación | 0 | Suites existentes, integridad/hash del backup, guía y commit | Verificado; ver acta de Fase 0 |
-| Alcance exacto de identidad/repositorio | 1 | Rechazos de permiso, catálogo versionado, compatibilidad | Pendiente de aprobación de inicio |
-| Capacidad 5 | 2 | F13–F15, cobertura/procedencia, no datos crudos | Pendiente |
+| Alcance exacto de identidad/repositorio | 1 | Rechazos de permiso, catálogo versionado, compatibilidad | Verificado; commit 2d4291f y acta Fase 1 |
+| Capacidad 5 | 2 | F13–F15, cobertura/procedencia, no datos crudos | Lista para aprobación de inicio |
 | Capacidad 6 | 3 | F16–F18, redacción previa, no filtración | Pendiente |
 | S7 integrada | 4 | F01–F18 API/worker, UI seis capacidades, Docker y capturas | Pendiente |
 | Política externa y presupuestos | 5 | Denegación de pasos ilegales y reservas antes de llamadas | Pendiente |
@@ -113,6 +115,6 @@ Salida: revisión guiada sintética acotada, trazable y recuperable. Commits sug
 | Inferencia simulada/conector | 6 | Proveedor contextual, fixtures adversariales, stubs Converse | Pendiente |
 | S8 integrada | 7 | Flujo guiado, referencias, límites, regresión y ronda visual | Pendiente |
 
-## Puerta de entrada a Fase 1
+## Puerta de entrada a Fase 2
 
-Revisar este plan y autorizar explícitamente Fase 1. Al iniciarla, confirmar que Git y el runtime siguen sobre la línea base registrada; cualquier cambio posterior exige revisar el diferencial y crear otro checkpoint si corresponde. Cada commit posterior debe contener únicamente su incremento verificado. Los nombres propuestos son puntos de separación, no commits ya existentes.
+Revisar la propuesta detallada de identidades y autorizar explícitamente Fase 2. Al iniciarla, confirmar Git limpio y runtime sobre el checkpoint de Fase 1; cualquier cambio posterior exige revisar el diferencial y crear otro checkpoint si corresponde. Cada commit posterior debe contener únicamente su incremento verificado. Los mensajes propuestos para fases futuras no son commits existentes.

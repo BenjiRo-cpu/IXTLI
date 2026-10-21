@@ -15,11 +15,13 @@ La instancia local se compone de app (FastAPI y bundle React), worker y un volum
 ## Módulos
 
 - api.py: rutas, validación de peticiones y entrega del frontend.
-- policy.py: catálogo y reglas de alcance/modo/operación.
+- catalog.py: fuente de operaciones, recursos y procedencia; separa cuatro capacidades ejecutables de dos contratos preparados y bloqueados.
+- policy.py: reglas de alcance/modo/operación y huella de autorización del catálogo.
 - storage.py: SQLite, migraciones, autorizaciones, reclamación y persistencia.
 - worker.py: ciclo de ejecución y heartbeat.
 - adapters.py: fachada y registro de adaptadores; descubrimiento/correlación y certificados sintéticos.
 - passive_contracts.py: contratos acotados de los conjuntos y detalles de evidencia pasiva.
+- exposure_contracts.py: contratos preparados de metadatos de identidades y proyecciones seguras de repositorios; todavía no hay adaptadores ejecutables para ellos.
 - email_posture.py: interpretación sintética de SPF/DMARC exactos y metadatos DKIM conocidos.
 - indexed_services.py: interpretación de servicios/tecnologías reportados en conjuntos sintéticos.
 - week6_fixtures.py: datos propios de correo y servicios para escenarios positivos, negativos y ambiguos.
@@ -27,6 +29,10 @@ La instancia local se compone de app (FastAPI y bundle React), worker y un volum
 - lab.py: fixture de laboratorio aislado opcional.
 
 La aprobación no se amplía a activos descubiertos. UNKNOWN no implica éxito ni vulnerabilidad confirmada. El laboratorio requiere autorización propia.
+
+Desde Fase 1 de S7, `synthetic-catalog-v4` incorpora a la huella pasiva el alcance, fuente y habilitación de las capacidades declaradas. Las aprobaciones previas no se reescriben; su reutilización se rechaza por huella distinta. La identidad sintética se autoriza por separado y no participa en descubrimiento. `/api/health` distingue `capabilities` de `prepared_capabilities`; estas últimas no se ejecutan ni aparecen como opciones del formulario. La base conserva esquema v4.
+
+Los contratos nuevos sólo admiten metadatos enumerados, referencias simbólicas, fechas y una huella HMAC prevista para coincidencias redactadas de repositorio. No admiten contraseñas, hashes de contraseña, contenido de archivo o fragmentos reutilizables. La clasificación F13–F18 y la integración al normalizador siguen pendientes; ver [acta de Fase 1](../evidence/S7_fase_1_2026-10-21.md) y [propuesta Fase 2](../requirements/S7_fase_2_identidades.md).
 
 ## Presentación y estado de la interfaz
 
