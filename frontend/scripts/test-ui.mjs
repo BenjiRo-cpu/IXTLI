@@ -1,3 +1,4 @@
+import {exposure} from './s7-fixtures.mjs';
 import {existsSync,readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
@@ -72,5 +73,17 @@ test('cancel is offered only while queued or running; execution states are Spani
     const html=render(JobRow,{job:job(null,state),seen:new Set(),onCancel:()=>{},onResults:()=>{}});
     assert.equal(html.includes('Cancelar evaluación'),['QUEUED','RUNNING'].includes(state));
     assert.doesNotMatch(html,/>COMPLETED<|>QUEUED<|>FAILED<|private-id/);
+  }
+});
+
+
+test('identity and repository summaries explain metadata without technical IDs or fingerprints',()=>{
+  for(const operation of ['identity_exposure','repository_signals'])for(const status of ['FOUND','NO_SIGNAL','UNKNOWN']){
+    const data=exposure(operation,status), sample={...job(JSON.stringify(data)),asset:data.asset,operation};
+    const html=render(FriendlyResult,{job:sample});
+    assert.match(html,/Información considerada hasta/);assert.match(html,/Información registrada/);
+    assert.match(html,/no permiten confirmar/);
+    assert.doesNotMatch(html,/private-id|source_record_id|file-synthetic|identity:|repo:|match_hmac|aaaaaaaa|PASSWORD_METADATA|SYNTHETIC_CREDENTIAL|OPERATIONAL_EXAMPLE/);
+    assert.match(render(TechnicalView,{job:sample,events:[],health:null,requestDetail:''}),/source_record_id/);
   }
 });

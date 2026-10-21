@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import {capabilityName,formatDate,readResult,resultSummary,stateName,text,type Job} from './presentation';
+import {resourceLabel,capabilityName,formatDate,readResult,resultSummary,stateName,text,type Job} from './presentation';
 export type {Job} from './presentation';
 export function jobSignature(job:Job){return `${job.id}:${job.state}:${job.result??''}`}
 export function JobRow({job,seen,onCancel,onResults}:{job:Job;seen:Set<string>;onCancel:(id:string)=>void;onResults:(id:string)=>void}){
@@ -8,10 +8,10 @@ export function JobRow({job,seen,onCancel,onResults}:{job:Job;seen:Set<string>;o
   const parsed=readResult(job.result),asset=job.asset||text(parsed.envelope?.asset)||'Recurso no disponible';
   return <div className="job" data-feedback={feedback||undefined}>
     <div className="job-heading"><h2>{capabilityName(job.operation??'')}</h2><div key={signature} className="tag job-status" role="status" aria-live="polite">{stateName(job.state)}</div></div>
-    <p className="resource-name">{asset}</p><small>Iniciada: {formatDate(job.created_at)}</small>
+    <p className="resource-name">{resourceLabel(asset)}</p><small>Iniciada: {formatDate(job.created_at)}</small>
     {job.state==='COMPLETED'&&<p>{resultSummary(job)}</p>}
     {job.state==='FAILED'&&<p>No se pudo terminar. El historial puede ayudarte a saber qué ocurrió.</p>}
-    <div className="row-actions"><button className="quiet-button" onClick={()=>onResults(job.id)} aria-label={`Ver resultado de ${capabilityName(job.operation??'')} para ${asset}, ${formatDate(job.created_at)}`}>Ver resultado</button>
+    <div className="row-actions"><button className="quiet-button" onClick={()=>onResults(job.id)} aria-label={`Ver resultado de ${capabilityName(job.operation??'')} para ${resourceLabel(asset)}, ${formatDate(job.created_at)}`}>Ver resultado</button>
     {['QUEUED','RUNNING'].includes(job.state)&&<button className="quiet-button" onClick={()=>onCancel(job.id)}>Cancelar evaluación</button>}</div>
   </div>;
 }

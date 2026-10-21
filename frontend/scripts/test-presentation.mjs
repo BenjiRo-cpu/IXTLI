@@ -1,3 +1,4 @@
+import {exposure} from './s7-fixtures.mjs';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
@@ -55,4 +56,30 @@ test('historial translates events and keeps original identifiers out of ordinary
   assert.doesNotMatch(p.eventDescription(e).description,/uuid/);
   assert.equal(p.eventDescription({...e,kind:'CLAIMED'}).title,'Revisión iniciada');
   assert.equal(p.eventDescription({...e,kind:'NEW_EVENT'}).title,'Actividad registrada');
+});
+
+
+test('S7 metadata supports all conclusions with separate observation and cutoff dates',()=>{
+  for(const kind of ['identity_exposure','repository_signals'])for(const status of ['FOUND','NO_SIGNAL','UNKNOWN']){
+    const data=exposure(kind,status), parsed=p.readResult(JSON.stringify(data));
+    assert.equal(parsed.kind,'available');assert.equal(parsed.adapter.status,status);
+    assert.notEqual(data.observed_at,data.adapter_result.observation_dates[0]);
+    assert.notEqual(p.capabilityName(kind),'Otra revisión');
+  }
+});
+test('S7 malformed metadata, contradictory negatives and unknown versions stay neutral',()=>{
+  for(const kind of ['identity_exposure','repository_signals'])for(const mutate of [
+    d=>d.adapter_result.details.observations=[null],
+    d=>d.adapter_result.details.scope='ALL_RESOURCES',
+    d=>d.adapter_result.details.parser_version='unknown',
+    d=>d.adapter_result.observation_count=0,
+    d=>d.adapter_result.observation_dates=[],
+    d=>d.as_of='invalid',
+    d=>d.adapter_result.details.observations[0].observed_at='2027-01-01T00:00:00Z',
+    d=>d.adapter_result.status='NO_SIGNAL',
+    d=>d.adapter_result.details.coverage='UNAVAILABLE',
+  ]){
+    const data=exposure(kind);mutate(data);assert.equal(p.readResult(JSON.stringify(data)).kind,'invalid');
+  }
+  const data=exposure('repository_signals');data.adapter_result.details.observations[0].match_hmac='raw-secret';assert.equal(p.readResult(JSON.stringify(data)).kind,'invalid');
 });

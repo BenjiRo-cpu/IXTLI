@@ -11,6 +11,7 @@ const ownText = (map:Record<string,string>, key:string, fallback:string) => Obje
 const operations:Record<string,string> = {
   asset_discovery:'Sitios y recursos relacionados', certificate_evidence:'Certificados del sitio',
   email_posture:'Configuración del correo', indexed_services:'Servicios registrados',
+  identity_exposure:'Exposición de identidades', repository_signals:'Señales en repositorios',
   fixture_certificate:'Revisión de ejemplo anterior', fixture_lab:'Prueba de laboratorio',
 };
 export const capabilityName = (operation:string) => ownText(operations,operation,'Otra revisión');
@@ -19,8 +20,10 @@ export const capabilityDescription = (operation:string) => ownText({
   certificate_evidence:'Revisa registros anteriores de los certificados que identifican un sitio. No comprueba el certificado actual.',
   email_posture:'Revisa información sobre las reglas y la firma del correo. No prueba el envío ni la recepción de mensajes.',
   indexed_services:'Revisa registros anteriores de servicios asociados al recurso. No se conecta a él para comprobarlos.',
+  identity_exposure:'Revisa si los registros de ejemplo mencionan exposición de datos de una identidad. No contiene contraseñas ni comprueba su situación actual.',
+  repository_signals:'Busca señales de información sensible en archivos de ejemplo. Los valores se ocultan antes de guardar el resultado; no accede a repositorios reales.',
 },operation,'Esta revisión utiliza las opciones disponibles en esta demostración.');
-export const assetName = (asset:string) => asset==='demo.example.test'?'Sitio web de ejemplo':asset==='api.demo.example.test'?'Subdominio de ejemplo':asset==='192.0.2.10'?'Dirección de servidor de ejemplo':asset==='repo:synthetic/demo'?'Repositorio de ejemplo':asset==='lab.example.test'?'Recurso de laboratorio':'Recurso seleccionado';
+export const assetName = (asset:string) => asset==='demo.example.test'?'Sitio web de ejemplo':asset==='api.demo.example.test'?'Subdominio de ejemplo':asset==='192.0.2.10'?'Dirección de servidor de ejemplo':asset==='repo:synthetic/demo'?'Repositorio de ejemplo':asset==='identity:synthetic/persona-01'?'Identidad de ejemplo':asset==='lab.example.test'?'Recurso de laboratorio':'Recurso seleccionado';
 export const modeName = (mode:string) => mode==='LAB_VERIFY'?'Laboratorio de ejemplo':mode==='PASSIVE_PROD'?'Revisión con datos de ejemplo':'Modo no reconocido';
 export const scenarios = [{value:'positive',label:'Con aspectos por revisar'},{value:'negative',label:'Sin señales para revisar'},{value:'ambiguous',label:'Con información insuficiente'}];
 export const stateName = (state:string) => ownText({QUEUED:'En espera',RUNNING:'En curso',COMPLETED:'Finalizada',FAILED:'No se pudo completar',CANCELLED:'Cancelada'},state,'Estado no reconocido');
@@ -32,6 +35,43 @@ export function formatDate(value:unknown){
   const date=new Date(typeof value==='number'?value*1000:value);
   return Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(date) : 'Fecha no disponible';
 }
+
+/** Only names are shown for symbolic identity/repository IDs in the ordinary UI. */
+export const resourceLabel = (asset:string) => asset.startsWith('identity:')||asset.startsWith('repo:') ? assetName(asset) : asset||'Recurso no disponible';
+const validDate = (value:unknown) => typeof value==='string' && /(?:Z|[+-]\d{2}:\d{2})$/.test(value) && Number.isFinite(Date.parse(value));
+function validMetadata(details:RecordValue, adapter:RecordValue, envelope:RecordValue){
+  const identity=details.kind==='identity_exposure', rows=details.observations;
+  const asset=identity?'identity:synthetic/persona-01':'repo:synthetic/demo';
+  if(adapter.capability!==details.kind || adapter.envelope_version!==1 || adapter.policy_version!=='passive-snapshot-v1' || adapter.current_posture!=='UNKNOWN' || envelope.asset!==asset ||
+    details.parser_version!==(identity?'identity-metadata-v1':'repository-projection-v1') || details.scope!==(identity?'EXACT_IDENTITY_ONLY':'EXACT_REPOSITORY_ONLY') ||
+    !['COMPLETE','PARTIAL','UNAVAILABLE'].includes(text(details.coverage)) || !Array.isArray(rows) || rows.length>20 || adapter.observation_count!==rows.length ||
+    !validDate(envelope.as_of) || !validDate(envelope.observed_at) || Date.parse(text(envelope.as_of))>Date.parse(text(envelope.observed_at)))return false;
+  if(!Array.isArray(adapter.matched_assets)||adapter.matched_assets.some(a=>a!==asset))return false;
+  if(!Array.isArray(adapter.observation_dates)||adapter.observation_dates.some(d=>!validDate(d)))return false;
+  const ids=new Set<string>();
+  for(const value of rows){
+    const row=asRecord(value);if(!row||!validDate(row.observed_at)||Date.parse(text(row.observed_at))>Date.parse(text(envelope.as_of)))return false;
+    const id=text(row.source_record_id);
+    if(!(identity?/^identity-synthetic-[0-9]{1,4}$/:/^repository-synthetic-[0-9]{1,4}$/).test(id)||ids.has(id))return false;ids.add(id);
+    if(identity){
+      if(![true,false,null].includes(row.exposure_reported as boolean|null)||!Array.isArray(row.categories)||new Set(row.categories).size!==row.categories.length||row.categories.some(c=>!['EMAIL_ADDRESS','DISPLAY_NAME','PASSWORD_METADATA'].includes(text(c)))||
+        (row.exposure_reported===true?row.categories.length===0:row.categories.length!==0))return false;
+    }else if(!/^file-synthetic-[0-9]{1,4}$/.test(text(row.file_ref))||!Number.isInteger(row.line)||Number(row.line)<1||Number(row.line)>100000||
+      !['SYNTHETIC_CREDENTIAL','GENERIC_ASSIGNMENT','NONE'].includes(text(row.pattern))||!['OPERATIONAL_EXAMPLE','DOCUMENTATION_EXAMPLE','UNKNOWN'].includes(text(row.context))||
+      (row.pattern==='SYNTHETIC_CREDENTIAL'?!/^[a-f0-9]{64}$/.test(text(row.match_hmac)):row.match_hmac!=null))return false;
+  }
+  const dates=new Set(rows.map(r=>Date.parse(text(asRecord(r)?.observed_at))));
+  if(new Set(adapter.observation_dates.map(d=>Date.parse(text(d)))).size!==dates.size||adapter.observation_dates.some(d=>!dates.has(Date.parse(text(d)))))return false;
+  if(adapter.status==='NO_SIGNAL')return adapter.reason==='NO_SUPPORTED_SIGNAL'&&details.coverage==='COMPLETE'&&rows.length>0&&rows.every(r=>{const row=asRecord(r)!;return identity?row.exposure_reported===false:row.pattern==='NONE'&&row.context!=='UNKNOWN'});
+  if(adapter.status==='FOUND')return adapter.reason==='OBSERVED_SIGNAL'&&details.coverage!=='UNAVAILABLE'&&rows.some(r=>{const row=asRecord(r)!;return identity?row.exposure_reported===true:row.pattern==='SYNTHETIC_CREDENTIAL'&&row.context!=='UNKNOWN'});
+  return adapter.reason==='INCOMPLETE'||adapter.reason==='STALE_OR_CONFLICT';
+}
+export function metadataExplanation(kind:string,row:RecordValue){
+  if(kind==='identity_exposure')return row.exposure_reported===true?'La fuente de ejemplo reporta exposición de datos de esta identidad. Esto no demuestra que alguien tenga acceso a su cuenta.':row.exposure_reported===false?'Este registro no reporta exposición. Por sí solo no confirma que la identidad esté protegida.':'La fuente no permite saber si hubo exposición de datos.';
+  if(row.pattern==='SYNTHETIC_CREDENTIAL')return row.context==='UNKNOWN'?'Se detectó un valor de ejemplo parecido a una clave, pero falta contexto para concluir. Su contenido no se guarda.':'Se detectó una clave de ejemplo que conviene revisar. Su contenido se ocultó antes de guardar la evidencia; no se probó si funciona.';
+  return row.pattern==='NONE'?'No se detectaron señales con las comprobaciones disponibles en este archivo de ejemplo.':'Hay un dato que podría ser sensible, pero no se puede interpretar con suficiente certeza. Su contenido no se guarda.';
+}
+export const categoryName = (category:string) => ownText({EMAIL_ADDRESS:'Dirección de correo',DISPLAY_NAME:'Nombre mostrado',PASSWORD_METADATA:'Referencia a datos de contraseña (sin incluirla)'},category,'Tipo de dato no reconocido');
 
 export type ParsedResult = {kind:'available'|'missing'|'invalid'; raw:unknown; envelope:RecordValue|null; adapter:RecordValue|null; details:RecordValue|null};
 export function readResult(value:string|null):ParsedResult{
@@ -45,8 +85,12 @@ export function readResult(value:string|null):ParsedResult{
     const details=asRecord(adapter?.details);
     if(adapter?.details!=null){
       if(!details) return {...empty,kind:'invalid',raw,envelope};
+      if(details.kind==='identity_exposure'||details.kind==='repository_signals'){
+        if(!adapter||!validMetadata(details,adapter,envelope))return {...empty,kind:'invalid',raw,envelope};
+      }else {
       const rows=details.kind==='email_posture'?details.checks:details.kind==='indexed_services'?details.services:null;
       if(!Array.isArray(rows) || rows.some(row=>{const r=asRecord(row);return !r || !knownStatus(r.status) || typeof r.reason!=='string'})) return {...empty,kind:'invalid',raw,envelope};
+      }
     }
     return {kind:'available',raw,envelope,adapter,details};
   } catch {return {...empty,kind:'invalid'};}
