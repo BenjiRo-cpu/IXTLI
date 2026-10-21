@@ -14,7 +14,7 @@ Un MVP local con resultados en lenguaje cotidiano y una vista técnica para prof
 
 [Comenzar](#arranque-local) · [Interfaz](#una-identidad-propia) · [Arquitectura](#del-permiso-a-la-evidencia) · [Desarrollo agéntico](#cómo-construimos-ixtli) · [Documentación](#explora-el-proyecto)
 
-**4 capacidades** &nbsp; / &nbsp; **12 escenarios de integración** &nbsp; / &nbsp; **113 pruebas backend + 17 frontend**
+**6 capacidades** &nbsp; / &nbsp; **18 escenarios de integración** &nbsp; / &nbsp; **307 pruebas backend + 22 frontend**
 
 </div>
 
@@ -187,19 +187,19 @@ SQLite se conserva en el volumen `ixtli_data`. **No uses `docker compose down -v
 
 ## Verificación reproducible
 
-Verificación base registrada el **12 de octubre de 2026**, con pruebas frontend e inspección de Morphicons actualizadas el **14 de octubre**:
+Última aceptación registrada el **21 de octubre de 2026**, al cerrar la integración S7. La verificación de S6 y Morphicons permanece como antecedente documentado.
 
 | Capa | Evidencia |
 | :--- | :--- |
-| **Backend** | 113 pruebas aprobadas en Windows y las mismas 113 en Linux. |
-| **Frontend** | 17 pruebas: ocho de presentación y nueve de renderizado SSR, incluidos los iconos. |
-| **Integración** | F01–F12 por API/worker, permisos exactos, egreso bloqueado y persistencia Stop/Start. |
-| **Interfaz** | Cuatro ejecuciones sintéticas desde navegador; temas, móvil, teclado, retorno de foco y movimiento reducido revisados. |
-| **Compilación** | TypeScript y build Vite/Docker aprobados. |
+| **Backend** | 307 casos aprobados en Windows y los mismos 307 en Linux; no son 614 pruebas diferentes. |
+| **Frontend** | 22 pruebas: doce de presentación y diez de renderizado SSR, incluidos los iconos. |
+| **Integración** | F01–F18 por API/worker Docker aislado y contraste de sus 18 conclusiones con frontend; permisos exactos, egreso rechazado y persistencia tras reinicio. |
+| **Interfaz** | Claro/oscuro, escritorio/móvil, ventana baja, teclado, retorno de foco y movimiento reducido revisados; lenguaje aprobado por el usuario. |
+| **Compilación y datos** | TypeScript/Vite Docker aprobados; despliegue 8080 saludable y tablas de producción idénticas al respaldo previo. |
 
-Son resultados de ejecuciones identificadas. El zoom al 200 % se comprobó mediante CSS; no se acredita certificación WCAG completa ni pruebas físicas de lector de pantalla o toque. Los controles LAB se revisaron con una respuesta de prueba en la pestaña, sin ejecutar LAB desde esa simulación; la ejecución del laboratorio está cubierta por pruebas backend.
+Resultados ligados a fixtures y ejecuciones identificadas, sin evaluar recursos reales. Se comprobó zoom 2× emulado y reflujo; no se acredita certificación WCAG completa, zoom nativo universal ni pruebas físicas de lector de pantalla o toque. Los controles del laboratorio conservan su autorización independiente y cobertura backend; no se habilitó LAB en la instancia principal.
 
-[Resultados de Semana 6 →](docs/evidence/SEMANA_06_verificacion.md) · [Validación de la interfaz →](docs/ui/LENGUAJE_CLARO.md)
+[Aceptación de Semana 7 →](docs/evidence/S7_fase_4_2026-10-21.md) · [Resultados históricos de Semana 6 →](docs/evidence/SEMANA_06_verificacion.md) · [Validación de la interfaz →](docs/ui/LENGUAJE_CLARO.md)
 
 <details>
 <summary><strong>Ejecutar pruebas e integración</strong></summary>
@@ -341,8 +341,8 @@ La coordinación de Codex pertenece al desarrollo del proyecto. La orquestación
 
 | Etapa | Alcance |
 | :--- | :--- |
-| **Implementado y verificado** | Cuatro capacidades sintéticas, permisos explícitos, ejecución persistente, resumen comprensible y Vista técnica. |
-| **Próximo incremento planificado** | Capacidades 5 y 6: metadatos de identidades en brechas y señales en repositorios autorizados, con contratos y pruebas propios. |
+| **Implementado y verificado** | Seis capacidades sintéticas, permisos explícitos, ejecución persistente, resumen comprensible y Vista técnica. |
+| **Próximo incremento planificado** | [Fase 5: orquestador acotado y persistente](docs/requirements/S8_fase_5_orquestador.md), con límites y presupuesto simulados. Propuesta preparada; requiere aprobación antes de implementar. |
 | **Pendiente de implementación** | Ingesta real, proveedores externos, modelos de IA operativos, priorización completa y publicación de reportes. |
 
 Multiusuario permanece fuera del alcance actual y requeriría una decisión de arquitectura. Cada ampliación debe conservar autorización explícita, trazabilidad y distinción entre señal e incertidumbre.
