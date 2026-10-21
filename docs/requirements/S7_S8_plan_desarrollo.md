@@ -1,6 +1,6 @@
 # Semanas 7 y 8 — plan de desarrollo por fases
 
-Preparación y ejecución efectiva: 21/10/2026, America/Mexico_City. Fases 0–2 cerradas; Fases 3–7 pendientes. El usuario autorizó cada incremento después del cierre anterior. El inicio de Fase 3 requiere una aprobación nueva.
+Preparación y ejecución efectiva: 21/10/2026, America/Mexico_City. Fases 0–3 cerradas; Fases 4–7 pendientes. El usuario autorizó cada incremento después del cierre anterior. El inicio de Fase 4 requiere una aprobación nueva.
 
 ## Fuentes, calendario y alcance
 
@@ -8,7 +8,7 @@ La autoridad de alcance sigue en [especificación S2](SEMANA_02_especificacion_v
 
 La semana calendario 8 corresponde al 19–23 de octubre. Los periodos técnicos originales son S7: 20–29 de octubre y S8: 30 de octubre–5 de noviembre. Se mantienen; la preparación del 21 de octubre no acredita ejecución futura. Riesgo/confianza corresponde a S9 (6–13 de noviembre), fuera de este incremento.
 
-El plan completo cubrirá capacidades 5/6, orquestación acotada e inferencia simulada con conector preparado. No requiere llamadas reales a AWS ni gasto para cerrar S8. Fase 0 preparó recuperación; Fase 1 incorporó contratos/permisos y Fase 2 el adaptador offline de identidades y normalización. Las cuatro capacidades anteriores continúan siendo las únicas ejecutables por API/worker; las nuevas esperan integración en Fase 4. No hay migraciones, dependencias o cambios visuales nuevos en Fase 2.
+El plan completo cubrirá capacidades 5/6, orquestación acotada e inferencia simulada con conector preparado. No requiere llamadas reales a AWS ni gasto para cerrar S8. Fase 0 preparó recuperación; Fase 1 incorporó contratos/permisos; Fases 2/3 implementaron adaptadores y normalización offline de identidades/repositorios. Las cuatro capacidades anteriores continúan siendo las únicas ejecutables por API/worker; las nuevas esperan integración en Fase 4. No hay migraciones, dependencias o cambios visuales nuevos en estos incrementos.
 
 ## Invariantes de arquitectura
 
@@ -59,9 +59,9 @@ El [plan detallado de Fase 2](S7_fase_2_identidades.md) conserva sus criterios y
 3. Redactar antes de logs, evidencia e inferencia. Deduplicar mediante HMAC; no publicar hashes crudos de secretos ni fragmentos reutilizables.
 4. Probar límites, contenido adversarial, falsos positivos, procedencia y ausencia del material original en salidas persistidas.
 
-Salida: F16–F18 y pruebas de no filtración. Commit sugerido: `feat: implement redacted repository signal adapter`.
+Salida realizada: F16–F18 directos de detector/adaptador/normalizador y pruebas de no filtración; commit `bc140b4` (`feat: implement redacted repository signal adapter`). Suite final: 283 casos backend correctos por entorno Windows/Linux y 17 frontend. [Acta de Fase 3](../evidence/S7_fase_3_2026-10-21.md).
 
-La [propuesta detallada de Fase 3](S7_fase_3_repositorios.md) está lista para aprobación; todavía no hay detector ni adaptador de repositorios implementados.
+El [plan detallado de Fase 3](S7_fase_3_repositorios.md) conserva criterios y enlaza la evidencia. Detección limitada a ejemplos propios sintéticos; no es un escáner general ni una integración real de GitHub.
 
 ### Fase 4 — integración y cierre técnico S7
 
@@ -71,6 +71,8 @@ La [propuesta detallada de Fase 3](S7_fase_3_repositorios.md) está lista para a
 4. Inspeccionar ambos temas, móvil, teclado, zoom y estados vacíos/errores. Documentar evidencia real, reporte S7 y grafo.
 
 Salida: seis capacidades sintéticas integradas, pruebas y ronda visual. Commits sugeridos: `feat: expose six synthetic review capabilities`, `test: verify and document S7 acceptance`.
+
+La [propuesta detallada de Fase 4](S7_fase_4_integracion.md) está lista para aprobación. La activación, flujo completo F01–F18 y UI de identidades/repositorios todavía no están implementados.
 
 ### Fase 5 — orquestador acotado y persistente
 
@@ -105,18 +107,18 @@ Salida: revisión guiada sintética acotada, trazable y recuperable. Commits sug
 
 ## Matriz de trazabilidad y aceptación
 
-| Requisito | Fase | Evidencia de salida | Estado al cerrar Fase 2 |
+| Requisito | Fase | Evidencia de salida | Estado al cerrar Fase 3 |
 | --- | --- | --- | --- |
 | Línea base y recuperación | 0 | Suites existentes, integridad/hash del backup, guía y commit | Verificado; ver acta de Fase 0 |
 | Alcance exacto de identidad/repositorio | 1 | Rechazos de permiso, catálogo versionado, compatibilidad | Verificado; commit 2d4291f y acta Fase 1 |
 | Capacidad 5 | 2 | F13–F15, cobertura/procedencia, no datos crudos | Adaptador/normalización verificados; activación pendiente en Fase 4 |
-| Capacidad 6 | 3 | F16–F18, redacción previa, no filtración | Lista para aprobación de inicio |
-| S7 integrada | 4 | F01–F18 API/worker, UI seis capacidades, Docker y capturas | Pendiente |
+| Capacidad 6 | 3 | F16–F18, redacción previa, no filtración | Detector/adaptador/normalización verificados; activación pendiente en Fase 4 |
+| S7 integrada | 4 | F01–F18 API/worker, UI seis capacidades, Docker y capturas | Lista para aprobación de inicio |
 | Política externa y presupuestos | 5 | Denegación de pasos ilegales y reservas antes de llamadas | Pendiente |
 | Persistencia/reclamación | 5 | Migración v5, fencing, cancelación e idempotencia tras caída | Pendiente |
 | Inferencia simulada/conector | 6 | Proveedor contextual, fixtures adversariales, stubs Converse | Pendiente |
 | S8 integrada | 7 | Flujo guiado, referencias, límites, regresión y ronda visual | Pendiente |
 
-## Puerta de entrada a Fase 3
+## Puerta de entrada a Fase 4
 
-Revisar la propuesta de repositorios y autorizar explícitamente Fase 3. Al iniciarla, confirmar Git limpio y runtime sobre el checkpoint de Fase 2; cualquier cambio posterior exige revisar el diferencial y crear otro checkpoint si corresponde. Cada commit posterior debe contener únicamente su incremento verificado. Los mensajes propuestos para fases futuras no son commits existentes.
+Revisar la propuesta de integración y autorizar explícitamente Fase 4. Al iniciarla, confirmar Git limpio y runtime sobre el checkpoint de Fase 3; cualquier cambio posterior exige revisar el diferencial y crear otro checkpoint si corresponde. Cada commit posterior debe contener únicamente su incremento verificado. Los mensajes propuestos para fases futuras no son commits existentes.

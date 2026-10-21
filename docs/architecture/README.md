@@ -23,6 +23,7 @@ La instancia local se compone de app (FastAPI y bundle React), worker y un volum
 - passive_contracts.py: contratos acotados de los conjuntos y detalles de evidencia pasiva.
 - exposure_contracts.py: contratos de metadatos de identidades y proyecciones seguras de repositorios.
 - identity_exposure.py / identity_fixtures.py: adaptador offline y fixtures F13–F15; proyección canónica y comprobación de resultados/digest antes de normalizar. Sigue separado del registro ejecutable hasta Fase 4.
+- repository_signals.py / repository_fixtures.py: detector acotado de archivos sintéticos en memoria y F16–F18; HMAC de coincidencias y sello de proyección, sin contenido en evidencia. Tampoco está registrado para ejecución hasta Fase 4.
 - email_posture.py: interpretación sintética de SPF/DMARC exactos y metadatos DKIM conocidos.
 - indexed_services.py: interpretación de servicios/tecnologías reportados en conjuntos sintéticos.
 - week6_fixtures.py: datos propios de correo y servicios para escenarios positivos, negativos y ambiguos.
@@ -33,7 +34,7 @@ La aprobación no se amplía a activos descubiertos. UNKNOWN no implica éxito n
 
 Desde Fase 1 de S7, `synthetic-catalog-v4` incorpora a la huella pasiva el alcance, fuente y habilitación de las capacidades declaradas. Las aprobaciones previas no se reescriben; su reutilización se rechaza por huella distinta. La identidad sintética se autoriza por separado y no participa en descubrimiento. `/api/health` distingue `capabilities` de `prepared_capabilities`; estas últimas no se ejecutan ni aparecen como opciones del formulario. La base conserva esquema v4.
 
-Los contratos nuevos sólo admiten metadatos enumerados, referencias simbólicas, fechas y una huella HMAC prevista para coincidencias redactadas de repositorio. No admiten contraseñas, hashes de contraseña, contenido de archivo o fragmentos reutilizables. Fase 2 implementa clasificación y normalización offline de identidades, con corte `as_of` autenticado y postura actual desconocida. La aceptación de evidencia no concede permiso de ejecución: API/worker siguen bloqueando esa operación. Repositorios y F16–F18 permanecen pendientes; ver [acta de Fase 2](../evidence/S7_fase_2_2026-10-21.md) y [propuesta Fase 3](../requirements/S7_fase_3_repositorios.md).
+Los contratos de evidencia sólo admiten metadatos enumerados, referencias simbólicas, fechas y huellas HMAC; no contraseñas, hashes de contraseña, contenido de archivo o fragmentos reutilizables. Fases 2/3 implementan clasificación y normalización offline de identidades/repositorios, con corte `as_of` autenticado y postura actual desconocida. La ruta de repositorios procesa contenido efímero propio antes de producir metadatos, firma esa proyección y verifica el sello antes de persistir. El digest público jamás se calcula sobre el archivo crudo. Es un detector limitado a patrones sintéticos propios, no un escáner general. La aceptación de evidencia no concede permiso de ejecución: API/worker siguen bloqueando ambas operaciones; ver [acta de Fase 3](../evidence/S7_fase_3_2026-10-21.md) y [propuesta de integración](../requirements/S7_fase_4_integracion.md).
 
 ## Presentación y estado de la interfaz
 

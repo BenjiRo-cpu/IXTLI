@@ -12,6 +12,8 @@ Preparación: 21/10/2026. Los procedimientos de restauración siguientes son una
 | `2d4291f` | Contratos y permisos Fase 1; catálogo v4, cuatro capacidades ejecutables y dos preparadas |
 | `11cf811` | Cierre documental Fase 1 y base previa a identidades |
 | `060281d` | Adaptador offline de identidad, normalización/HMAC y F13–F15; operación aún bloqueada |
+| `7e89f93` | Cierre documental Fase 2 y base previa a repositorios |
+| `bc140b4` | Detector/proyección/normalización de repositorios y F16–F18; operación aún bloqueada |
 | Commit `docs: define S7 and S8 implementation and recovery plan` | Plan, matriz, acta y esta guía. Consultar hash con `git log` |
 | Backup `pre-s7-d3fd300-20261021.sqlite3` | Snapshot consistente SQLite v4, conservado en volumen y host ignorado |
 
@@ -64,6 +66,12 @@ Imagen anterior preservada: `ixtli:s7-f2-baseline-11cf811`. Snapshot consistente
 
 Para retirar sólo Fase 2, tras conservar trabajo posterior y revisar conflictos, `git revert 060281d` revierte adaptador/fixtures/normalización/pruebas; reconstruir y arrancar app/worker sin borrar volumen. No se ejecutó esa reversión. Esquema y catálogo de ejecución permanecen en v4 y no requieren restaurar datos. El retorno a la imagen preservada usa override local como en S6; revisar compatibilidad y renovar consentimientos si corresponde.
 
-## Preparación para Fase 3
+## Checkpoint adicional de Fase 3
 
-La siguiente fase es el [adaptador de repositorios](../requirements/S7_fase_3_repositorios.md), pendiente de aprobación explícita. Confirmar Git limpio, respaldo disponible y runtime compatible al comenzar. Registrar hashes reales al cerrar cada incremento; los mensajes propuestos para fases futuras todavía no son checkpoints existentes.
+Imagen previa: `ixtli:s7-f3-baseline-7e89f93`. Snapshot consistente en `/data/backups/pre-s7-f3-7e89f93-20261021.sqlite3` y `runtime/backups/pre-s7-f3-7e89f93-20261021.sqlite3`, copia host ignorada. Tamaño 192512 bytes; SHA-256 `df793933944245687cd4b61b2fd4d5d131d1b6580309cbb6f0df52fcac0da198`; integridad correcta y cero violaciones FK.
+
+Para retirar exclusivamente Fase 3, después de conservar trabajo posterior y revisar conflictos, `git revert bc140b4` revierte detector/fixtures/normalización/pruebas; reconstruir y arrancar app/worker con volumen existente. No se ejecutó esa reversión. Esquema y catálogo de ejecución siguen en v4; no restaurar datos automáticamente. Los sobres efímeros de repositorio dejan de ser aceptados al retirar el normalizador, sin reescribir evidencia histórica. La imagen preservada se puede usar con override local según el procedimiento S6, verificando compatibilidad antes de arrancar.
+
+## Preparación para Fase 4
+
+La siguiente fase es la [integración de seis capacidades](../requirements/S7_fase_4_integracion.md), pendiente de aprobación explícita. Confirmar Git limpio, respaldo disponible y runtime compatible al comenzar. Registrar hashes reales al cerrar cada incremento; los mensajes propuestos para fases futuras todavía no son checkpoints existentes.
