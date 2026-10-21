@@ -1,6 +1,6 @@
-# S8 — Fase 6 preparada para aprobación
+# S8 — Fase 6 implementada
 
-Preparada el 21/10/2026. **No autorizada ni implementada.** Depende del [orquestador verificado de Fase 5](../evidence/S8_fase_5_2026-10-21.md). El backend actual es determinista y no llama a proveedores.
+Autorizada mediante «Fase 6» y ejecutada el 21/10/2026. **Implementada y verificada:** [acta técnica](../evidence/S8_fase_6_2026-10-21.md), 469 casos backend por entorno y 22 frontend. Simulación integrada, conector probado sólo con stubs; AWS real deshabilitado. El plan y criterios originales se conservan abajo como trazabilidad del incremento.
 
 ## Resultado propuesto
 
@@ -31,4 +31,6 @@ Una interfaz de inferencia con proveedor guionado dependiente de contexto normal
 | Compatibilidad | Workflow persistente y seis capacidades individuales conservan sus controles |
 | Entrega | Acta verificable, commits de recuperación y propuesta Fase 7 |
 
-Commits sugeridos, todavía inexistentes: `feat: define constrained inference and scripted provider`, `feat: add simulated inference and injectable Bedrock connector`, `test: verify inference boundaries and recovery`. Activación real de un proveedor requerirá decisión posterior sobre red, región, modelo, privacidad, consentimiento y presupuesto.
+Commits locales `0746399` y `b7add18`; cierre en `test: verify inference boundaries and recovery` (resolver hash con git log). Contrato guiado v2 y SQLite v6; reservas previas, consumo validado y decisiones confirmadas reutilizables. Activación real de un proveedor requerirá decisión posterior sobre red, región, modelo, privacidad, consentimiento y presupuesto.
+
+[Fase 7](S8_fase_7_integracion.md) preparada para aprobación; sin cambios de UI en Fase 6. S8 sigue en curso.

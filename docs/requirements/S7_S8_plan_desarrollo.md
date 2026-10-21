@@ -1,6 +1,6 @@
 # Semanas 7 y 8 — plan de desarrollo por fases
 
-Preparación y ejecución efectiva: 21/10/2026, America/Mexico_City. Fases 0–5 completadas técnicamente; Fases 6–7 pendientes. El usuario autorizó cada incremento. Fase 6 requiere nueva aprobación explícita. S8 completa todavía está en curso.
+Preparación y ejecución efectiva: 21/10/2026, America/Mexico_City. Fases 0–6 completadas técnicamente; Fase 7 pendiente de aprobación. El usuario autorizó cada incremento, incluida Fase 6. S8 completa todavía está en curso.
 
 ## Fuentes, calendario y alcance
 
@@ -93,7 +93,7 @@ Salida verificada: [acta Fase 5](../evidence/S8_fase_5_2026-10-21.md), 380 casos
 4. Probar mensajes, respuestas inválidas, errores y consumo simulado. No usar credenciales ni llamadas AWS reales.
 5. Mantener worker sin red. Activación real requerirá una decisión posterior sobre egreso, región, modelo, privacidad y presupuesto.
 
-Salida: simulación verificable y contrato del conector probado con stubs; no integración productiva acreditada. Commit sugerido: `feat: add simulated inference and injectable Bedrock connector`.
+Salida verificada: [acta Fase 6](../evidence/S8_fase_6_2026-10-21.md), proveedor contextual integrado en workflow v2 y SQLite v6, contrato Converse probado con stubs. 469 backend por entorno, 22 frontend y 15 workflows/18 individuales en Docker aislado. Commits `0746399` y `b7add18`; sin integración AWS real acreditada.
 
 ### Fase 7 — integración y cierre técnico S8
 
@@ -107,7 +107,7 @@ Salida: revisión guiada sintética acotada, trazable y recuperable. Commits sug
 
 ## Matriz de trazabilidad y aceptación
 
-| Requisito | Fase | Evidencia de salida | Estado al cerrar Fase 5 |
+| Requisito | Fase | Evidencia de salida | Estado al cerrar Fase 6 |
 | --- | --- | --- | --- |
 | Línea base y recuperación | 0 | Suites existentes, integridad/hash del backup, guía y commit | Verificado; ver acta de Fase 0 |
 | Alcance exacto de identidad/repositorio | 1 | Rechazos de permiso, catálogo versionado, compatibilidad | Verificado; commit 2d4291f y acta Fase 1 |
@@ -116,9 +116,9 @@ Salida: revisión guiada sintética acotada, trazable y recuperable. Commits sug
 | S7 integrada | 4 | F01–F18 API/worker, UI seis capacidades, Docker y capturas | Verificada; ver acta de Fase 4 y límites de inspección |
 | Política externa y presupuestos | 5 | Denegación de pasos ilegales y reservas antes de llamadas | Verificado con límites simulados, sin proveedor |
 | Persistencia/reclamación | 5 | Migración v5, fencing, cancelación e idempotencia tras caída | Verificado; ver acta Fase 5 |
-| Inferencia simulada/conector | 6 | Proveedor contextual, fixtures adversariales, stubs Converse | Pendiente |
+| Inferencia simulada/conector | 6 | Proveedor contextual, fixtures adversariales, stubs Converse y SQLite v6 | Verificado; acta Fase 6, sin AWS real |
 | S8 integrada | 7 | Flujo guiado, referencias, límites, regresión y ronda visual | Pendiente |
 
-## Puerta de entrada a Fase 6
+## Puerta de entrada a Fase 7
 
-La [propuesta de Fase 6](S8_fase_6_inferencia_simulada.md) está preparada para aprobación explícita. No hay todavía proveedor simulado integrado, SDK Bedrock instalado ni llamadas AWS. Confirmar checkpoint limpio y preservar otro respaldo antes de implementar. La interfaz guiada sigue reservada a Fase 7; S8 no se declara cerrada.
+La [integración de Fase 7](S8_fase_7_integracion.md) está preparada para aprobación explícita. Fase 6 cerró simulación contextual, migración v6 y contrato Converse con stubs, 469 casos backend por entorno y 22 frontend; sin SDK ni llamadas AWS reales. Confirmar checkpoint y preservar otro respaldo antes de integrar la interfaz guiada. S8 sigue en curso.

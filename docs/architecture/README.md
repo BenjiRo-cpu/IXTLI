@@ -1,6 +1,6 @@
 # Arquitectura implementada
 
-La instancia local se compone de app (FastAPI y bundle React), worker y un volumen SQLite compartido. Compose expone app en 127.0.0.1:8080; worker no tiene red. Hay orquestación determinista guiada por API, sin Redis, Celery ni proveedor de IA operativo.
+La instancia local se compone de app (FastAPI y bundle React), worker y un volumen SQLite compartido. Compose expone app en 127.0.0.1:8080; worker no tiene red. Hay orquestación por API con propuestas de inferencia simulada y validación determinista externa, sin Redis, Celery ni modelo o proveedor AWS real activo.
 
 ## Recorrido de una evaluación
 
@@ -19,6 +19,8 @@ La instancia local se compone de app (FastAPI y bundle React), worker y un volum
 - policy.py: reglas de alcance/modo/operación y huella de autorización del catálogo.
 - storage.py: SQLite, migraciones, autorizaciones, reclamación y persistencia.
 - worker.py: ciclo de ejecución y heartbeat.
+- workflow_contract.py / orchestration.py: plan exacto, reservas, estados, recuperación y autoridad externa al proveedor.
+- inference.py / bedrock.py: contratos estrictos, proveedor guionado contextual y conector Converse inyectable probado con stubs; sin activación AWS.
 - adapters.py: fachada y registro de adaptadores; descubrimiento/correlación y certificados sintéticos.
 - passive_contracts.py: contratos acotados de los conjuntos y detalles de evidencia pasiva.
 - exposure_contracts.py: contratos de metadatos de identidades y proyecciones seguras de repositorios.
@@ -70,9 +72,9 @@ flowchart LR
     P --> T[Vista técnica redactada]
 ```
 
-Al cierre de S7 se conservaban migraciones 1–4. Cambiar catálogo invalida reutilización de consentimiento v4 sin reescribir sus filas. Los contratos del laboratorio y el alcance anterior de descubrimiento se mantienen. Fase 5 incorpora el backend guiado y v5, según el apartado siguiente; la IA sigue sin operar.
+Al cierre de S7 se conservaban migraciones 1–4. Cambiar catálogo invalida reutilización de consentimiento v4 sin reescribir sus filas. Los contratos del laboratorio y el alcance anterior de descubrimiento se mantienen. Fase 5 incorporó el backend guiado y v5 sin inferencia; la simulación posterior se describe en Fase 6 abajo.
 
-## Orquestación persistente — Fase 5
+## Orquestación persistente — checkpoint histórico de Fase 5
 
 - `workflow_contract.py`: contrato versionado `guided-synthetic-v1`, lista compatible exacta por recurso, migración v5 y reservas atómicas. No recibe herramientas, planes, presupuestos ni argumentos libres de la API.
 - `orchestration.py`: observa, planea, valida, ejecuta, evalúa y finaliza con el worker existente. No llama a modelos. El plan enumera sólo operaciones del catálogo para el mismo recurso; ningún descubrimiento amplía alcance.
@@ -90,3 +92,19 @@ El plazo absoluto comienza al encolar y sobrevive a reinicios; el reloj monotón
 Resumen determinista: cualquier señal sustentada conserva FOUND, todas las comprobaciones negativas dan NO_SIGNAL y el resto UNKNOWN. No calcula riesgo, gravedad ni compromiso actual. Referencias apuntan a pasos con evidencia normalizada; el frontend guiado y sus explicaciones finales se integrarán en Fase 7.
 
 [Pruebas/migración/recuperación Fase 5](../evidence/S8_fase_5_2026-10-21.md) · [Propuesta Fase 6](../requirements/S8_fase_6_inferencia_simulada.md).
+
+## Inferencia contextual — Fase 6 actual
+
+`guided-synthetic-v2` conserva el plan compatible exacto y añade `scripted-context-v1`. El primer colector sigue una decisión determinista. Después de cada observación, un proveedor guionado propone continuar o finalizar; el validador externo exige recurso, operación siguiente, cobertura, motivo y referencias exactos. El resumen final continúa determinista, sin diagnóstico de situación actual. No existe UI guiada hasta Fase 7.
+
+`inference.py` centraliza entrada/salida estrictas y selección fail-closed: sólo `scripted`. El contexto es una proyección mínima revalidada de evidencia normalizada: recurso, plan y prefijo ordinal/operación/estado. Copia independiente al proveedor; no nombres, secretos, cuerpos, HMAC ni argumentos libres. Permisos, fencing, plazos y evidencia se revalidan antes y después de inferir.
+
+SQLite v6 añade `inference_decisions` con clave run/ordinal, digest de contexto, respuesta validada y FK a la reserva. No modifica las tablas v1–v5 ni su historia. Una decisión confirmada se valida y reutiliza al recuperar; una reserva abandonada sigue cargada. Cancelación/revocación/claim obsoleto impiden guardar propuesta o continuar. La retención borra payloads/resumen, conservando el ledger mínimo de estados/referencias y uso simulado.
+
+Cada propuesta reserva 2048 unidades (1536 entrada/512 salida), 4096 micro-USD ficticios. El proveedor guionado usa bytes serializados como unidades simuladas, no tokens de un modelo. Tarifa ficticia 2 por unidad; consumo declarado estricto y coste consistente, sin reembolso de reserva. Cuatro inferencias pueden consumir 8192 unidades/16384 micro-USD reservados; los límites globales siguen 12 intentos, 6 herramientas, 4 inferencias, 60 segundos y 50000 micro-USD. Una recuperación puede agotarlos y detener la revisión.
+
+`bedrock.py` es una interfaz Converse de cliente inyectado, probada con dobles de protocolo y un caso por el motor completo. Exige región/modelo explícitos, timeouts 2/5 s y `total_max_attempts=1`, respuesta textual assistant/end_turn y usage válido. No importa SDK, obtiene credenciales ni crea cliente; no tiene activación runtime. No hay egreso ni llamadas AWS, ni garantía de transporte/SDK real o preempción forzada Python. Referencias oficiales y límites en el acta.
+
+Cambiar el contrato guiado invalida permisos guiados v1 sin reescribirlos. La huella individual del catálogo v5 y los controles LAB se conservan. `GET /api/jobs/{id}/workflow` expone también decisiones validadas; el cliente no envía plan, prompts, presupuesto o herramientas libres.
+
+[Acta Fase 6](../evidence/S8_fase_6_2026-10-21.md) · [Integración UI propuesta para Fase 7](../requirements/S8_fase_7_integracion.md).

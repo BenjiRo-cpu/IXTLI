@@ -90,6 +90,20 @@ Una imagen anterior puede ignorar ledger/retención guiados y no procesará corr
 
 La migración v4→v5 se ensayó primero sobre otra copia/volumen: las cinco tablas históricas quedaron idénticas, y luego se comprobó lo mismo en producción. [Acta Fase 5](../evidence/S8_fase_5_2026-10-21.md).
 
-## Preparación para Fase 6
+## Preparación histórica para Fase 6
 
-[Propuesta de inferencia simulada](../requirements/S8_fase_6_inferencia_simulada.md), pendiente de aprobación explícita. No hay proveedor ni SDK nuevos. Antes de implementar, confirmar checkpoint limpio y otro respaldo; no confundir preparación con ejecución.
+Al cerrar Fase 5, la propuesta de inferencia simulada estaba pendiente de aprobación. Fase 6 fue autorizada e implementada después; su checkpoint se registra a continuación.
+
+## Checkpoint adicional de Fase 6
+
+Imagen previa `ixtli:s8-f6-baseline-707e86c`. Snapshot SQLite v5 consistente `/data/backups/pre-s8-f6-707e86c-20261021.sqlite3` y copia host ignorada `runtime/backups/pre-s8-f6-707e86c-20261021.sqlite3`, 192512 bytes, SHA-256 `3bfb945d2a11fa75e64705a60d0c2dd2bb2f0f84753975da290a70b2ad81bb84`. Integridad correcta, cero violaciones FK; sin publicación de claves ni bases.
+
+Commits `0746399` (contratos/proveedor) y `b7add18` (integración/migración/conector), cierre `test: verify inference boundaries and recovery` (resolver con git log). Preservar cambios posteriores y revisar conflictos antes de `git revert`, en orden inverso. No se ejecutó una reversión. Preferir corrección hacia delante si existen revisiones v2 nuevas.
+
+SQLite v6 añade `inference_decisions` y una FK al ledger v5. Volver a imagen/código v1 no elimina esa tabla ni revierte sus consentimientos: no procesará correctamente trabajos guiados v2 o su contabilidad. No borrar decisiones, reservas o migraciones para aparentar compatibilidad. Una aprobación vieja puede volver a ser aceptada por código anterior si sigue vigente; renovar consentimiento tras recuperación.
+
+La migración v5→v6 se prueba primero sobre otra copia/volumen, con ocho tablas previas idénticas. La restauración de datos requiere decisión explícita después de conservar otro snapshot del estado más reciente y valorar qué registros posteriores se perderían. No borrar volúmenes ni mezclar WAL/SHM; conservar HMAC privado.
+
+El conector real no se activa con una variable: `IXTLI_INFERENCE_PROVIDER` sólo admite `scripted`; cualquier otro valor falla. No cambiar red, precios o credenciales para «reparar» un fallo de reserva. Una reserva abandonada permanece cobrada en unidades simuladas; agotamiento tras una caída es un cierre seguro y no se corrige borrando filas.
+
+[Acta Fase 6](../evidence/S8_fase_6_2026-10-21.md) · [Fase 7 pendiente de aprobación](../requirements/S8_fase_7_integracion.md).
