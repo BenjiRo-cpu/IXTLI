@@ -72,6 +72,14 @@ Imagen previa: `ixtli:s7-f3-baseline-7e89f93`. Snapshot consistente en `/data/ba
 
 Para retirar exclusivamente Fase 3, después de conservar trabajo posterior y revisar conflictos, `git revert bc140b4` revierte detector/fixtures/normalización/pruebas; reconstruir y arrancar app/worker con volumen existente. No se ejecutó esa reversión. Esquema y catálogo de ejecución siguen en v4; no restaurar datos automáticamente. Los sobres efímeros de repositorio dejan de ser aceptados al retirar el normalizador, sin reescribir evidencia histórica. La imagen preservada se puede usar con override local según el procedimiento S6, verificando compatibilidad antes de arrancar.
 
-## Preparación para Fase 4
+## Checkpoint adicional de Fase 4
 
-La siguiente fase es la [integración de seis capacidades](../requirements/S7_fase_4_integracion.md), pendiente de aprobación explícita. Confirmar Git limpio, respaldo disponible y runtime compatible al comenzar. Registrar hashes reales al cerrar cada incremento; los mensajes propuestos para fases futuras todavía no son checkpoints existentes.
+Imagen anterior preservada: `ixtli:s7-f4-baseline-2e67619`. Backup consistente `/data/backups/pre-s7-f4-2e67619-20261021.sqlite3` y `runtime/backups/pre-s7-f4-2e67619-20261021.sqlite3` ignorado en host: 192512 bytes, SHA-256 `679c58e59354dcb380a11a9e4805ff6dd74c27ed062a08296ed3faec395e70da`; integridad correcta y cero violaciones FK. Las tablas de datos permanecieron idénticas tras desplegar Fase 4.
+
+Commits de recuperación: `0ff28bd` backend, `9f47a54` UI y commit de cierre `test: verify and document S7 acceptance` (resolver hash con git log). Para retirar el incremento, preservar primero cambios posteriores, revisar conflictos y revertir los tres en orden inverso; reconstruir y arrancar conservando volumen. No se ensayó ni ejecutó esa reversión. El esquema conserva migraciones 1–4 y no requiere restauración automática. Evidencia posterior puede conservarse como histórica, sin volver a ejecutarla con adaptadores anteriores.
+
+Revertir catálogo v5 a v4 puede volver a admitir aprobaciones v4 todavía vigentes: renovar consentimientos y no usar rollback para ampliar permisos. La imagen preservada permite retorno mediante override local según S6, verificando compatibilidad y estado antes de arrancar. Clave HMAC y datos no se publican.
+
+## Preparación para Fase 5
+
+[Propuesta del orquestador](../requirements/S8_fase_5_orquestador.md), pendiente de aprobación explícita. Antes de migración v5 se requerirá otro checkpoint y snapshot consistente. No hay migración nueva implementada. La recuperación de datos sigue exigiendo decisión explícita; no borrar volúmenes ni ejecutar reset --hard.

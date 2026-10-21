@@ -1,7 +1,7 @@
 import {SelectField} from './SelectField';
-import {categoryName,metadataExplanation,resourceLabel,asRecord,capabilityName,checkName,conclusion,coverageName,eventDescription,formatDate,readResult,reasonDescription,resultSummary,serviceName,stateName,text,type AuditEvent,type Health,type Job} from './presentation';
+import {evaluationLabel,categoryName,metadataExplanation,resourceLabel,asRecord,capabilityName,checkName,conclusion,coverageName,eventDescription,formatDate,readResult,reasonDescription,resultSummary,serviceName,stateName,text,type AuditEvent,type Health,type Job} from './presentation';
 export function EvaluationPicker({jobs,selected,onSelect}:{jobs:Job[];selected:Job;onSelect:(id:string)=>void}){
-  return <SelectField label="Evaluación que quieres consultar" value={selected.id} onValueChange={onSelect} options={jobs.map(job=>({value:job.id,label:`${capabilityName(job.operation??'')} · ${resourceLabel(job.asset??'')} · ${formatDate(job.created_at)}`}))}/>;
+  return <SelectField label="Evaluación que quieres consultar" value={selected.id} onValueChange={onSelect} options={jobs.map(job=>({value:job.id,label:evaluationLabel(job)}))}/>;
 }
 export function FriendlyResult({job}:{job:Job}){
   const parsed=readResult(job.result),details=parsed.details;

@@ -16,7 +16,7 @@ test('execution completion and conclusion remain independent',()=>{
   assert.match(p.resultSummary(job(envelope('UNKNOWN'))),/información suficiente/);
 });
 test('all execution states, unknown states and object prototype names are neutral',()=>{
-  for(const s of ['QUEUED','RUNNING','COMPLETED','FAILED','CANCELLED'])assert.notEqual(p.stateName(s),'Estado no reconocido');
+  for(const s of ['QUEUED','RUNNING','COMPLETED','FAILED','CANCELLED','BLOCKED'])assert.notEqual(p.stateName(s),'Estado no reconocido');
   assert.equal(p.stateName('toString'),'Estado no reconocido');
   assert.equal(p.conclusion('SAFE'),'No hay información suficiente para concluir');
 });
@@ -69,6 +69,7 @@ test('S7 metadata supports all conclusions with separate observation and cutoff 
 });
 test('S7 malformed metadata, contradictory negatives and unknown versions stay neutral',()=>{
   for(const kind of ['identity_exposure','repository_signals'])for(const mutate of [
+    d=>d.adapter_result.details=null,
     d=>d.adapter_result.details.observations=[null],
     d=>d.adapter_result.details.scope='ALL_RESOURCES',
     d=>d.adapter_result.details.parser_version='unknown',
@@ -82,4 +83,17 @@ test('S7 malformed metadata, contradictory negatives and unknown versions stay n
     const data=exposure(kind);mutate(data);assert.equal(p.readResult(JSON.stringify(data)).kind,'invalid');
   }
   const data=exposure('repository_signals');data.adapter_result.details.observations[0].match_hmac='raw-secret';assert.equal(p.readResult(JSON.stringify(data)).kind,'invalid');
+});
+
+test('picker labels distinguish scenarios at the same timestamp without identifiers',()=>{
+  const labels=['positive','negative','ambiguous'].map(scenario=>p.evaluationLabel({id:'private-id',asset:'identity:synthetic/persona-01',operation:'identity_exposure',created_at:0,scenario}));
+  assert.equal(new Set(labels).size,3);assert.ok(labels.every(label=>!label.includes('private-id')&&!label.includes('identity:')));
+});
+
+test('repository negative documentation markers differ from uncertain assignments',()=>{
+  const d=exposure('repository_signals','NO_SIGNAL');
+  assert.equal(p.readResult(JSON.stringify(d)).kind,'available');
+  assert.match(p.metadataExplanation('repository_signals',d.adapter_result.details.observations[0]),/marcador de ejemplo/);
+  d.adapter_result.details.observations[0].context='UNKNOWN';
+  assert.equal(p.readResult(JSON.stringify(d)).kind,'invalid');
 });

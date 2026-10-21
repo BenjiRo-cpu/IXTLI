@@ -15,15 +15,15 @@ La instancia local se compone de app (FastAPI y bundle React), worker y un volum
 ## Módulos
 
 - api.py: rutas, validación de peticiones y entrega del frontend.
-- catalog.py: fuente de operaciones, recursos y procedencia; separa cuatro capacidades ejecutables de dos contratos preparados y bloqueados.
+- catalog.py: fuente de operaciones, recursos y procedencia; publica seis capacidades sintéticas ejecutables con alcance exacto; catálogo v5, sin operaciones preparadas pendientes.
 - policy.py: reglas de alcance/modo/operación y huella de autorización del catálogo.
 - storage.py: SQLite, migraciones, autorizaciones, reclamación y persistencia.
 - worker.py: ciclo de ejecución y heartbeat.
 - adapters.py: fachada y registro de adaptadores; descubrimiento/correlación y certificados sintéticos.
 - passive_contracts.py: contratos acotados de los conjuntos y detalles de evidencia pasiva.
 - exposure_contracts.py: contratos de metadatos de identidades y proyecciones seguras de repositorios.
-- identity_exposure.py / identity_fixtures.py: adaptador offline y fixtures F13–F15; proyección canónica y comprobación de resultados/digest antes de normalizar. Sigue separado del registro ejecutable hasta Fase 4.
-- repository_signals.py / repository_fixtures.py: detector acotado de archivos sintéticos en memoria y F16–F18; HMAC de coincidencias y sello de proyección, sin contenido en evidencia. Tampoco está registrado para ejecución hasta Fase 4.
+- identity_exposure.py / identity_fixtures.py: adaptador offline y fixtures F13–F15; proyección canónica y comprobación de resultados/digest antes de normalizar. Se integra mediante colector dedicado desde Fase 4.
+- repository_signals.py / repository_fixtures.py: detector acotado de archivos sintéticos en memoria y F16–F18; HMAC de coincidencias y sello de proyección, sin contenido en evidencia. Su despacho dedicado evita serializar archivos crudos en la fachada genérica.
 - email_posture.py: interpretación sintética de SPF/DMARC exactos y metadatos DKIM conocidos.
 - indexed_services.py: interpretación de servicios/tecnologías reportados en conjuntos sintéticos.
 - week6_fixtures.py: datos propios de correo y servicios para escenarios positivos, negativos y ambiguos.
@@ -32,9 +32,9 @@ La instancia local se compone de app (FastAPI y bundle React), worker y un volum
 
 La aprobación no se amplía a activos descubiertos. UNKNOWN no implica éxito ni vulnerabilidad confirmada. El laboratorio requiere autorización propia.
 
-Desde Fase 1 de S7, `synthetic-catalog-v4` incorpora a la huella pasiva el alcance, fuente y habilitación de las capacidades declaradas. Las aprobaciones previas no se reescriben; su reutilización se rechaza por huella distinta. La identidad sintética se autoriza por separado y no participa en descubrimiento. `/api/health` distingue `capabilities` de `prepared_capabilities`; estas últimas no se ejecutan ni aparecen como opciones del formulario. La base conserva esquema v4.
+Desde Fase 1 de S7, `synthetic-catalog-v5` incorpora a la huella pasiva el alcance, fuente y habilitación de las capacidades declaradas. Las aprobaciones previas no se reescriben; su reutilización se rechaza por huella distinta. La identidad sintética se autoriza por separado y no participa en descubrimiento. `/api/health` distingue `capabilities` de `prepared_capabilities`; estas últimas no se ejecutan ni aparecen como opciones del formulario. La base conserva esquema v4.
 
-Los contratos de evidencia sólo admiten metadatos enumerados, referencias simbólicas, fechas y huellas HMAC; no contraseñas, hashes de contraseña, contenido de archivo o fragmentos reutilizables. Fases 2/3 implementan clasificación y normalización offline de identidades/repositorios, con corte `as_of` autenticado y postura actual desconocida. La ruta de repositorios procesa contenido efímero propio antes de producir metadatos, firma esa proyección y verifica el sello antes de persistir. El digest público jamás se calcula sobre el archivo crudo. Es un detector limitado a patrones sintéticos propios, no un escáner general. La aceptación de evidencia no concede permiso de ejecución: API/worker siguen bloqueando ambas operaciones; ver [acta de Fase 3](../evidence/S7_fase_3_2026-10-21.md) y [propuesta de integración](../requirements/S7_fase_4_integracion.md).
+Los contratos de evidencia sólo admiten metadatos enumerados, referencias simbólicas, fechas y huellas HMAC; no contraseñas, hashes de contraseña, contenido de archivo o fragmentos reutilizables. Fases 2/3 implementan clasificación y normalización offline de identidades/repositorios, con corte `as_of` autenticado y postura actual desconocida. La ruta de repositorios procesa contenido efímero propio antes de producir metadatos, firma esa proyección y verifica el sello antes de persistir. El digest público jamás se calcula sobre el archivo crudo. Es un detector limitado a patrones sintéticos propios, no un escáner general. La aceptación de evidencia no concede permiso de ejecución: API/worker exigen aprobación vigente y exacta también para ambas operaciones. Fase 4 habilita ambas juntas sin ampliar descubrimiento; ver [aceptación S7](../evidence/S7_fase_4_2026-10-21.md).
 
 ## Presentación y estado de la interfaz
 
@@ -47,8 +47,27 @@ Los contratos de evidencia sólo admiten metadatos enumerados, referencias simb�
 
 Cambiar recurso, capacidad, escenario o modo retira el consentimiento correspondiente. Abrir opciones, navegar o cambiar apariencia conserva el formulario. La simplificación del lenguaje no cambia API, permisos ni almacenamiento. Finalizada describe la ejecución y es independiente de la conclusión de la evidencia.
 
-El incremento de presentación tiene ocho pruebas de normalización y siete de renderizado SSR. Sus comprobaciones y límites se documentan en [Lenguaje claro y Vista técnica](../ui/LENGUAJE_CLARO.md).
+La presentación actual tiene doce pruebas de normalización y diez de renderizado SSR. El puente `frontend/scripts/verify-s7-results.mjs` contrasta además los 18 resultados API/worker con la presentación. Las observaciones de identidad/repositorio se validan por discriminador, versiones, alcance, fechas, conteo y cobertura; nunca se muestran huellas o referencias simbólicas en el resumen. No cambia la decisión del backend. Sus comprobaciones y límites se documentan en [Lenguaje claro y Vista técnica](../ui/LENGUAJE_CLARO.md).
 
 ## Referencias
 
 [Especificación](../requirements/SEMANA_02_especificacion_v0.1.md), [Semana 5](../requirements/SEMANA_05_capacidades_1_2.md), [Semana 6](../requirements/SEMANA_06_capacidades_3_4.md), [decisiones](../decisions/README.md), [verificación S6](../evidence/SEMANA_06_verificacion.md), [auditoría UI](../ui/AUDIT.md) y [diseño](../../DESIGN.md). El anteproyecto administrativo se conserva fuera del repositorio.
+
+## Integración S7 (21/10/2026)
+
+```mermaid
+flowchart LR
+    UI[Formulario y permiso exacto] --> API[API y catálogo v5]
+    API --> W[Worker con lease y fencing]
+    W --> I[Identidad: metadatos tipados]
+    W --> R[Repositorio: contenido efímero]
+    R --> D[Detector y proyección redactada]
+    D --> H[HMAC y sello de proyección]
+    I --> N[Normalizador y revalidación]
+    H --> N
+    N --> P[Revalidar permiso y persistir]
+    P --> S[Resumen cotidiano]
+    P --> T[Vista técnica redactada]
+```
+
+Esquema SQLite conserva migraciones 1–4. Cambiar catálogo invalida reutilización de consentimiento v4 sin reescribir sus filas. Los contratos del laboratorio y el alcance anterior de descubrimiento se mantienen. Fase 5 permanece propuesta: todavía no hay workflow guiado, migración v5 ni IA operativa.

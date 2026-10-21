@@ -26,7 +26,7 @@ export const capabilityDescription = (operation:string) => ownText({
 export const assetName = (asset:string) => asset==='demo.example.test'?'Sitio web de ejemplo':asset==='api.demo.example.test'?'Subdominio de ejemplo':asset==='192.0.2.10'?'Dirección de servidor de ejemplo':asset==='repo:synthetic/demo'?'Repositorio de ejemplo':asset==='identity:synthetic/persona-01'?'Identidad de ejemplo':asset==='lab.example.test'?'Recurso de laboratorio':'Recurso seleccionado';
 export const modeName = (mode:string) => mode==='LAB_VERIFY'?'Laboratorio de ejemplo':mode==='PASSIVE_PROD'?'Revisión con datos de ejemplo':'Modo no reconocido';
 export const scenarios = [{value:'positive',label:'Con aspectos por revisar'},{value:'negative',label:'Sin señales para revisar'},{value:'ambiguous',label:'Con información insuficiente'}];
-export const stateName = (state:string) => ownText({QUEUED:'En espera',RUNNING:'En curso',COMPLETED:'Finalizada',FAILED:'No se pudo completar',CANCELLED:'Cancelada'},state,'Estado no reconocido');
+export const stateName = (state:string) => ownText({QUEUED:'En espera',RUNNING:'En curso',COMPLETED:'Finalizada',FAILED:'No se pudo completar',CANCELLED:'Cancelada',BLOCKED:'No autorizada'},state,'Estado no reconocido');
 export const conclusion = (status:string) => ownText({FOUND:'Hay aspectos por revisar',NO_SIGNAL:'Sin señales para revisar en estos datos',UNKNOWN:'No hay información suficiente para concluir'},status,'No hay información suficiente para concluir');
 export const knownStatus = (value:unknown) => ['FOUND','NO_SIGNAL','UNKNOWN'].includes(text(value));
 export function formatDate(value:unknown){
@@ -38,6 +38,7 @@ export function formatDate(value:unknown){
 
 /** Only names are shown for symbolic identity/repository IDs in the ordinary UI. */
 export const resourceLabel = (asset:string) => asset.startsWith('identity:')||asset.startsWith('repo:') ? assetName(asset) : asset||'Recurso no disponible';
+export const evaluationLabel = (job:Job) => `${capabilityName(job.operation??'')} · ${resourceLabel(job.asset??'')} · ${scenarios.find(s=>s.value===job.scenario)?.label??'Ejemplo anterior'} · ${formatDate(job.created_at)}`;
 const validDate = (value:unknown) => typeof value==='string' && /(?:Z|[+-]\d{2}:\d{2})$/.test(value) && Number.isFinite(Date.parse(value));
 function validMetadata(details:RecordValue, adapter:RecordValue, envelope:RecordValue){
   const identity=details.kind==='identity_exposure', rows=details.observations;
@@ -62,13 +63,14 @@ function validMetadata(details:RecordValue, adapter:RecordValue, envelope:Record
   }
   const dates=new Set(rows.map(r=>Date.parse(text(asRecord(r)?.observed_at))));
   if(new Set(adapter.observation_dates.map(d=>Date.parse(text(d)))).size!==dates.size||adapter.observation_dates.some(d=>!dates.has(Date.parse(text(d)))))return false;
-  if(adapter.status==='NO_SIGNAL')return adapter.reason==='NO_SUPPORTED_SIGNAL'&&details.coverage==='COMPLETE'&&rows.length>0&&rows.every(r=>{const row=asRecord(r)!;return identity?row.exposure_reported===false:row.pattern==='NONE'&&row.context!=='UNKNOWN'});
+  if(adapter.status==='NO_SIGNAL')return adapter.reason==='NO_SUPPORTED_SIGNAL'&&details.coverage==='COMPLETE'&&rows.length>0&&rows.every(r=>{const row=asRecord(r)!;return identity?row.exposure_reported===false:row.pattern==='NONE'||row.pattern==='GENERIC_ASSIGNMENT'&&row.context==='DOCUMENTATION_EXAMPLE'});
   if(adapter.status==='FOUND')return adapter.reason==='OBSERVED_SIGNAL'&&details.coverage!=='UNAVAILABLE'&&rows.some(r=>{const row=asRecord(r)!;return identity?row.exposure_reported===true:row.pattern==='SYNTHETIC_CREDENTIAL'&&row.context!=='UNKNOWN'});
   return adapter.reason==='INCOMPLETE'||adapter.reason==='STALE_OR_CONFLICT';
 }
 export function metadataExplanation(kind:string,row:RecordValue){
   if(kind==='identity_exposure')return row.exposure_reported===true?'La fuente de ejemplo reporta exposición de datos de esta identidad. Esto no demuestra que alguien tenga acceso a su cuenta.':row.exposure_reported===false?'Este registro no reporta exposición. Por sí solo no confirma que la identidad esté protegida.':'La fuente no permite saber si hubo exposición de datos.';
   if(row.pattern==='SYNTHETIC_CREDENTIAL')return row.context==='UNKNOWN'?'Se detectó un valor de ejemplo parecido a una clave, pero falta contexto para concluir. Su contenido no se guarda.':'Se detectó una clave de ejemplo que conviene revisar. Su contenido se ocultó antes de guardar la evidencia; no se probó si funciona.';
+  if(row.pattern==='GENERIC_ASSIGNMENT'&&row.context==='DOCUMENTATION_EXAMPLE')return 'El dato corresponde a un marcador de ejemplo en documentación. No se detectó una clave con las comprobaciones disponibles.';
   return row.pattern==='NONE'?'No se detectaron señales con las comprobaciones disponibles en este archivo de ejemplo.':'Hay un dato que podría ser sensible, pero no se puede interpretar con suficiente certeza. Su contenido no se guarda.';
 }
 export const categoryName = (category:string) => ownText({EMAIL_ADDRESS:'Dirección de correo',DISPLAY_NAME:'Nombre mostrado',PASSWORD_METADATA:'Referencia a datos de contraseña (sin incluirla)'},category,'Tipo de dato no reconocido');
@@ -83,6 +85,7 @@ export function readResult(value:string|null):ParsedResult{
     const adapter=asRecord(envelope.adapter_result);
     if(envelope.adapter_result!=null && (!adapter || !knownStatus(adapter.status))) return {...empty,kind:'invalid',raw,envelope};
     const details=asRecord(adapter?.details);
+    if(['identity_exposure','repository_signals'].includes(text(adapter?.capability))&&(!details||details.kind!==adapter?.capability))return {...empty,kind:'invalid',raw,envelope};
     if(adapter?.details!=null){
       if(!details) return {...empty,kind:'invalid',raw,envelope};
       if(details.kind==='identity_exposure'||details.kind==='repository_signals'){

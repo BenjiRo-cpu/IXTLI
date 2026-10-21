@@ -10,6 +10,7 @@ export function JobRow({job,seen,onCancel,onResults}:{job:Job;seen:Set<string>;o
     <div className="job-heading"><h2>{capabilityName(job.operation??'')}</h2><div key={signature} className="tag job-status" role="status" aria-live="polite">{stateName(job.state)}</div></div>
     <p className="resource-name">{resourceLabel(asset)}</p><small>Iniciada: {formatDate(job.created_at)}</small>
     {job.state==='COMPLETED'&&<p>{resultSummary(job)}</p>}
+    {job.state==='BLOCKED'&&<p>No había una autorización válida para esta revisión. Prepara una nueva evaluación y vuelve a dar tu consentimiento.</p>}
     {job.state==='FAILED'&&<p>No se pudo terminar. El historial puede ayudarte a saber qué ocurrió.</p>}
     <div className="row-actions"><button className="quiet-button" onClick={()=>onResults(job.id)} aria-label={`Ver resultado de ${capabilityName(job.operation??'')} para ${resourceLabel(asset)}, ${formatDate(job.created_at)}`}>Ver resultado</button>
     {['QUEUED','RUNNING'].includes(job.state)&&<button className="quiet-button" onClick={()=>onCancel(job.id)}>Cancelar evaluación</button>}</div>

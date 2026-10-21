@@ -90,3 +90,17 @@ docker compose up -d --wait
 Primer checkpoint a416ac6: versión anterior. 927de4f: capa de presentación y pruebas. cf0e37f: integración de vistas. Tercer checkpoint: commit «test: verify accessible plain-language UI and document behavior»; obtener su hash con git log -3 --oneline. Los commits son locales; no se publicó a GitHub.
 
 Para volver al estado anterior conservando historia, revertir esos tres commits en orden inverso, usando sus hashes comprobados, y reconstruir Docker. Hacerlo desde un árbol limpio, preservando cambios posteriores si existen. No reset --hard ni down -v; este incremento no modifica esquema ni datos y no requiere restaurar SQLite. Los fixtures de verificación añadidos son historia de prueba y se mantienen con el volumen.
+
+## Ampliación S7 — 21/10/2026
+
+| Código original | Texto principal | Límite que se explica |
+| --- | --- | --- |
+| identity_exposure | Exposición de identidades | Reporte de ejemplo; no acredita acceso actual a la cuenta |
+| repository_signals | Señales en repositorios | Contenido ocultado antes de persistir; clave sintética no verificada |
+| PASSWORD_METADATA | Referencia a datos de contraseña (sin incluirla) | Sólo categoría; sin contraseña ni fragmentos |
+| GENERIC_ASSIGNMENT + DOCUMENTATION_EXAMPLE | Marcador de ejemplo en documentación | No confundir placeholder admitido con señal desconocida |
+| BLOCKED | No autorizada | Preparar nueva evaluación y renovar consentimiento |
+
+La presentación valida metadatos tipados, cobertura, fechas y conteos. Una negativa parcial, un detalle ausente o versión desconocida no se convierten en resultado favorable. La decisión y el permiso siguen en backend. Las fechas de ejecución, exportación, corte y observación tienen etiquetas distintas.
+
+12 pruebas de presentación, 10 SSR y puente con los 18 resultados API/worker correctos. Usuario aprobó «Sí, conservar este lenguaje» en ronda conjunta. [Acta, capturas y límites](../evidence/S7_fase_4_2026-10-21.md). Este apartado actualiza el estado posterior; los registros anteriores son evidencia histórica.

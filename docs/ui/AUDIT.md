@@ -67,3 +67,17 @@ Movimiento: nodo SVG conservó nodeId durante varios ciclos de polling; reducido
 Contraste nominal de tokens de texto frente a superficies extremas: oscuro secundario 7.02:1 y principal 14.88:1; claro secundario 5.63:1 y principal 13.81:1. Son valores calculados, no una certificación de todos los fondos vectoriales o controles.
 
 Ver detalle y reproducción en LENGUAJE_CLARO.md. Capturas en docs/evidence/ui-lenguaje-*.jpg. Avisos: Vite local no pudo resolver el binario opcional Rollup de Windows; build Docker pasó. Primer pytest dentro del sandbox se bloqueó y se detuvo; corrida con permisos adecuados aprobó. Advertencia httpx/Starlette y cache pytest de solo lectura en Linux no impidieron aprobación.
+
+## Integración S7 — hallazgos confirmados y cierre (21/10/2026)
+
+| Before | After | Why |
+| --- | --- | --- |
+| Tres resultados de una capacidad compartían etiqueta de minuto | Se incluye tipo de ejemplo, recurso y fecha | Permite distinguir opciones sin exponer ID |
+| Metadatos ausentes de nuevas capacidades podían pasar como resultado legible | Se exige detalle del tipo y versión correspondiente | Evita presentar conclusiones sin datos interpretables |
+| Placeholder inocuo de documentación se interpretaba como resultado inválido | GENERIC_ASSIGNMENT con contexto documental conserva NO_SIGNAL validado | Alinea frontend con contrato determinista real |
+| Información describía sólo cuatro capacidades | Incluye identidad y repositorio | Mantiene ayuda coherente con catálogo v5 |
+| BLOCKED aparecía como estado desconocido | No autorizada con acción de recuperación | Explica rechazo sin códigos internos |
+
+Se verificaron escritorio oscuro 1280×900, móvil claro 390×844, ventana baja 1280×600 y reflujo 640×450. Menú móvil: alto 365.55px, borde inferior dentro de 844px y opciones ≥58.8px. Escape devuelve foco, typeahead enfoca identidad; selección técnica se conserva. Sin overflow horizontal. Movimiento reducido oculta reflejo y elimina entrada de sección. SVG conserva nodeId durante navegación/polling; duración SMIL declarada 7s intacta.
+
+Zoom 2× emulado y reflujo equivalente revisados; no se acredita zoom nativo de todos los navegadores, toque físico ni lector de pantalla. Identidad y tokens de contraste permanecen iguales. Ronda conjunta: usuario aprobó conservar lenguaje. Capturas y contingencias en [acta S7](../evidence/S7_fase_4_2026-10-21.md).

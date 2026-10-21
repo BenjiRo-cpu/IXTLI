@@ -31,7 +31,7 @@ export function Appearance(){
     <Popover.Root open={panel==='about'} onOpenChange={open=>changePanel('about',open)}>
       <Popover.Trigger asChild><button id="info" aria-label={panel==='about'?'Cerrar información de IXTLI':'Acerca de IXTLI'}><MorphingIcon className="info-glyph" icon={panel==='about'?'close':'information'}/></button></Popover.Trigger>
       <Popover.Portal><Popover.Content className="about-ixtli overlay" sideOffset={8} collisionPadding={12} align="end" aria-labelledby="about-title" aria-describedby="about-description">
-        <h2 id="about-title">Acerca de IXTLI</h2><p id="about-description">IXTLI te ayuda a entender información sobre sitios, certificados, correo y servicios registrados. Esta versión usa datos de ejemplo y no revisa recursos reales. Cada revisión necesita tu permiso. Los datos anteriores no permiten confirmar la situación actual.</p>
+        <h2 id="about-title">Acerca de IXTLI</h2><p id="about-description">IXTLI te ayuda a entender información sobre sitios, certificados, correo, servicios registrados, identidades y repositorios. Esta versión usa datos de ejemplo y no revisa recursos reales. Cada revisión necesita tu permiso. Los datos anteriores no permiten confirmar la situación actual.</p>
         <Popover.Close asChild><button className="quiet-button">Cerrar</button></Popover.Close>
       </Popover.Content></Popover.Portal>
     </Popover.Root>

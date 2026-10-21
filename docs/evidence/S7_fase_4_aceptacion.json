@@ -1,0 +1,145 @@
+{
+  "executed_at_utc": "2026-10-21T18:41:15.287069+00:00",
+  "project": "ixtli-s7-f4",
+  "catalog": "synthetic-catalog-v5",
+  "scenarios": [
+    {
+      "fixture": "F01",
+      "operation": "asset_discovery",
+      "scenario": "positive",
+      "expected": "FOUND",
+      "observed": "FOUND"
+    },
+    {
+      "fixture": "F02",
+      "operation": "asset_discovery",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL",
+      "observed": "NO_SIGNAL"
+    },
+    {
+      "fixture": "F03",
+      "operation": "asset_discovery",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN",
+      "observed": "UNKNOWN"
+    },
+    {
+      "fixture": "F04",
+      "operation": "certificate_evidence",
+      "scenario": "positive",
+      "expected": "FOUND",
+      "observed": "FOUND"
+    },
+    {
+      "fixture": "F05",
+      "operation": "certificate_evidence",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL",
+      "observed": "NO_SIGNAL"
+    },
+    {
+      "fixture": "F06",
+      "operation": "certificate_evidence",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN",
+      "observed": "UNKNOWN"
+    },
+    {
+      "fixture": "F07",
+      "operation": "email_posture",
+      "scenario": "positive",
+      "expected": "FOUND",
+      "observed": "FOUND"
+    },
+    {
+      "fixture": "F08",
+      "operation": "email_posture",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL",
+      "observed": "NO_SIGNAL"
+    },
+    {
+      "fixture": "F09",
+      "operation": "email_posture",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN",
+      "observed": "UNKNOWN"
+    },
+    {
+      "fixture": "F10",
+      "operation": "indexed_services",
+      "scenario": "positive",
+      "expected": "FOUND",
+      "observed": "FOUND"
+    },
+    {
+      "fixture": "F11",
+      "operation": "indexed_services",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL",
+      "observed": "NO_SIGNAL"
+    },
+    {
+      "fixture": "F12",
+      "operation": "indexed_services",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN",
+      "observed": "UNKNOWN"
+    },
+    {
+      "fixture": "F13",
+      "operation": "identity_exposure",
+      "scenario": "positive",
+      "expected": "FOUND",
+      "observed": "FOUND"
+    },
+    {
+      "fixture": "F14",
+      "operation": "identity_exposure",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL",
+      "observed": "NO_SIGNAL"
+    },
+    {
+      "fixture": "F15",
+      "operation": "identity_exposure",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN",
+      "observed": "UNKNOWN"
+    },
+    {
+      "fixture": "F16",
+      "operation": "repository_signals",
+      "scenario": "positive",
+      "expected": "FOUND",
+      "observed": "FOUND"
+    },
+    {
+      "fixture": "F17",
+      "operation": "repository_signals",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL",
+      "observed": "NO_SIGNAL"
+    },
+    {
+      "fixture": "F18",
+      "operation": "repository_signals",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN",
+      "observed": "UNKNOWN"
+    }
+  ],
+  "restart_persistence": "PASS",
+  "missing_permission_rejected": true,
+  "database": {
+    "integrity": "ok",
+    "fk_violations": 0,
+    "raw_canaries_absent": true
+  },
+  "egress_errno": {
+    "app": 1,
+    "worker": 101
+  },
+  "production_seeded": false
+}

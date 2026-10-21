@@ -187,3 +187,11 @@ Puntero: pulsación 120ms, apertura 180ms, cierre 120ms, entrada de sección 220
 - Don't introducir estrellas, ojos, texturas ruidosas o resplandor permanente.
 - Don't publicar información de la maqueta como evidencia técnica.
 - Don't reiniciar animaciones o anuncios por consultas sin cambios.
+
+## Integración de identidades y repositorios — S7
+
+Las seis capacidades usan el mismo formulario y los mismos componentes. En resumen, los recursos simbólicos aparecen como «Identidad de ejemplo» y «Repositorio de ejemplo»; la autorización conserva su identificador exacto en el backend. El selector de resultados incluye el tipo de ejemplo para distinguir revisiones del mismo minuto.
+
+Resultados separa inicio de evaluación, exportación del ejemplo, corte de información y fecha de cada observación. Las categorías de identidad se explican sin mostrar contraseñas; repositorios distingue clave de ejemplo, marcador inocuo en documentación y contexto insuficiente. Ninguna señal confirma compromiso, gravedad o situación actual. La Vista técnica muestra exclusivamente la proyección redactada y sus huellas, nunca contenido original.
+
+Estado BLOCKED se presenta como «No autorizada» con recuperación mediante nueva evaluación y consentimiento. Se preservan paleta, composición, scroll, tipografía, controles Radix, piedras, Morphicons y barrido SMIL descendente de siete segundos. Ver [acta S7](docs/evidence/S7_fase_4_2026-10-21.md) para comprobaciones y límites de la inspección.

@@ -1,6 +1,6 @@
 # Semanas 7 y 8 — plan de desarrollo por fases
 
-Preparación y ejecución efectiva: 21/10/2026, America/Mexico_City. Fases 0–3 cerradas; Fases 4–7 pendientes. El usuario autorizó cada incremento después del cierre anterior. El inicio de Fase 4 requiere una aprobación nueva.
+Preparación y ejecución efectiva: 21/10/2026, America/Mexico_City. Fases 0–4 completadas técnicamente; Fases 5–7 pendientes. El usuario autorizó cada incremento y aprobó el lenguaje de Fase 4. Fase 5 requiere una nueva aprobación explícita.
 
 ## Fuentes, calendario y alcance
 
@@ -8,7 +8,7 @@ La autoridad de alcance sigue en [especificación S2](SEMANA_02_especificacion_v
 
 La semana calendario 8 corresponde al 19–23 de octubre. Los periodos técnicos originales son S7: 20–29 de octubre y S8: 30 de octubre–5 de noviembre. Se mantienen; la preparación del 21 de octubre no acredita ejecución futura. Riesgo/confianza corresponde a S9 (6–13 de noviembre), fuera de este incremento.
 
-El plan completo cubrirá capacidades 5/6, orquestación acotada e inferencia simulada con conector preparado. No requiere llamadas reales a AWS ni gasto para cerrar S8. Fase 0 preparó recuperación; Fase 1 incorporó contratos/permisos; Fases 2/3 implementaron adaptadores y normalización offline de identidades/repositorios. Las cuatro capacidades anteriores continúan siendo las únicas ejecutables por API/worker; las nuevas esperan integración en Fase 4. No hay migraciones, dependencias o cambios visuales nuevos en estos incrementos.
+El plan completo cubrirá capacidades 5/6, orquestación acotada e inferencia simulada con conector preparado. No requiere llamadas reales a AWS ni gasto para cerrar S8. Fase 0 preparó recuperación; Fase 1 incorporó contratos/permisos; Fases 2/3 implementaron adaptadores y normalización offline de identidades/repositorios. Fase 4 conecta las seis capacidades por API/worker/UI con catálogo v5 y lenguaje sencillo. El esquema SQLite conserva las cuatro migraciones existentes, sin dependencias nuevas.
 
 ## Invariantes de arquitectura
 
@@ -72,7 +72,7 @@ El [plan detallado de Fase 3](S7_fase_3_repositorios.md) conserva criterios y en
 
 Salida: seis capacidades sintéticas integradas, pruebas y ronda visual. Commits sugeridos: `feat: expose six synthetic review capabilities`, `test: verify and document S7 acceptance`.
 
-La [propuesta detallada de Fase 4](S7_fase_4_integracion.md) está lista para aprobación. La activación, flujo completo F01–F18 y UI de identidades/repositorios todavía no están implementados.
+Salida verificada: [acta Fase 4](../evidence/S7_fase_4_2026-10-21.md), 307 casos backend en Windows y los mismos en Linux, 22 frontend y F01–F18 por Docker/API/worker. La [especificación de Fase 4](S7_fase_4_integracion.md) conserva los criterios ejecutados. Commits de implementación: `0ff28bd` y `9f47a54`; cierre/correcciones en el commit `test: verify and document S7 acceptance`. Lenguaje aprobado por el usuario.
 
 ### Fase 5 — orquestador acotado y persistente
 
@@ -107,18 +107,18 @@ Salida: revisión guiada sintética acotada, trazable y recuperable. Commits sug
 
 ## Matriz de trazabilidad y aceptación
 
-| Requisito | Fase | Evidencia de salida | Estado al cerrar Fase 3 |
+| Requisito | Fase | Evidencia de salida | Estado al cerrar Fase 4 |
 | --- | --- | --- | --- |
 | Línea base y recuperación | 0 | Suites existentes, integridad/hash del backup, guía y commit | Verificado; ver acta de Fase 0 |
 | Alcance exacto de identidad/repositorio | 1 | Rechazos de permiso, catálogo versionado, compatibilidad | Verificado; commit 2d4291f y acta Fase 1 |
-| Capacidad 5 | 2 | F13–F15, cobertura/procedencia, no datos crudos | Adaptador/normalización verificados; activación pendiente en Fase 4 |
-| Capacidad 6 | 3 | F16–F18, redacción previa, no filtración | Detector/adaptador/normalización verificados; activación pendiente en Fase 4 |
-| S7 integrada | 4 | F01–F18 API/worker, UI seis capacidades, Docker y capturas | Lista para aprobación de inicio |
+| Capacidad 5 | 2 | F13–F15, cobertura/procedencia, no datos crudos | Integrado; F13–F15 API/worker/presentación verificados |
+| Capacidad 6 | 3 | F16–F18, redacción previa, no filtración | Integrado; F16–F18 API/worker/presentación verificados |
+| S7 integrada | 4 | F01–F18 API/worker, UI seis capacidades, Docker y capturas | Verificada; ver acta de Fase 4 y límites de inspección |
 | Política externa y presupuestos | 5 | Denegación de pasos ilegales y reservas antes de llamadas | Pendiente |
 | Persistencia/reclamación | 5 | Migración v5, fencing, cancelación e idempotencia tras caída | Pendiente |
 | Inferencia simulada/conector | 6 | Proveedor contextual, fixtures adversariales, stubs Converse | Pendiente |
 | S8 integrada | 7 | Flujo guiado, referencias, límites, regresión y ronda visual | Pendiente |
 
-## Puerta de entrada a Fase 4
+## Puerta de entrada a Fase 5
 
-Revisar la propuesta de integración y autorizar explícitamente Fase 4. Al iniciarla, confirmar Git limpio y runtime sobre el checkpoint de Fase 3; cualquier cambio posterior exige revisar el diferencial y crear otro checkpoint si corresponde. Cada commit posterior debe contener únicamente su incremento verificado. Los mensajes propuestos para fases futuras no son commits existentes.
+La [propuesta de Fase 5](S8_fase_5_orquestador.md) está preparada para autorización explícita. No hay todavía orquestador, migración v5 ni proveedor de inferencia. Confirmar checkpoint limpio, nuevo respaldo e invariantes antes de implementar. Los mensajes sugeridos para fases futuras no son commits existentes.

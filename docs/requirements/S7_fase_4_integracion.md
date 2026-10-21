@@ -1,6 +1,6 @@
-# S7 — Fase 4 preparada para aprobación
+# S7 — Fase 4: integración implementada
 
-Fecha: 21/10/2026, America/Mexico_City. **Propuesta lista; ejecución no autorizada ni iniciada.** Prerrequisitos: contratos/permisos y adaptadores offline de identidades (`060281d`) y repositorios (`bc140b4`), verificados por separado.
+Fecha: 21/10/2026, America/Mexico_City. **Autorizada por el usuario e implementada.** Evidencia ejecutada en [acta de aceptación](../evidence/S7_fase_4_2026-10-21.md); lenguaje aprobado en la ronda conjunta. Los criterios siguientes conservan la especificación original. Prerrequisitos: contratos/permisos y adaptadores offline de identidades (`060281d`) y repositorios (`bc140b4`), verificados por separado.
 
 ## Resultado propuesto
 

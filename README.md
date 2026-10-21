@@ -49,11 +49,13 @@ La versión actual implementa ese recorrido con conjuntos sintéticos propios. P
 | **Certificados del sitio** | Examina datos sintéticos de certificados y Certificate Transparency (CT). | Observaciones históricas y límites de interpretación. |
 | **Configuración del correo** | Explica reglas de envío, tratamiento del correo no reconocido y configuración de firma. | SPF/DMARC exactos y metadatos DKIM conocidos en Vista técnica; no autentica mensajes. |
 | **Servicios registrados** | Examina servicios y tecnologías reportados en conjuntos sintéticos. | Puerto, transporte, versión reportada y conflictos; no comprueba CVE ni exposición actual. |
+| **Exposición de identidades** | Explica metadatos de exposición de una identidad de ejemplo, sin contraseñas ni comprobación de acceso actual. | Categorías, fechas, cobertura y permiso exclusivo para esa identidad. |
+| **Señales en repositorios** | Detecta señales en archivos sintéticos en memoria y oculta valores antes de guardar evidencia. | Metadatos redactados y huellas privadas; no clona repositorios ni valida credenciales. |
 | **Ejecución autorizada** | Exige operador, consentimiento y permiso por activo/modo; el worker revalida. | Aprobación independiente y bitácora de ejecución. |
 | **Evidencia trazable** | Normaliza campos permitidos, aplica HMAC y referencia duplicados. | Fuente, vigencia, huellas y retención sintética. |
 | **Operación local** | Permite seguir evaluaciones, solicitar cancelación y consultar el historial. | Estado del trabajo y eventos persistentes; infraestructura disponible en Vista técnica. |
 
-Tres escenarios —**positivo, negativo y ambiguo**— permiten explorar las cuatro capacidades. Aprobar un dominio raíz no autoriza sus subdominios, IP ni repositorios; cada activo descubierto necesita su propio permiso.
+Tres escenarios —**positivo, negativo y ambiguo**— permiten explorar las seis capacidades. Aprobar un dominio raíz no autoriza sus subdominios, IP, identidades ni repositorios; cada activo descubierto necesita su propio permiso.
 
 ### La incertidumbre también es un resultado
 
