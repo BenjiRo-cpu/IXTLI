@@ -50,31 +50,12 @@ def result_payload(operation):
             'details': {'kind': operation, 'coverage': 'COMPLETE', 'observations': [metadata]}}
 
 
-def test_health_distinguishes_prepared_from_executable(client):
+def test_health_exposes_all_six_capabilities(client):
     health = client.get('/api/health').json()
     assert health['catalog_version'] == CATALOG_VERSION
-    assert {c['operation'] for c in health['capabilities']} == {
-        'asset_discovery', 'certificate_evidence', 'email_posture', 'indexed_services'}
-    assert {c['operation'] for c in health['prepared_capabilities']} == {op for op, _ in PREPARED}
-    assert all(c['enabled'] is False for c in health['prepared_capabilities'])
-    assert IDENTITY_ASSET not in {asset for c in health['capabilities'] for asset in c['assets']}
-
-
-@pytest.mark.parametrize('operation,asset', PREPARED)
-def test_prepared_cannot_queue_or_fall_back_to_certificate(client, monkeypatch, operation, asset):
-    auth = approval(client, asset).json()
-    response = client.post('/api/jobs', json={'authorization_id': auth['id'], 'asset': asset, 'operation': operation})
-    assert response.status_code == 403 and 'no habilitada' in response.json()['detail']
-    # A tampered persisted job must also be denied by the worker before any dispatch.
-    with storage.connect() as db:
-        db.execute("INSERT INTO jobs(id,authorization_id,asset,operation,mode,config_hash,state,created_at) VALUES(?,?,?,?,?,?,'QUEUED',?)",
-            ('reserved', auth['id'], asset, operation, 'PASSIVE_PROD', auth['config_hash'], time()))
-    monkeypatch.setattr(worker, 'synthetic_fixture', lambda _: pytest.fail('Legacy fallback executed'))
-    monkeypatch.setattr(adapters, 'collect', lambda _: pytest.fail('Prepared collector executed'))
-    assert worker.process_one()
-    with storage.connect() as db:
-        assert db.execute("SELECT state FROM jobs WHERE id='reserved'").fetchone()[0] == 'BLOCKED'
-        assert db.execute('SELECT COUNT(*) FROM evidence').fetchone()[0] == 0
+    assert {c['operation'] for c in health['capabilities']} == set(CAPABILITY_CONTRACTS)
+    assert health['prepared_capabilities'] == []
+    assert next(c for c in health['capabilities'] if c['operation']=='identity_exposure')['assets'] == [IDENTITY_ASSET]
 
 
 @pytest.mark.parametrize('operation,asset', PREPARED)
@@ -147,10 +128,10 @@ def test_scope_or_source_change_invalidates_fingerprint(monkeypatch, field, valu
     assert policy.config_hash('PASSIVE_PROD', IDENTITY_ASSET) != before
 
 
-def test_enabling_operation_invalidates_preparation_approval(monkeypatch):
+def test_disabling_operation_invalidates_execution_approval(monkeypatch):
     before = policy.config_hash('PASSIVE_PROD', IDENTITY_ASSET)
     import ixtli.catalog as catalog
-    monkeypatch.setattr(catalog, 'OPERATIONS', (*catalog.OPERATIONS, 'identity_exposure'))
+    monkeypatch.setattr(catalog, 'OPERATIONS', tuple(op for op in catalog.OPERATIONS if op != 'identity_exposure'))
     assert policy.config_hash('PASSIVE_PROD', IDENTITY_ASSET) != before
 
 
@@ -225,8 +206,7 @@ def test_result_discriminator_scope_and_versions(operation, asset):
         bad['details']['observations'][0][field] = 'synthetic-contract-canary'
         with pytest.raises(ValidationError):
             adapters.Result.model_validate(bad)
-    with pytest.raises(ValueError):
-        adapters.fixture(operation, 'positive', asset)
+    assert adapters.fixture(operation, 'positive', asset).asset == asset
     # Both normalizers now exist, but a type-valid shape without its complete
     # validated envelope (cutoff/digest and repository seal) is not evidence.
     with pytest.raises(ValueError):
@@ -244,7 +224,7 @@ def test_partial_result_never_claims_complete_negative(operation, asset):
         adapters.Result.model_validate(raw)
 
 
-@pytest.mark.parametrize('operation', adapters.OPERATIONS)
+@pytest.mark.parametrize('operation', ('asset_discovery','certificate_evidence','email_posture','indexed_services'))
 def test_old_result_shapes_remain_readable(operation):
     original = adapters.collect({'asset': 'demo.example.test', 'operation': operation, 'scenario': 'positive'})['adapter_result']
     historic = deepcopy(original)

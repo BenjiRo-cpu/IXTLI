@@ -215,16 +215,16 @@ def test_api_still_blocks_execution_without_leaking_validation_input(tmp_path, m
     monkeypatch.setattr(storage, 'DB', str(tmp_path/'repo.sqlite3'))
     with TestClient(app) as client:
         auth = client.post('/api/authorizations', json={'actor':'Synthetic evaluator','accepted':True,'asset':REPOSITORY_ASSET}).json()
-        denied = client.post('/api/jobs', json=JOB | {'authorization_id': auth['id']})
-        assert denied.status_code == 403 and 'no habilitada' in denied.json()['detail']
+        denied = client.post('/api/jobs', json=JOB)
+        assert denied.status_code == 403
         invalid = client.post('/api/jobs', json=JOB | {'content': CANARY})
         assert invalid.status_code == 422 and CANARY not in invalid.text
         assert CANARY not in client.get('/api/events').text
         assert client.get('/api/jobs').json() == []
 
 
-def test_no_registration_or_transport_and_no_filesystem_scan():
-    assert 'repository_signals' not in adapters.REGISTRY and 'repository_signals' not in adapters.OPERATIONS
+def test_enabled_adapter_has_no_transport_or_filesystem_scan():
+    assert 'repository_signals' in adapters.OPERATIONS  # Dedicated dispatch avoids raw generic hashing.
     root = Path(adapters.__file__).parent
     for name in ('repository_signals.py', 'repository_fixtures.py'):
         tree = ast.parse((root/name).read_text(encoding='utf-8'))

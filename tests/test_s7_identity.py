@@ -201,8 +201,8 @@ def test_equivalent_envelope_dates_share_hmac():
     assert canonical['observed_at'] == equivalent['observed_at']
 
 
-def test_adapter_is_not_registered_or_advertised_and_imports_no_transport():
-    assert 'identity_exposure' not in adapters.REGISTRY and 'identity_exposure' not in adapters.OPERATIONS
+def test_enabled_adapter_imports_no_transport():
+    assert 'identity_exposure' in adapters.OPERATIONS  # Dedicated dispatch avoids raw generic hashing.
     root = Path(adapters.__file__).parent
     for filename in ('identity_exposure.py', 'identity_fixtures.py'):
         tree = ast.parse((root/filename).read_text(encoding='utf-8'))

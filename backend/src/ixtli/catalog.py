@@ -1,6 +1,6 @@
 """Declared contracts are distinct from executable synthetic capabilities."""
 
-CATALOG_VERSION = 'synthetic-catalog-v4'
+CATALOG_VERSION = 'synthetic-catalog-v5'
 IDENTITY_ASSET = 'identity:synthetic/persona-01'
 REPOSITORY_ASSET = 'repo:synthetic/demo'
 DISCOVERY_ASSETS = ('demo.example.test', 'api.demo.example.test', '192.0.2.10', REPOSITORY_ASSET)
@@ -24,12 +24,12 @@ CAPABILITY_CONTRACTS = {
         'description': 'Servicios reportados por índices sintéticos; no sondea puertos ni confirma versiones actuales o vulnerabilidades.'},
     'identity_exposure': {'label': 'Exposición de identidades', 'assets': [IDENTITY_ASSET],
         'source': 'owned-identity-export-v1', 'capability': 'identity_exposure',
-        'description': 'Contrato preparado para metadatos de identidades sintéticas. Todavía no permite ejecutar revisiones.'},
+        'description': 'Revisa metadatos de exposición de una identidad sintética exacta; no contiene contraseñas ni confirma su situación actual.'},
     'repository_signals': {'label': 'Señales en repositorios', 'assets': [REPOSITORY_ASSET],
         'source': 'owned-repository-export-v1', 'capability': 'repository_signals',
-        'description': 'Contrato preparado para señales redactadas en repositorios sintéticos. Todavía no permite ejecutar revisiones.'},
+        'description': 'Revisa señales de ejemplo redactadas antes de guardar evidencia; no accede a repositorios reales.'},
 }
-PREPARED_OPERATIONS = ('identity_exposure', 'repository_signals')
+PREPARED_OPERATIONS = ()
 DECLARED_OPERATIONS = tuple(CAPABILITY_CONTRACTS)
 CATALOG = {op: entry for op, entry in CAPABILITY_CONTRACTS.items() if op not in PREPARED_OPERATIONS}
 OPERATIONS = tuple(CATALOG)

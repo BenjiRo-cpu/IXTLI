@@ -130,10 +130,16 @@ class CTAdapter:
                       certificate_expiries=[datetime.fromtimestamp(timestamp(r.not_after),timezone.utc).isoformat() for r in matching])
 
 def fixture(operation,scenario,asset):
-    if operation not in OPERATIONS or scenario not in ('positive','negative','ambiguous') or asset not in ASSETS:
+    if operation not in OPERATIONS or scenario not in ('positive','negative','ambiguous') or asset not in (*ASSETS, IDENTITY_ASSET):
         raise ValueError('Fixture fuera del catálogo')
     if asset not in CATALOG[operation]['assets']:
         raise ValueError('Operación incompatible con activo')
+    if operation == 'identity_exposure':
+        from .identity_fixtures import fixture as identity_fixture
+        return identity_fixture(scenario, asset)
+    if operation == 'repository_signals':
+        from .repository_fixtures import fixture as repository_fixture
+        return repository_fixture(scenario, asset)
     if operation not in S5_OPERATIONS:
         from .week6_fixtures import fixture as week6_fixture
         return week6_fixture(operation, scenario, asset)
@@ -163,6 +169,13 @@ REGISTRY={'asset_discovery':AssetAdapter(),'certificate_evidence':CTAdapter(),
 
 def collect(job):
     dataset=fixture(job['operation'],job.get('scenario','positive'),job['asset'])
+    # Raw repository files must never enter generic serialization/digest.
+    if job['operation'] == 'repository_signals':
+        from .repository_signals import collect as collect_repository
+        return collect_repository(dataset, job['asset'], dataset.as_of)
+    if job['operation'] == 'identity_exposure':
+        from .identity_exposure import collect as collect_identity
+        return collect_identity(dataset, job['asset'], dataset.as_of)
     observed = dataset.observed_at if job['operation'] in S5_OPERATIONS else dataset.exported_at
     as_of = observed if job['operation'] in S5_OPERATIONS else dataset.as_of
     result=REGISTRY[job['operation']].evaluate(dataset,job['asset'],as_of)
