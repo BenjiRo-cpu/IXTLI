@@ -14,7 +14,7 @@ Un MVP local con resultados en lenguaje cotidiano y una vista técnica para prof
 
 [Comenzar](#arranque-local) · [Interfaz](#una-identidad-propia) · [Arquitectura](#del-permiso-a-la-evidencia) · [Desarrollo agéntico](#cómo-construimos-ixtli) · [Documentación](#explora-el-proyecto)
 
-**6 capacidades** &nbsp; / &nbsp; **18 escenarios de integración** &nbsp; / &nbsp; **307 pruebas backend + 22 frontend**
+**6 capacidades** &nbsp; / &nbsp; **18 individuales + 15 guiados** &nbsp; / &nbsp; **380 pruebas backend + 22 frontend**
 
 </div>
 
@@ -51,6 +51,7 @@ La versión actual implementa ese recorrido con conjuntos sintéticos propios. P
 | **Servicios registrados** | Examina servicios y tecnologías reportados en conjuntos sintéticos. | Puerto, transporte, versión reportada y conflictos; no comprueba CVE ni exposición actual. |
 | **Exposición de identidades** | Explica metadatos de exposición de una identidad de ejemplo, sin contraseñas ni comprobación de acceso actual. | Categorías, fechas, cobertura y permiso exclusivo para esa identidad. |
 | **Señales en repositorios** | Detecta señales en archivos sintéticos en memoria y oculta valores antes de guardar evidencia. | Metadatos redactados y huellas privadas; no clona repositorios ni valida credenciales. |
+| **Orquestación acotada · API** | Coordina revisiones compatibles de un único recurso con un plan determinista y persistente. | Permiso guiado independiente, límites, reservas y recuperación. Su interfaz llegará en Fase 7; sin modelos ni AWS operativos. |
 | **Ejecución autorizada** | Exige operador, consentimiento y permiso por activo/modo; el worker revalida. | Aprobación independiente y bitácora de ejecución. |
 | **Evidencia trazable** | Normaliza campos permitidos, aplica HMAC y referencia duplicados. | Fuente, vigencia, huellas y retención sintética. |
 | **Operación local** | Permite seguir evaluaciones, solicitar cancelación y consultar el historial. | Estado del trabajo y eventos persistentes; infraestructura disponible en Vista técnica. |
@@ -187,19 +188,19 @@ SQLite se conserva en el volumen `ixtli_data`. **No uses `docker compose down -v
 
 ## Verificación reproducible
 
-Última aceptación registrada el **21 de octubre de 2026**, al cerrar la integración S7. La verificación de S6 y Morphicons permanece como antecedente documentado.
+Última aceptación registrada el **21 de octubre de 2026**, con el backend de orquestación S8/Fase 5. La verificación de S6 y Morphicons permanece como antecedente documentado.
 
 | Capa | Evidencia |
 | :--- | :--- |
-| **Backend** | 307 casos aprobados en Windows y los mismos 307 en Linux; no son 614 pruebas diferentes. |
+| **Backend** | 380 casos aprobados en Windows y los mismos 380 en Linux; son los mismos casos en dos entornos. |
 | **Frontend** | 22 pruebas: doce de presentación y diez de renderizado SSR, incluidos los iconos. |
-| **Integración** | F01–F18 por API/worker Docker aislado y contraste de sus 18 conclusiones con frontend; permisos exactos, egreso rechazado y persistencia tras reinicio. |
+| **Integración** | F01–F18 individuales verificados en S7; 15 escenarios guiados en Docker aislado en Fase 5, más permisos, idempotencia, cancelación, egreso y persistencia. |
 | **Interfaz** | Claro/oscuro, escritorio/móvil, ventana baja, teclado, retorno de foco y movimiento reducido revisados; lenguaje aprobado por el usuario. |
 | **Compilación y datos** | TypeScript/Vite Docker aprobados; despliegue 8080 saludable y tablas de producción idénticas al respaldo previo. |
 
 Resultados ligados a fixtures y ejecuciones identificadas, sin evaluar recursos reales. Se comprobó zoom 2× emulado y reflujo; no se acredita certificación WCAG completa, zoom nativo universal ni pruebas físicas de lector de pantalla o toque. Los controles del laboratorio conservan su autorización independiente y cobertura backend; no se habilitó LAB en la instancia principal.
 
-[Aceptación de Semana 7 →](docs/evidence/S7_fase_4_2026-10-21.md) · [Resultados históricos de Semana 6 →](docs/evidence/SEMANA_06_verificacion.md) · [Validación de la interfaz →](docs/ui/LENGUAJE_CLARO.md)
+[Orquestador S8/Fase 5 →](docs/evidence/S8_fase_5_2026-10-21.md) · [Aceptación de Semana 7 →](docs/evidence/S7_fase_4_2026-10-21.md) · [Resultados históricos de Semana 6 →](docs/evidence/SEMANA_06_verificacion.md) · [Validación de la interfaz →](docs/ui/LENGUAJE_CLARO.md)
 
 <details>
 <summary><strong>Ejecutar pruebas e integración</strong></summary>
@@ -241,7 +242,7 @@ No se necesita Node en el host para arrancar la aplicación mediante Docker.
 
 - Worker sin red; usuario 10001, raíz de solo lectura, capacidades eliminadas y `no-new-privileges`.
 - App con perfil seccomp derivado de `moby/profiles`. No se afirma cumplimiento CIS ni auditoría completa.
-- SQLite con WAL, claves externas y migraciones v1–v4.
+- SQLite con WAL, claves externas y migraciones v1–v5; ledger guiado separado de los históricos.
 - Lease de 30 segundos, máximo tres reclamaciones y fencing por intento. No garantiza una única ejecución de efectos externos futuros.
 - Retención sintética de siete días, configurable entre 1 y 30. No acredita borrado forense.
 - Laboratorio opcional: `tests/compose.lab.yaml` y `tests/compose.s4.yaml`.
@@ -335,14 +336,14 @@ Son ocho instancias históricas del chat de desarrollo hasta el cierre S6, con r
 
 Una revisión de S6 detectó que una frase sobre SPF excedía lo demostrado por el conjunto sintético. El principal ajustó la explicación y el revisor comprobó las recapturas. Ese recorrido —**hallazgo, corrección y evidencia**— es lo que se registra al cerrar un incremento.
 
-La coordinación de Codex pertenece al desarrollo del proyecto. La orquestación de IA dentro de IXTLI sigue pendiente. Las revisiones de agentes tienen alcance limitado y se complementan con las pruebas; no se ha medido el ahorro real de tokens. Skills y grafo se mantienen como herramientas locales, fuera de las dependencias del producto.
+La coordinación de Codex pertenece al desarrollo del proyecto. IXTLI ya coordina revisiones deterministas por API; inferencia y orquestación basada en un modelo siguen pendientes. Las revisiones de agentes tienen alcance limitado y se complementan con las pruebas; no se ha medido el ahorro real de tokens. Skills y grafo se mantienen como herramientas locales, fuera de las dependencias del producto.
 
 ### Lo siguiente
 
 | Etapa | Alcance |
 | :--- | :--- |
-| **Implementado y verificado** | Seis capacidades sintéticas, permisos explícitos, ejecución persistente, resumen comprensible y Vista técnica. |
-| **Próximo incremento planificado** | [Fase 5: orquestador acotado y persistente](docs/requirements/S8_fase_5_orquestador.md), con límites y presupuesto simulados. Propuesta preparada; requiere aprobación antes de implementar. |
+| **Implementado y verificado** | Seis capacidades sintéticas, permisos explícitos, ejecución persistente, resumen comprensible y Vista técnica; orquestador determinista disponible en API. |
+| **Próximo incremento planificado** | [Fase 6: inferencia simulada y conector preparado](docs/requirements/S8_fase_6_inferencia_simulada.md). Requiere aprobación; sin llamadas reales ni nuevas credenciales. El frontend guiado corresponde a Fase 7. |
 | **Pendiente de implementación** | Ingesta real, proveedores externos, modelos de IA operativos, priorización completa y publicación de reportes. |
 
 Multiusuario permanece fuera del alcance actual y requeriría una decisión de arquitectura. Cada ampliación debe conservar autorización explícita, trazabilidad y distinción entre señal e incertidumbre.

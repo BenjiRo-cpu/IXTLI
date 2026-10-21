@@ -1,0 +1,140 @@
+{
+  "executed_at_utc": "2026-10-21T19:17:47.932395+00:00",
+  "project": "ixtli-s8-f5",
+  "migration_rehearsal": {
+    "all_historical_tables_unchanged": {
+      "jobs": true,
+      "events": true,
+      "evidence": true,
+      "authorizations": true,
+      "approvals": true
+    },
+    "migration": "v4-to-v5",
+    "jobs_before": 38
+  },
+  "scenarios": [
+    {
+      "asset": "demo.example.test",
+      "scenario": "positive",
+      "expected": "FOUND",
+      "observed": "FOUND",
+      "tool_calls": 4
+    },
+    {
+      "asset": "demo.example.test",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL",
+      "observed": "NO_SIGNAL",
+      "tool_calls": 4
+    },
+    {
+      "asset": "demo.example.test",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN",
+      "observed": "UNKNOWN",
+      "tool_calls": 4
+    },
+    {
+      "asset": "api.demo.example.test",
+      "scenario": "positive",
+      "expected": "FOUND",
+      "observed": "FOUND",
+      "tool_calls": 4
+    },
+    {
+      "asset": "api.demo.example.test",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL",
+      "observed": "NO_SIGNAL",
+      "tool_calls": 4
+    },
+    {
+      "asset": "api.demo.example.test",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN",
+      "observed": "UNKNOWN",
+      "tool_calls": 4
+    },
+    {
+      "asset": "192.0.2.10",
+      "scenario": "positive",
+      "expected": "FOUND",
+      "observed": "FOUND",
+      "tool_calls": 3
+    },
+    {
+      "asset": "192.0.2.10",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL",
+      "observed": "NO_SIGNAL",
+      "tool_calls": 3
+    },
+    {
+      "asset": "192.0.2.10",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN",
+      "observed": "UNKNOWN",
+      "tool_calls": 3
+    },
+    {
+      "asset": "repo:synthetic/demo",
+      "scenario": "positive",
+      "expected": "FOUND",
+      "observed": "FOUND",
+      "tool_calls": 2
+    },
+    {
+      "asset": "repo:synthetic/demo",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL",
+      "observed": "NO_SIGNAL",
+      "tool_calls": 2
+    },
+    {
+      "asset": "repo:synthetic/demo",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN",
+      "observed": "UNKNOWN",
+      "tool_calls": 2
+    },
+    {
+      "asset": "identity:synthetic/persona-01",
+      "scenario": "positive",
+      "expected": "FOUND",
+      "observed": "FOUND",
+      "tool_calls": 1
+    },
+    {
+      "asset": "identity:synthetic/persona-01",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL",
+      "observed": "NO_SIGNAL",
+      "tool_calls": 1
+    },
+    {
+      "asset": "identity:synthetic/persona-01",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN",
+      "observed": "UNKNOWN",
+      "tool_calls": 1
+    }
+  ],
+  "restart_persistence": "PASS",
+  "idempotency_replayed": true,
+  "changed_request_rejected": true,
+  "missing_consent_rejected": true,
+  "queued_cancellation": "PASS",
+  "database": {
+    "integrity": "ok",
+    "fk": 0,
+    "workflow_runs": 16,
+    "raw_canaries_absent": true
+  },
+  "egress_errno": {
+    "app": 1,
+    "worker": 101
+  },
+  "provider_calls": 0,
+  "simulated_cost_micro_usd": 0,
+  "production_seeded": false
+}

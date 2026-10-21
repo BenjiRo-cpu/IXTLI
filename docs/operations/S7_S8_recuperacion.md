@@ -80,6 +80,16 @@ Commits de recuperación: `0ff28bd` backend, `9f47a54` UI y commit de cierre `te
 
 Revertir catálogo v5 a v4 puede volver a admitir aprobaciones v4 todavía vigentes: renovar consentimientos y no usar rollback para ampliar permisos. La imagen preservada permite retorno mediante override local según S6, verificando compatibilidad y estado antes de arrancar. Clave HMAC y datos no se publican.
 
-## Preparación para Fase 5
+## Checkpoint adicional de Fase 5
 
-[Propuesta del orquestador](../requirements/S8_fase_5_orquestador.md), pendiente de aprobación explícita. Antes de migración v5 se requerirá otro checkpoint y snapshot consistente. No hay migración nueva implementada. La recuperación de datos sigue exigiendo decisión explícita; no borrar volúmenes ni ejecutar reset --hard.
+Fase 5 implementada con migración SQLite v5. Imagen previa preservada `ixtli:s8-f5-baseline-0d8523b`. Backup v4 consistente `/data/backups/pre-s8-f5-0d8523b-20261021.sqlite3` y `runtime/backups/pre-s8-f5-0d8523b-20261021.sqlite3`, 192512 bytes, SHA-256 `4b4dbc529e8f443bd5bb1951c68f3bfd02e44c9373331d89007886c793625726`. Integridad correcta y cero violaciones FK; copia host ignorada.
+
+Commits: `634fafd` (contrato/migración) y `f343d28` (orquestador/API/worker); cierre en `test: verify orchestration recovery and budgets` (consultar hash con git log). Respaldar estado nuevo antes de revertir código. Revertir no ejecuta una migración descendente ni borra runs/pasos/reservas; no eliminar tablas ni sustituir SQLite automáticamente.
+
+Una imagen anterior puede ignorar ledger/retención guiados y no procesará correctamente trabajos nuevos de workflow. No considerar rollback de imagen equivalente a recuperación de datos o compatibilidad completa. Preferir corrección hacia delante o un procedimiento de recuperación ensayado y aprobado sobre una copia; conservar los datos posteriores. Sólo restaurar snapshot v4 tras decisión explícita, deteniendo escritores y evaluando pérdida de registros nuevos, según el procedimiento general de esta guía. Reglas individuales y de laboratorio siguen compatibles; consentimiento guiado permanece separado.
+
+La migración v4→v5 se ensayó primero sobre otra copia/volumen: las cinco tablas históricas quedaron idénticas, y luego se comprobó lo mismo en producción. [Acta Fase 5](../evidence/S8_fase_5_2026-10-21.md).
+
+## Preparación para Fase 6
+
+[Propuesta de inferencia simulada](../requirements/S8_fase_6_inferencia_simulada.md), pendiente de aprobación explícita. No hay proveedor ni SDK nuevos. Antes de implementar, confirmar checkpoint limpio y otro respaldo; no confundir preparación con ejecución.

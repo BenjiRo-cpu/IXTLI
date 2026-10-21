@@ -1,6 +1,6 @@
 # Semanas 7 y 8 — plan de desarrollo por fases
 
-Preparación y ejecución efectiva: 21/10/2026, America/Mexico_City. Fases 0–4 completadas técnicamente; Fases 5–7 pendientes. El usuario autorizó cada incremento y aprobó el lenguaje de Fase 4. Fase 5 requiere una nueva aprobación explícita.
+Preparación y ejecución efectiva: 21/10/2026, America/Mexico_City. Fases 0–5 completadas técnicamente; Fases 6–7 pendientes. El usuario autorizó cada incremento. Fase 6 requiere nueva aprobación explícita. S8 completa todavía está en curso.
 
 ## Fuentes, calendario y alcance
 
@@ -8,7 +8,7 @@ La autoridad de alcance sigue en [especificación S2](SEMANA_02_especificacion_v
 
 La semana calendario 8 corresponde al 19–23 de octubre. Los periodos técnicos originales son S7: 20–29 de octubre y S8: 30 de octubre–5 de noviembre. Se mantienen; la preparación del 21 de octubre no acredita ejecución futura. Riesgo/confianza corresponde a S9 (6–13 de noviembre), fuera de este incremento.
 
-El plan completo cubrirá capacidades 5/6, orquestación acotada e inferencia simulada con conector preparado. No requiere llamadas reales a AWS ni gasto para cerrar S8. Fase 0 preparó recuperación; Fase 1 incorporó contratos/permisos; Fases 2/3 implementaron adaptadores y normalización offline de identidades/repositorios. Fase 4 conecta las seis capacidades por API/worker/UI con catálogo v5 y lenguaje sencillo. El esquema SQLite conserva las cuatro migraciones existentes, sin dependencias nuevas.
+El plan completo cubrirá capacidades 5/6, orquestación acotada e inferencia simulada con conector preparado. No requiere llamadas reales a AWS ni gasto para cerrar S8. Fase 0 preparó recuperación; Fase 1 incorporó contratos/permisos; Fases 2/3 implementaron adaptadores y normalización offline de identidades/repositorios. Fase 4 conecta las seis capacidades por API/worker/UI con catálogo v5 y lenguaje sencillo. Fase 5 añade orquestación determinista por API y migración SQLite v5, preservando históricos y sin nuevas dependencias.
 
 ## Invariantes de arquitectura
 
@@ -83,7 +83,7 @@ Salida verificada: [acta Fase 4](../evidence/S7_fase_4_2026-10-21.md), 307 casos
 5. Límites iniciales del MVP: 12 pasos, 6 llamadas a herramientas, 4 al proveedor, 60 segundos, 8192 tokens y USD 0.05 a tarifa **simulada**. Reservar presupuesto antes de llamar; fallar de forma cerrada ante coste o límites desconocidos.
 6. Probar cancelación, reintentos, worker duplicado, agotamiento de cada límite y prevención de pasos tras estado terminal.
 
-Salida: ejecución acotada recuperable sin inferencia real. Commit sugerido: `feat: add bounded persistent review orchestration`.
+Salida verificada: [acta Fase 5](../evidence/S8_fase_5_2026-10-21.md), 380 casos backend por entorno, 22 frontend y 15 workflows en Docker aislado. Commits `634fafd` (contrato/migración) y `f343d28` (motor/API/worker). No hay inferencia operativa; proveedor/tokens/coste consumidos en cero. La [especificación de Fase 5](S8_fase_5_orquestador.md) enlaza los criterios ejecutados.
 
 ### Fase 6 — proveedor simulado y conector Bedrock preparado
 
@@ -107,18 +107,18 @@ Salida: revisión guiada sintética acotada, trazable y recuperable. Commits sug
 
 ## Matriz de trazabilidad y aceptación
 
-| Requisito | Fase | Evidencia de salida | Estado al cerrar Fase 4 |
+| Requisito | Fase | Evidencia de salida | Estado al cerrar Fase 5 |
 | --- | --- | --- | --- |
 | Línea base y recuperación | 0 | Suites existentes, integridad/hash del backup, guía y commit | Verificado; ver acta de Fase 0 |
 | Alcance exacto de identidad/repositorio | 1 | Rechazos de permiso, catálogo versionado, compatibilidad | Verificado; commit 2d4291f y acta Fase 1 |
 | Capacidad 5 | 2 | F13–F15, cobertura/procedencia, no datos crudos | Integrado; F13–F15 API/worker/presentación verificados |
 | Capacidad 6 | 3 | F16–F18, redacción previa, no filtración | Integrado; F16–F18 API/worker/presentación verificados |
 | S7 integrada | 4 | F01–F18 API/worker, UI seis capacidades, Docker y capturas | Verificada; ver acta de Fase 4 y límites de inspección |
-| Política externa y presupuestos | 5 | Denegación de pasos ilegales y reservas antes de llamadas | Pendiente |
-| Persistencia/reclamación | 5 | Migración v5, fencing, cancelación e idempotencia tras caída | Pendiente |
+| Política externa y presupuestos | 5 | Denegación de pasos ilegales y reservas antes de llamadas | Verificado con límites simulados, sin proveedor |
+| Persistencia/reclamación | 5 | Migración v5, fencing, cancelación e idempotencia tras caída | Verificado; ver acta Fase 5 |
 | Inferencia simulada/conector | 6 | Proveedor contextual, fixtures adversariales, stubs Converse | Pendiente |
 | S8 integrada | 7 | Flujo guiado, referencias, límites, regresión y ronda visual | Pendiente |
 
-## Puerta de entrada a Fase 5
+## Puerta de entrada a Fase 6
 
-La [propuesta de Fase 5](S8_fase_5_orquestador.md) está preparada para autorización explícita. No hay todavía orquestador, migración v5 ni proveedor de inferencia. Confirmar checkpoint limpio, nuevo respaldo e invariantes antes de implementar. Los mensajes sugeridos para fases futuras no son commits existentes.
+La [propuesta de Fase 6](S8_fase_6_inferencia_simulada.md) está preparada para aprobación explícita. No hay todavía proveedor simulado integrado, SDK Bedrock instalado ni llamadas AWS. Confirmar checkpoint limpio y preservar otro respaldo antes de implementar. La interfaz guiada sigue reservada a Fase 7; S8 no se declara cerrada.

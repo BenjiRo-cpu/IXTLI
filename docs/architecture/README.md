@@ -1,6 +1,6 @@
 # Arquitectura implementada
 
-La instancia local se compone de app (FastAPI y bundle React), worker y un volumen SQLite compartido. Compose expone app en 127.0.0.1:8080; worker no tiene red. No hay Redis, Celery ni proveedor de IA operativo.
+La instancia local se compone de app (FastAPI y bundle React), worker y un volumen SQLite compartido. Compose expone app en 127.0.0.1:8080; worker no tiene red. Hay orquestación determinista guiada por API, sin Redis, Celery ni proveedor de IA operativo.
 
 ## Recorrido de una evaluación
 
@@ -32,7 +32,7 @@ La instancia local se compone de app (FastAPI y bundle React), worker y un volum
 
 La aprobación no se amplía a activos descubiertos. UNKNOWN no implica éxito ni vulnerabilidad confirmada. El laboratorio requiere autorización propia.
 
-Desde Fase 1 de S7, `synthetic-catalog-v5` incorpora a la huella pasiva el alcance, fuente y habilitación de las capacidades declaradas. Las aprobaciones previas no se reescriben; su reutilización se rechaza por huella distinta. La identidad sintética se autoriza por separado y no participa en descubrimiento. `/api/health` distingue `capabilities` de `prepared_capabilities`; estas últimas no se ejecutan ni aparecen como opciones del formulario. La base conserva esquema v4.
+Desde Fase 1 de S7, `synthetic-catalog-v5` incorpora a la huella pasiva el alcance, fuente y habilitación de las capacidades declaradas. Las aprobaciones previas no se reescriben; su reutilización se rechaza por huella distinta. La identidad sintética se autoriza por separado y no participa en descubrimiento. `/api/health` distingue `capabilities` de `prepared_capabilities`; estas últimas no se ejecutan ni aparecen como opciones del formulario. La migración v5 incorpora el ledger del workflow sin reescribir las tablas históricas.
 
 Los contratos de evidencia sólo admiten metadatos enumerados, referencias simbólicas, fechas y huellas HMAC; no contraseñas, hashes de contraseña, contenido de archivo o fragmentos reutilizables. Fases 2/3 implementan clasificación y normalización offline de identidades/repositorios, con corte `as_of` autenticado y postura actual desconocida. La ruta de repositorios procesa contenido efímero propio antes de producir metadatos, firma esa proyección y verifica el sello antes de persistir. El digest público jamás se calcula sobre el archivo crudo. Es un detector limitado a patrones sintéticos propios, no un escáner general. La aceptación de evidencia no concede permiso de ejecución: API/worker exigen aprobación vigente y exacta también para ambas operaciones. Fase 4 habilita ambas juntas sin ampliar descubrimiento; ver [aceptación S7](../evidence/S7_fase_4_2026-10-21.md).
 
@@ -70,4 +70,23 @@ flowchart LR
     P --> T[Vista técnica redactada]
 ```
 
-Esquema SQLite conserva migraciones 1–4. Cambiar catálogo invalida reutilización de consentimiento v4 sin reescribir sus filas. Los contratos del laboratorio y el alcance anterior de descubrimiento se mantienen. Fase 5 permanece propuesta: todavía no hay workflow guiado, migración v5 ni IA operativa.
+Al cierre de S7 se conservaban migraciones 1–4. Cambiar catálogo invalida reutilización de consentimiento v4 sin reescribir sus filas. Los contratos del laboratorio y el alcance anterior de descubrimiento se mantienen. Fase 5 incorpora el backend guiado y v5, según el apartado siguiente; la IA sigue sin operar.
+
+## Orquestación persistente — Fase 5
+
+- `workflow_contract.py`: contrato versionado `guided-synthetic-v1`, lista compatible exacta por recurso, migración v5 y reservas atómicas. No recibe herramientas, planes, presupuestos ni argumentos libres de la API.
+- `orchestration.py`: observa, planea, valida, ejecuta, evalúa y finaliza con el worker existente. No llama a modelos. El plan enumera sólo operaciones del catálogo para el mismo recurso; ningún descubrimiento amplía alcance.
+- `policy.py`: la huella de consentimiento guiado incluye contrato/límites y huella individual. Un permiso individual no autoriza el workflow ni viceversa. Huellas de las seis capacidades individuales y laboratorio permanecen compatibles.
+- `api.py`: autorizar con `workflow=guided_review`, crear trabajo con `operation=guided_review` e `idempotency_key`, consultar el detalle en `GET /api/jobs/{id}/workflow`. La lista de `workflows` en salud es independiente de `capabilities`. No hay selector guiado en frontend todavía.
+- `workflow_runs`: versión, plan/digest, fase, reloj persistente y presupuestos reservados. Clave de idempotencia almacenada como SHA-256 de un token de protocolo opaco, no como texto del cliente; se vincula a solicitud, consentimiento y plan. No es una huella de contenido de repositorio.
+- `workflow_steps`: pasos y proyecciones normalizadas; `workflow_reservations`: ledger de reservas y consumo. Las proyecciones no duplican contenido crudo y conservan HMAC/sello/retención. Al vencer un paso se retira su payload y el resumen derivado; se mantiene el registro de ejecución.
+
+La creación y las reservas usan transacciones `BEGIN IMMEDIATE`. Repetir la misma solicitud vigente devuelve el mismo trabajo; reutilizar clave con otro alcance/plan/consentimiento se rechaza. La reclamación usa lease/intento como fencing: sólo el propietario vigente puede guardar resultados. Recuperación omite pasos ya confirmados y cobra de nuevo un intento abandonado; no reembolsa reservas dudosas. No se promete exactamente una ejecución externa.
+
+Límites: 12 unidades planificadas/intentos reservados, 6 herramientas, 4 llamadas de proveedor, 60 segundos, 8192 tokens y 50000 micro-USD simulados (USD 0.05). El presupuesto se reserva antes de llamar. Transiciones son acontecimientos, no pasos extra. El proveedor no se invoca en Fase 5 y su consumo permanece cero; su reserva se prueba como contabilidad para la siguiente fase.
+
+El plazo absoluto comienza al encolar y sobrevive a reinicios; el reloj monotónico acota cada reclamación y una regresión del reloj de pared falla de forma cerrada. Se comprueban plazo, permiso, contrato y fencing antes y después de cada colector. Los colectores de esta fase son offline y acotados; no hay preempción forzada dentro de una función Python bloqueada.
+
+Resumen determinista: cualquier señal sustentada conserva FOUND, todas las comprobaciones negativas dan NO_SIGNAL y el resto UNKNOWN. No calcula riesgo, gravedad ni compromiso actual. Referencias apuntan a pasos con evidencia normalizada; el frontend guiado y sus explicaciones finales se integrarán en Fase 7.
+
+[Pruebas/migración/recuperación Fase 5](../evidence/S8_fase_5_2026-10-21.md) · [Propuesta Fase 6](../requirements/S8_fase_6_inferencia_simulada.md).

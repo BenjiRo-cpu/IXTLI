@@ -1,6 +1,6 @@
-# S8 — Fase 5 preparada para aprobación
+# S8 — Fase 5: orquestador implementado
 
-Preparada el 21/10/2026. **No autorizada ni implementada.** Depende del cierre técnico de [Fase 4](../evidence/S7_fase_4_2026-10-21.md). Las seis capacidades individuales siguen siendo el producto disponible.
+Preparada el 21/10/2026. **Autorizada por el usuario e implementada.** Ver [acta de verificación](../evidence/S8_fase_5_2026-10-21.md). Los pasos siguientes conservan los criterios de la propuesta original. Depende del cierre técnico de [Fase 4](../evidence/S7_fase_4_2026-10-21.md). Las seis capacidades individuales se conservan. La revisión guiada está disponible en API; la interfaz guiada corresponde a Fase 7.
 
 ## Resultado propuesto
 
