@@ -1,33 +1,19 @@
-"""Two deterministic, replaceable passive adapters over owned synthetic datasets.
+"""Deterministic passive adapters over owned synthetic datasets.
 
 No DNS, HTTP, TLS, subprocesses or external providers. Expected labels live in
 tests, not in the input to decision rules.
 """
 import hashlib
 from datetime import datetime, timezone
-from typing import Literal, Protocol
+from typing import Annotated, Literal, Protocol
 from pydantic import BaseModel, ConfigDict, Field, model_validator
-from .passive_contracts import Details
+from .passive_contracts import MailDetails, ServicesDetails
+from .exposure_contracts import IdentityDetails, RepositoryDetails
+from .catalog import DISCOVERY_ASSETS as ASSETS, S5_OPERATIONS, OPERATIONS, CATALOG, IDENTITY_ASSET, REPOSITORY_ASSET
 from .email_posture import EmailPostureAdapter
 from .indexed_services import IndexedServicesAdapter
 
-ASSETS = ('demo.example.test', 'api.demo.example.test', '192.0.2.10', 'repo:synthetic/demo')
-S5_OPERATIONS = ('asset_discovery', 'certificate_evidence')
-OPERATIONS = (*S5_OPERATIONS, 'email_posture', 'indexed_services')
-CATALOG = {
-    'asset_discovery': {'label':'Descubrimiento y correlación', 'assets':list(ASSETS),
-        'source':'owned-asset-export-v1','capability':'asset_correlation',
-        'description':'Correlación sobre conjuntos sintéticos; los candidatos vecinos no heredan autorización.'},
-    'certificate_evidence': {'label':'Certificados y CT', 'assets':list(ASSETS[:3]),
-        'source':'owned-ct-export-v1','capability':'certificates_ct',
-        'description':'Observaciones históricas de certificados; no comprueba TLS actual.'},
-    'email_posture': {'label':'Postura de correo', 'assets':list(ASSETS[:2]),
-        'source':'owned-mail-export-v1','capability':'email_posture',
-        'description':'SPF y DMARC del registro exacto; DKIM solo con selectores conocidos. No autentica mensajes.'},
-    'indexed_services': {'label':'Servicios y tecnologías indexados', 'assets':list(ASSETS[:3]),
-        'source':'owned-services-export-v1','capability':'indexed_services',
-        'description':'Servicios reportados por índices sintéticos; no sondea puertos ni confirma versiones actuales o vulnerabilidades.'},
-}
+Details = Annotated[MailDetails | ServicesDetails | IdentityDetails | RepositoryDetails, Field(discriminator='kind')]
 OBSERVED = '2026-09-30T18:00:00Z'
 
 class Association(BaseModel):
@@ -57,7 +43,7 @@ class Dataset(BaseModel):
 
 class Result(BaseModel):
     model_config=ConfigDict(extra='forbid')
-    capability: Literal['asset_correlation','certificates_ct','email_posture','indexed_services']
+    capability: Literal['asset_correlation','certificates_ct','email_posture','indexed_services','identity_exposure','repository_signals']
     status: Literal['FOUND','NO_SIGNAL','UNKNOWN']
     reason: Literal['CORROBORATED','NO_CORROBORATION','STALE_OR_CONFLICT','HISTORICAL_EXPIRY','NO_HISTORICAL_SIGNAL','INCOMPLETE','OBSERVED_SIGNAL','NO_SUPPORTED_SIGNAL']
     matched_assets: list[str] = Field(default_factory=list,max_length=4)
@@ -73,11 +59,25 @@ class Result(BaseModel):
 
     @model_validator(mode='after')
     def matching_details(self):
-        if self.capability in ('email_posture', 'indexed_services'):
+        if self.capability in ('email_posture', 'indexed_services', 'identity_exposure', 'repository_signals'):
             if self.details is None or self.details.kind != self.capability or self.envelope_version != 1 or self.policy_version is None:
                 raise ValueError('Detalles no corresponden a capacidad')
         elif self.details is not None or self.envelope_version != 0 or self.policy_version is not None:
             raise ValueError('Detalles no admitidos en evidencia anterior')
+        exact_asset = {'identity_exposure': IDENTITY_ASSET, 'repository_signals': REPOSITORY_ASSET}.get(self.capability)
+        if exact_asset:
+            if any(asset != exact_asset for asset in self.matched_assets):
+                raise ValueError('Resultado fuera del recurso exacto')
+            allowed_reasons = {'FOUND': ('OBSERVED_SIGNAL',), 'NO_SIGNAL': ('NO_SUPPORTED_SIGNAL',),
+                               'UNKNOWN': ('INCOMPLETE', 'STALE_OR_CONFLICT')}
+            if self.reason not in allowed_reasons[self.status] or self.certificate_expiries:
+                raise ValueError('Conclusión fuera del contrato de metadatos')
+            if self.status == 'NO_SIGNAL' and self.details.coverage != 'COMPLETE':
+                raise ValueError('Cobertura insuficiente para conclusión negativa')
+            if self.observation_count != len(self.details.observations):
+                raise ValueError('Conteo no corresponde a metadatos')
+            if {timestamp(v) for v in self.observation_dates} != {timestamp(row.observed_at) for row in self.details.observations}:
+                raise ValueError('Fechas no corresponden a metadatos')
         return self
 
 def timestamp(value):

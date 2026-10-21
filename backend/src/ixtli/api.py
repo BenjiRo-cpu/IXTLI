@@ -15,6 +15,8 @@ from . import storage
 from .policy import ASSET, MODE, OPERATION, CONFIG_HASH, denial, config_hash
 from .evidence import redact
 from .adapters import CATALOG
+from .catalog import CATALOG_VERSION, CAPABILITY_CONTRACTS, PREPARED_OPERATIONS
+from .exposure_contracts import IdentityAsset
 
 @asynccontextmanager
 async def lifespan(app):
@@ -43,7 +45,7 @@ class Approval(BaseModel):
     model_config = ConfigDict(extra="forbid")
     actor: str = Field(min_length=1, max_length=80)
     accepted: Literal[True]
-    asset: Literal["demo.example.test", "api.demo.example.test", "192.0.2.10", "repo:synthetic/demo", "lab.example.test"] = ASSET
+    asset: Literal["demo.example.test", "api.demo.example.test", "192.0.2.10", "repo:synthetic/demo", "lab.example.test"] | IdentityAsset = ASSET
     mode: Literal["PASSIVE_PROD", "LAB_VERIFY"] = MODE
     laboratory_accepted: bool = False
 
@@ -64,7 +66,9 @@ def health():
             "scope": "synthetic-only", "mode": MODE, "config_hash": CONFIG_HASH,
             "laboratory_enabled": os.environ.get('IXTLI_LAB_ENABLED') == '1',
             "evidence_policy": 'synthetic-allowlist-v1',
-            "capabilities": [dict(operation=op,**entry) for op,entry in CATALOG.items()]}
+            "catalog_version": CATALOG_VERSION,
+            "capabilities": [dict(operation=op,**entry) for op,entry in CATALOG.items()],
+            "prepared_capabilities": [dict(operation=op,enabled=False,**CAPABILITY_CONTRACTS[op]) for op in PREPARED_OPERATIONS]}
 
 @app.post("/api/authorizations", status_code=201)
 def approve(body: Approval):
