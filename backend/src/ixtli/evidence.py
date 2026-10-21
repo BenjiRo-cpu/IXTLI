@@ -24,12 +24,25 @@ def key():
     return value
 
 def normalize(raw, job, now=None):
+    # Identity metadata never reflects invalid provider fields in error messages.
+    if isinstance(raw, dict) and raw.get('source') == 'owned-identity-export-v1':
+        try:
+            return _normalize(raw, job, now)
+        except (ValueError, TypeError, AttributeError, KeyError, OverflowError):
+            raise ValueError('Metadatos de identidad fuera del contrato') from None
+    return _normalize(raw, job, now)
+
+
+def _normalize(raw, job, now=None):
     now = time() if now is None else now
     # Only known fixtures are supported: unknown text/fields are never stored.
     if raw.get("synthetic") is not True or raw.get("asset") != job["asset"]:
         raise ValueError("Evidencia fuera del contrato sintético")
-    from .adapters import CATALOG
-    sources = {entry['source'] for entry in CATALOG.values()}
+    from .catalog import CATALOG, CAPABILITY_CONTRACTS
+    # Contract acceptance is independent of job availability: the identity
+    # operation remains denied by policy until the integration phase.
+    contracts = CATALOG | {'identity_exposure': CAPABILITY_CONTRACTS['identity_exposure']}
+    sources = {entry['source'] for entry in contracts.values()}
     if raw.get("source") not in ("synthetic-fixture-v1", "isolated-lab-v1", *sources):
         raise ValueError("Fuente no permitida")
     observed = raw.get("observed_at")
@@ -54,12 +67,20 @@ def normalize(raw, job, now=None):
         result.certificate_expiries=[datetime.fromtimestamp(timestamp(v),timezone.utc).isoformat() for v in result.certificate_expiries]
         if any(a != job['asset'] for a in result.matched_assets):
             raise ValueError('Resultado amplía el alcance')
-        expected = {op:(entry['source'],entry['capability']) for op,entry in CATALOG.items()}
+        expected = {op:(entry['source'],entry['capability']) for op,entry in contracts.items()}
         if expected.get(job.get('operation')) != (raw['source'],result.capability):
             raise ValueError('Procedencia no corresponde al adaptador')
         if result.details is not None:
             from .passive_contracts import canonical_date, seconds
-            detail_rows = result.details.checks if result.details.kind == 'email_posture' else result.details.services
+            if result.details.kind == 'email_posture':
+                detail_rows = result.details.checks
+            elif result.details.kind == 'identity_exposure':
+                from .identity_exposure import validate_projection
+                clean['as_of'] = validate_projection(raw, result, job)
+                clean['observed_at'] = canonical_date(observed)
+                detail_rows = result.details.observations
+            else:
+                detail_rows = result.details.services
             for row in detail_rows:
                 if row.observed_at is not None:
                     if seconds(row.observed_at) > dt.timestamp():

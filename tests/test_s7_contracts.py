@@ -227,11 +227,13 @@ def test_result_discriminator_scope_and_versions(operation, asset):
             adapters.Result.model_validate(bad)
     with pytest.raises(ValueError):
         adapters.fixture(operation, 'positive', asset)
-    # Prepared source contracts cannot be persisted by today's normalizer.
-    with pytest.raises(ValueError, match='Fuente no permitida'):
-        evidence.normalize({'synthetic': True, 'asset': asset, 'source': CAPABILITY_CONTRACTS[operation]['source'],
-            'observed_at': DATE, 'adapter_result': parsed.model_dump(), 'dataset_digest': 'ab'*32},
-            {'asset': asset, 'mode': 'PASSIVE_PROD', 'operation': operation})
+    # Repository normalization is still future work. Identity projection was
+    # implemented in Phase 2; job execution remains blocked for both operations.
+    if operation == 'repository_signals':
+        with pytest.raises(ValueError, match='Fuente no permitida'):
+            evidence.normalize({'synthetic': True, 'asset': asset, 'source': CAPABILITY_CONTRACTS[operation]['source'],
+                'observed_at': DATE, 'adapter_result': parsed.model_dump(), 'dataset_digest': 'ab'*32},
+                {'asset': asset, 'mode': 'PASSIVE_PROD', 'operation': operation})
 
 
 @pytest.mark.parametrize('operation,asset', PREPARED)
