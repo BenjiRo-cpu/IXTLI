@@ -46,6 +46,7 @@ p{color:var(--secondary);line-height:1.7;max-width:72ch}.intro{font-size:15px;ma
 .foot{display:flex;justify-content:space-between;gap:16px;font-size:11px;color:var(--secondary)}.hint{margin-top:23px;font-size:11px;line-height:1.7}
 
 /* Evaluation controls. */
+.evaluation-fields{border:0;padding:0;margin:0;min-width:0}
 article{background:linear-gradient(145deg,var(--opaque-start),var(--opaque-end));border:1px solid var(--border);border-radius:14px;padding:27px}
 article label{display:block;font-size:13px;color:var(--secondary);margin:20px 0 0}
 article input:not([type=checkbox]),.select-trigger{width:100%;min-height:44px;background:var(--control-background);color:var(--foreground);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:8px}
@@ -127,3 +128,16 @@ dt{color:var(--secondary);line-height:1.7}dd{margin:4px 0 0;line-height:1.7;over
 .asset-list p{margin:8px 0 0}.asset-list strong{font-weight:600}.asset-list span{flex-shrink:0}
 .select-trigger>span:first-child{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:540px){.result-dates,.technical-fields{grid-template-columns:1fr}.section-actions{align-items:flex-start}.section-actions h1{width:100%}.job-heading{align-items:flex-start}.result-conclusion{font-size:18px}.nav{justify-content:flex-start}.nav button{font-size:12px}}
+
+/* Guided review: measured progress, evidence groups, no polling animation. */
+.guided-progress{font-size:14px;font-variant-numeric:tabular-nums;color:var(--foreground)}
+.guided-checks{list-style:none;margin:24px 0;padding:0}
+.guided-checks>li{border-top:1px solid var(--separator)}
+.guided-observation>summary{display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-size:14px;list-style:none}
+.guided-observation>summary::-webkit-details-marker{display:none}
+.guided-observation>summary span:first-child{font-weight:600}
+.guided-observation>summary span:last-child{color:var(--secondary);max-width:32ch}
+.guided-chevron{color:var(--title-accent);flex-shrink:0}
+.guided-observation[open]>summary .guided-chevron{transform:rotate(180deg)}
+.guided-observation .friendly-result{margin-top:12px;padding-top:16px;padding-bottom:20px}
+@media(max-width:540px){.guided-observation>summary{flex-wrap:wrap;gap:8px}.guided-observation>summary span:first-child{flex-basis:100%}.guided-observation>summary span:last-child{flex:1}}

@@ -2,7 +2,7 @@
 export type Job = {id:string; state:string; result:string|null; created_at:number; asset?:string; operation?:string; mode?:string; scenario?:string};
 export type AuditEvent = {id:number; kind:string; message:string; created_at:number; job_id?:string|null};
 export type Capability = {operation:string; label:string; assets:string[]; description:string};
-export type Health = {status:string; worker:boolean; laboratory_enabled:boolean; capabilities?:Capability[]};
+export type Health = {status:string; worker:boolean; laboratory_enabled:boolean; capabilities?:Capability[]; workflows?:unknown[]; config_hash?:string};
 export type RecordValue = Record<string,unknown>;
 export const asRecord = (value:unknown):RecordValue|null => value!==null && typeof value==='object' && !Array.isArray(value) ? value as RecordValue : null;
 export const text = (value:unknown):string => typeof value==='string' ? value : '';
@@ -12,6 +12,7 @@ const operations:Record<string,string> = {
   asset_discovery:'Sitios y recursos relacionados', certificate_evidence:'Certificados del sitio',
   email_posture:'Configuración del correo', indexed_services:'Servicios registrados',
   identity_exposure:'Exposición de identidades', repository_signals:'Señales en repositorios',
+  guided_review:'Revisión guiada',
   fixture_certificate:'Revisión de ejemplo anterior', fixture_lab:'Prueba de laboratorio',
 };
 export const capabilityName = (operation:string) => ownText(operations,operation,'Otra revisión');
@@ -99,6 +100,7 @@ export function readResult(value:string|null):ParsedResult{
   } catch {return {...empty,kind:'invalid'};}
 }
 export function resultSummary(job:Job){
+  if(job.operation==='guided_review')return job.state==='COMPLETED'?'La revisión guiada terminó. Abre el resultado para consultar sus comprobaciones y la información disponible.':job.state==='CANCELLED'?'La revisión se canceló; no se muestra una conclusión.':job.state==='FAILED'||job.state==='BLOCKED'?'La revisión no terminó. Consulta el resultado para conocer qué ocurrió.':'IXTLI está preparando o realizando las comprobaciones del recurso autorizado.';
   const parsed=readResult(job.result);
   if(parsed.kind==='missing') return job.state==='COMPLETED'?'Esta evaluación terminó, pero su resultado ya no está disponible.':job.state==='FAILED'?'No se pudo completar la revisión. Consulta el historial para saber qué ocurrió.':job.state==='CANCELLED'?'La evaluación se canceló. No se muestra una conclusión.':'El resultado estará disponible cuando termine la evaluación.';
   if(parsed.kind==='invalid') return 'No podemos interpretar este resultado. Puedes consultar el registro en la vista técnica.';
@@ -146,6 +148,8 @@ export function errorDescription(error:unknown, action:'start'|'cancel'){
   return action==='cancel'?'No pudimos cancelar la evaluación. Comprueba la conexión y vuelve a intentarlo.':'No pudimos iniciar la revisión. Comprueba la conexión y vuelve a intentarlo.';
 }
 export function eventDescription(event:AuditEvent){
+  const workflow:Record<string,string>={WORKFLOW_OBSERVE:'Preparando los datos de ejemplo.',WORKFLOW_PLAN:'Preparando la siguiente comprobación.',WORKFLOW_VALIDATE:'Comprobando que la revisión puede continuar.',WORKFLOW_EXECUTE:'Realizando una comprobación del recurso autorizado.',WORKFLOW_EVALUATE:'Revisando la información obtenida.',WORKFLOW_FINALIZE:'Reuniendo las comprobaciones en un resultado.'};
+  if(Object.hasOwn(workflow,event.kind))return {title:'Avance de la revisión guiada',description:workflow[event.kind]};
   const titles:Record<string,string>={APPROVED:'Autorización registrada',QUEUED:'Evaluación en espera',CLAIMED:'Revisión iniciada',COMPLETED:'Resultado guardado',FAILED:'La revisión no se completó',CANCELLED:'Evaluación cancelada',DENIED:'Acción no autorizada'};
   const messages:Record<string,string>={APPROVED:'Se registró el consentimiento para la revisión de ejemplo. La autorización dura una hora.',QUEUED:'La evaluación quedó preparada y está esperando su turno.',CLAIMED:'IXTLI comenzó a procesar la evaluación.',COMPLETED:'Se guardó el resultado de la revisión de ejemplo.',CANCELLED:'Se canceló la evaluación a petición de quien la inició.'};
   const knownReasons:Record<string,string>={'Operación no compatible con el activo':'El recurso elegido no admite ese tipo de revisión.','Autorización vencida':'La autorización había vencido.','Límite de recuperación alcanzado':'No se pudo completar la revisión después de los intentos disponibles.','Evidencia no disponible o contrato inválido':'La información no estaba disponible o no pudo interpretarse.','La aprobación no corresponde al alcance o configuración':'El consentimiento no corresponde al recurso o las opciones elegidas.'};
