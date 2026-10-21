@@ -116,7 +116,7 @@ def test_previous_catalog_approval_remains_unchanged_and_rejected(client):
     with storage.connect() as db:
         assert dict(db.execute('SELECT * FROM approvals WHERE authorization_id=?', (auth['id'],)).fetchone()) == before
         assert db.execute("SELECT state FROM jobs WHERE id='old-job'").fetchone()[0] == 'BLOCKED'
-        assert db.execute('SELECT COUNT(*) FROM migrations').fetchone()[0] == 4
+        assert db.execute('SELECT COUNT(*) FROM migrations').fetchone()[0] == 5
         assert db.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
 
 

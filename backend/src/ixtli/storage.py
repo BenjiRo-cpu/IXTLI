@@ -107,6 +107,9 @@ def _initialize():
         if not db.execute('SELECT 1 FROM migrations WHERE version=4').fetchone():
             db.execute("ALTER TABLE jobs ADD COLUMN scenario TEXT NOT NULL DEFAULT 'positive'")
             db.execute('INSERT INTO migrations VALUES(4)')
+        if not db.execute('SELECT 1 FROM migrations WHERE version=5').fetchone():
+            from .workflow_contract import migrate
+            migrate(db)
 
 def event(db, job_id, kind, message):
     from .evidence import redact

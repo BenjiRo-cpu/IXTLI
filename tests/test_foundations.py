@@ -118,7 +118,7 @@ def test_concurrent_initialization(tmp_path, monkeypatch):
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(lambda _: storage.initialize(), range(4)))
     with storage.connect() as db:
-        assert db.execute('SELECT COUNT(*) FROM migrations').fetchone()[0] == 4
+        assert db.execute('SELECT COUNT(*) FROM migrations').fetchone()[0] == 5
 
 def test_approval_expires_during_execution(client, monkeypatch):
     queued(client)
