@@ -5,6 +5,7 @@ from pathlib import Path
 
 from . import storage, evidence, lab, adapters
 from .policy import denial
+from .workflow_contract import WORKFLOW
 
 running = True
 
@@ -31,17 +32,26 @@ def process_one():
         job = dict(row)
         if job["attempts"] >= 3:
             db.execute("UPDATE jobs SET state='FAILED',lease_until=NULL WHERE id=?", (job["id"],))
+            if job['operation'] == WORKFLOW:
+                db.execute("UPDATE workflow_runs SET phase='FAILED',reason='RECOVERY_LIMIT' WHERE job_id=?", (job['id'],))
+                db.execute("UPDATE workflow_steps SET state='FAILED' WHERE run_id=? AND state IN ('PLANNED','RUNNING')", (job['id'],))
             storage.event(db, job["id"], "FAILED", "Límite de recuperación alcanzado")
             return True
         auth = storage.authorization(db, job["authorization_id"])
         reason = denial(job, auth)
         if reason:
             db.execute("UPDATE jobs SET state='BLOCKED',lease_until=NULL WHERE id=?", (job["id"],))
+            if job['operation'] == WORKFLOW:
+                db.execute("UPDATE workflow_runs SET phase='BLOCKED',reason='PERMISSION' WHERE job_id=?", (job['id'],))
+                db.execute("UPDATE workflow_steps SET state='BLOCKED' WHERE run_id=? AND state IN ('PLANNED','RUNNING')", (job['id'],))
             storage.event(db, job["id"], "DENIED", reason)
             return True
         db.execute("UPDATE jobs SET state='RUNNING',lease_until=?,attempts=attempts+1 WHERE id=?", (now+30,job["id"]))
         storage.event(db, job["id"], "CLAIMED", "Worker reclamó exclusivamente el trabajo")
         claim_attempt = job["attempts"] + 1
+    if job['operation'] == WORKFLOW:
+        from .orchestration import process_claim
+        return process_claim(job, claim_attempt)
     # Adaptador offline: no realiza DNS, HTTP, TLS ni inferencia externa.
     try:
         raw = (lab.collect(job) if job['mode'] == 'LAB_VERIFY' else

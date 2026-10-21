@@ -9,6 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.exceptions import RequestValidationError
 from starlette.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
+from .workflow_contract import WORKFLOW, contract as workflow_contract
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import storage
@@ -48,6 +49,7 @@ class Approval(BaseModel):
     asset: Literal["demo.example.test", "api.demo.example.test", "192.0.2.10", "repo:synthetic/demo", "lab.example.test"] | IdentityAsset = ASSET
     mode: Literal["PASSIVE_PROD", "LAB_VERIFY"] = MODE
     laboratory_accepted: bool = False
+    workflow: Literal['guided_review'] | None = None
 
 class JobInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -56,6 +58,7 @@ class JobInput(BaseModel):
     operation: str = Field(default=OPERATION, max_length=80)
     mode: str = Field(default=MODE, max_length=32)
     scenario: Literal['positive','negative','ambiguous'] = 'positive'
+    idempotency_key: str | None = Field(default=None,min_length=8,max_length=64,pattern=r'^[A-Za-z0-9_.-]+$')
 
 @app.get("/api/health")
 def health():
@@ -68,6 +71,7 @@ def health():
             "evidence_policy": 'synthetic-allowlist-v1',
             "catalog_version": CATALOG_VERSION,
             "capabilities": [dict(operation=op,**entry) for op,entry in CATALOG.items()],
+            "workflows": [workflow_contract() | {"label":"Revisión guiada sintética"}],
             "prepared_capabilities": [dict(operation=op,enabled=False,**CAPABILITY_CONTRACTS[op]) for op in PREPARED_OPERATIONS]}
 
 @app.post("/api/authorizations", status_code=201)
@@ -76,10 +80,12 @@ def approve(body: Approval):
     if not actor:
         raise HTTPException(422, "Indica quién aprueba")
     lab = body.mode == 'LAB_VERIFY'
+    if body.workflow and lab:
+        raise HTTPException(403, 'Workflow no admite laboratorio')
     if (lab and (os.environ.get('IXTLI_LAB_ENABLED') != '1' or not body.laboratory_accepted or body.asset != 'lab.example.test')
             or not lab and (body.asset == 'lab.example.test' or body.laboratory_accepted)):
         raise HTTPException(403, 'Alcance o aprobación de laboratorio inválidos')
-    fingerprint = config_hash(body.mode,body.asset)
+    fingerprint = config_hash(body.mode,body.asset,body.workflow)
     ident = str(uuid4())
     approval_id = str(uuid4())
     now = time()
@@ -94,13 +100,24 @@ def approve(body: Approval):
 @app.post("/api/jobs", status_code=201)
 def create_job(body: JobInput):
     ident = str(uuid4())
-    fingerprint = config_hash(body.mode,body.asset)
+    guided = body.operation == WORKFLOW
+    if guided != (body.idempotency_key is not None):
+        raise HTTPException(422, 'Idempotencia requerida sólo para revisión guiada')
+    fingerprint = config_hash(body.mode,body.asset,WORKFLOW if guided else None)
+    queued = None
     job = body.model_dump() | {"config_hash":fingerprint}
     with storage.connect() as db:
+        db.execute('BEGIN IMMEDIATE')
         auth = storage.authorization(db, body.authorization_id)
         reason = denial(job, auth)
         if reason:
             storage.event(db,None,"DENIED",reason)
+        elif guided:
+            from .orchestration import enqueue
+            try:
+                queued = enqueue(db, ident, job)
+            except ValueError:
+                raise HTTPException(409, 'La clave de idempotencia corresponde a otra solicitud') from None
         else:
             db.execute("""INSERT INTO jobs(id,authorization_id,asset,operation,mode,config_hash,state,created_at,scenario)
                           VALUES(?,?,?,?,?,?,'QUEUED',?,?)""",
@@ -108,7 +125,7 @@ def create_job(body: JobInput):
             storage.event(db,ident,"QUEUED","Trabajo sintético preparado")
     if reason:
         raise HTTPException(403,reason)
-    return {"id":ident,"state":"QUEUED"}
+    return queued or {"id":ident,"state":"QUEUED"}
 
 @app.get("/api/jobs")
 def list_jobs():
@@ -123,10 +140,20 @@ def cancel(ident: str):
     with storage.connect() as db:
         n = db.execute("UPDATE jobs SET state='CANCELLED',lease_until=NULL WHERE id=? AND state IN ('QUEUED','RUNNING')",(ident,)).rowcount
         if n:
+            db.execute("UPDATE workflow_runs SET phase='CANCELLED',reason='OPERATOR' WHERE job_id=?",(ident,))
+            db.execute("UPDATE workflow_steps SET state='CANCELLED' WHERE run_id=? AND state IN ('PLANNED','RUNNING')",(ident,))
             storage.event(db,ident,"CANCELLED","Cancelación solicitada por operador local")
     if not n:
         raise HTTPException(409,"Trabajo ausente o ya finalizado")
     return {"state":"CANCELLED"}
+
+@app.get('/api/jobs/{ident}/workflow')
+def workflow_detail(ident: str):
+    from .orchestration import details
+    result = details(ident)
+    if result is None:
+        raise HTTPException(404, 'Revisión guiada no disponible')
+    return result
 
 if os.path.isdir("/app/static"):
     app.mount("/", StaticFiles(directory="/app/static",html=True),name="ui")

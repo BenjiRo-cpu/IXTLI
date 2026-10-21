@@ -94,3 +94,30 @@ def test_inactive_claim_or_clock_regression_cannot_reserve(database,change):
     with storage.connect() as db:
         db.execute('BEGIN IMMEDIATE'); db.execute(change)
         with pytest.raises(ValueError): w.reserve(db,'run','bad','tool',0,1,tokens=0,cost_micro_usd=0)
+
+
+def test_reservations_at_exact_token_and_cost_boundary(database):
+    seed()
+    with storage.connect() as db:
+        db.execute('BEGIN IMMEDIATE')
+        for index in range(2):
+            w.reserve(db,'run',str(index),'provider',0,1,tokens=4096,cost_micro_usd=25000)
+        for tokens,cost in [(1,0),(0,1)]:
+            with pytest.raises(ValueError): w.reserve(db,'run','overflow','provider',0,1,tokens=tokens,cost_micro_usd=cost)
+        row=db.execute('SELECT * FROM workflow_runs').fetchone()
+        assert row['tokens_reserved']==8192 and row['cost_reserved']==50000
+
+
+def test_concurrent_reservations_cannot_overdraw(database):
+    from concurrent.futures import ThreadPoolExecutor
+    seed()
+    def attempt(index):
+        try:
+            with storage.connect() as db:
+                db.execute('BEGIN IMMEDIATE')
+                return w.reserve(db,'run',str(index),'tool',0,1,tokens=0,cost_micro_usd=0)
+        except ValueError: return False
+    with ThreadPoolExecutor(8) as pool: assert sum(pool.map(attempt,range(10)))==6
+    with storage.connect() as db:
+        assert db.execute('SELECT tools_reserved FROM workflow_runs').fetchone()[0]==6
+        assert db.execute('SELECT count(*) FROM workflow_reservations').fetchone()[0]==6

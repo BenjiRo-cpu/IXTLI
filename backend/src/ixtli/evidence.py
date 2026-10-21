@@ -122,4 +122,8 @@ def purge(db, now=None):
     for row in rows:
         db.execute("UPDATE jobs SET result=NULL WHERE id=?", (row[0],))
         db.execute("DELETE FROM evidence WHERE job_id=?", (row[0],))
+    expired_runs = db.execute('SELECT DISTINCT run_id FROM workflow_steps WHERE expires_at<=? AND result IS NOT NULL', (now,)).fetchall()
+    for row in expired_runs:
+        db.execute('UPDATE jobs SET result=NULL WHERE id=?', (row[0],))
+    db.execute('UPDATE workflow_steps SET result=NULL WHERE expires_at<=?', (now,))
     return len(rows)
