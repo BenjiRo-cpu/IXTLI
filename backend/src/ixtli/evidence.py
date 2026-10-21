@@ -24,12 +24,14 @@ def key():
     return value
 
 def normalize(raw, job, now=None):
-    # Identity metadata never reflects invalid provider fields in error messages.
-    if isinstance(raw, dict) and raw.get('source') == 'owned-identity-export-v1':
+    # New metadata sources never reflect invalid provider fields in errors.
+    metadata_source = raw.get('source') if isinstance(raw, dict) else None
+    if metadata_source in ('owned-identity-export-v1', 'owned-repository-export-v1'):
         try:
             return _normalize(raw, job, now)
-        except (ValueError, TypeError, AttributeError, KeyError, OverflowError):
-            raise ValueError('Metadatos de identidad fuera del contrato') from None
+        except (ValueError, TypeError, AttributeError, KeyError, OverflowError, OSError):
+            message = 'Metadatos de identidad fuera del contrato' if metadata_source == 'owned-identity-export-v1' else 'Datos de repositorio fuera del contrato'
+            raise ValueError(message) from None
     return _normalize(raw, job, now)
 
 
@@ -41,7 +43,7 @@ def _normalize(raw, job, now=None):
     from .catalog import CATALOG, CAPABILITY_CONTRACTS
     # Contract acceptance is independent of job availability: the identity
     # operation remains denied by policy until the integration phase.
-    contracts = CATALOG | {'identity_exposure': CAPABILITY_CONTRACTS['identity_exposure']}
+    contracts = CATALOG | {op: CAPABILITY_CONTRACTS[op] for op in ('identity_exposure', 'repository_signals')}
     sources = {entry['source'] for entry in contracts.values()}
     if raw.get("source") not in ("synthetic-fixture-v1", "isolated-lab-v1", *sources):
         raise ValueError("Fuente no permitida")
@@ -78,6 +80,13 @@ def _normalize(raw, job, now=None):
                 from .identity_exposure import validate_projection
                 clean['as_of'] = validate_projection(raw, result, job)
                 clean['observed_at'] = canonical_date(observed)
+                detail_rows = result.details.observations
+            elif result.details.kind == 'repository_signals':
+                from .repository_signals import validate_projection
+                clean['as_of'] = validate_projection(raw, result, job)
+                clean['observed_at'] = canonical_date(observed)
+                clean['projection_hmac'] = raw['projection_hmac']
+                clean['projection_key_id'] = raw['projection_key_id']
                 detail_rows = result.details.observations
             else:
                 detail_rows = result.details.services
