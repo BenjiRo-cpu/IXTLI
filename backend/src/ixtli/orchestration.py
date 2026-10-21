@@ -1,10 +1,10 @@
-"""Persistent, bounded offline workflow. No model, free-form tools or network."""
+"""Persistent offline workflow; simulated proposals require external validation."""
 import hashlib
 import json
 import math
 from time import time, monotonic
 
-from . import adapters, evidence, storage, workflow_contract as contract
+from . import adapters, evidence, inference, storage, workflow_contract as contract
 
 
 def enqueue(db, ident, job):
@@ -84,6 +84,91 @@ def guard(db, ident, attempt, monotonic_deadline):
     return dict(job), dict(run), plan
 
 
+def inference_context(db, job, ordinal):
+    """Revalidate evidence before projecting only ordinal, operation and status."""
+    observations = []
+    rows = db.execute('SELECT * FROM workflow_steps WHERE run_id=? AND ordinal<=? ORDER BY ordinal',
+        (job['id'], ordinal)).fetchall()
+    if len(rows) != ordinal + 1:
+        raise ValueError('EVIDENCE_CONTRACT')
+    for row in rows:
+        if row['state'] != 'COMPLETED' or not row['result'] or row['expires_at'] <= time():
+            raise ValueError('EVIDENCE_CONTRACT')
+        result = json.loads(row['result'])
+        verified = evidence.normalize(result, dict(job) | {'operation': row['operation']},
+            now=adapters.timestamp(result['ingested_at']))
+        if verified['dedup_hmac'] != result['dedup_hmac']:
+            raise ValueError('EVIDENCE_CONTRACT')
+        observations.append({'reference': f"step:{row['ordinal']}", 'operation': row['operation'],
+            'status': verified['adapter_result']['status']})
+    return inference.checked_context({'asset': job['asset'], 'plan': contract.plan_for(job['asset']),
+        'observations': observations}).model_dump()
+
+
+def infer_step(job, attempt, deadline, ordinal):
+    ident = job['id']
+    with storage.connect() as db:
+        db.execute('BEGIN IMMEDIATE')
+        if not guard(db, ident, attempt, deadline):
+            return False
+        try:
+            context = inference_context(db, job, ordinal)
+        except Exception:
+            finish(db, ident, 'FAILED', 'EVIDENCE_CONTRACT')
+            return False
+        context_digest = inference.digest(context)
+        prior = db.execute('SELECT * FROM inference_decisions WHERE run_id=? AND ordinal=?', (ident, ordinal)).fetchone()
+        try:
+            if prior:
+                reserved = db.execute('SELECT * FROM workflow_reservations WHERE run_id=? AND reservation_key=?',
+                    (ident, prior['reservation_key'])).fetchone()
+                if (prior['context_digest'] != context_digest or not reserved or reserved['state'] != 'CONSUMED'
+                        or reserved['kind'] != 'provider' or reserved['ordinal'] != ordinal
+                        or reserved['claim_attempt'] != prior['claim_attempt'] or prior['claim_attempt'] > attempt
+                        or reserved['tokens'] != inference.TOKEN_RESERVATION
+                        or reserved['cost_micro_usd'] != inference.COST_RESERVATION):
+                    raise ValueError('INFERENCE_LEDGER')
+                inference.validate_response(json.loads(prior['response']), context)
+                return True  # Persisted, validated decision: never invoke again.
+            provider = inference.provider()
+            reservation = f'provider:{ordinal}:claim:{attempt}'
+            fresh = contract.reserve(db, ident, reservation, 'provider', ordinal, attempt,
+                tokens=inference.TOKEN_RESERVATION, cost_micro_usd=inference.COST_RESERVATION)
+            if not fresh:
+                return False
+            phase(db, ident, 'PLAN')
+        except ValueError:
+            finish(db, ident, 'FAILED', 'INFERENCE_BUDGET_OR_CONTRACT')
+            return False
+    try:
+        # Transaction is closed during inference; cancellation remains available.
+        response = inference.validate_response(provider.infer(json.loads(inference.canonical(context))), context)
+    except Exception:
+        with storage.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
+            if guard(db, ident, attempt, deadline):
+                finish(db, ident, 'FAILED', 'INFERENCE_RESPONSE')
+        return False
+    with storage.connect() as db:
+        db.execute('BEGIN IMMEDIATE')
+        if not guard(db, ident, attempt, deadline):
+            return False
+        try:
+            # Evidence or context changed during the call: no promotion of its proposal.
+            if inference.digest(inference_context(db, job, ordinal)) != context_digest:
+                raise ValueError('INFERENCE_CONTEXT')
+            inference.validate_response(response, context)
+        except Exception:
+            finish(db, ident, 'FAILED', 'INFERENCE_CONTEXT')
+            return False
+        db.execute('INSERT INTO inference_decisions VALUES(?,?,?,?,?,?)',
+            (ident, ordinal, context_digest, inference.canonical(response), reservation, attempt))
+        db.execute("UPDATE workflow_reservations SET state='CONSUMED' WHERE run_id=? AND reservation_key=?",
+            (ident, reservation))
+        phase(db, ident, 'VALIDATE')
+    return True
+
+
 def process_claim(job, attempt):
     ident = job['id']
     # Wall-clock deadline survives restart; monotonic clock also bounds this claim.
@@ -99,6 +184,8 @@ def process_claim(job, attempt):
         plan = checked[2]
         deadline = started + max(0, min(contract.LIMITS.seconds, checked[1]['deadline']-time()))
     for ordinal, operation in enumerate(plan):
+        if ordinal and not infer_step(job, attempt, deadline, ordinal - 1):
+            return True
         with storage.connect() as db:
             db.execute('BEGIN IMMEDIATE')
             if not guard(db, ident, attempt, deadline):
@@ -135,6 +222,8 @@ def process_claim(job, attempt):
             db.execute("UPDATE workflow_steps SET state='COMPLETED',result=?,expires_at=?,completed_at=? WHERE run_id=? AND ordinal=? AND state='RUNNING' AND claim_attempt=?",
                 (json.dumps(clean), clean['expires_at'], time(), ident, ordinal, attempt))
             db.execute("UPDATE workflow_reservations SET state='CONSUMED' WHERE run_id=? AND reservation_key=?", (ident, reservation))
+    if not infer_step(job, attempt, deadline, len(plan) - 1):
+        return True
     with storage.connect() as db:
         db.execute('BEGIN IMMEDIATE')
         if not guard(db, ident, attempt, deadline):
@@ -159,7 +248,7 @@ def process_claim(job, attempt):
         conclusion = 'FOUND' if 'FOUND' in statuses else 'NO_SIGNAL' if statuses == {'NO_SIGNAL'} else 'UNKNOWN'
         result = {'synthetic': True, 'workflow': contract.WORKFLOW, 'version': contract.VERSION,
             'asset': job['asset'], 'status': conclusion, 'current_posture': 'UNKNOWN',
-            'steps': references, 'inference': 'disabled'}
+            'steps': references, 'inference': inference.VERSION}
         phase(db, ident, 'FINALIZE')
         db.execute("UPDATE jobs SET state='COMPLETED',lease_until=NULL,result=? WHERE id=?", (json.dumps(result), ident))
         storage.event(db, ident, 'COMPLETED', 'Revisión guiada sintética finalizada')
@@ -176,4 +265,5 @@ def details(ident):
         reservations = [dict(r) for r in db.execute('SELECT * FROM workflow_reservations WHERE run_id=? ORDER BY reservation_key', (ident,))]
         # Idempotency tokens and consent/request fingerprints are internal state.
         public = {k: v for k, v in dict(run).items() if k not in ('idempotency_key', 'request_digest')}
-        return public | {'steps': steps, 'reservations': reservations, 'limits': contract.contract()['limits']}
+        decisions = [dict(r) for r in db.execute('SELECT * FROM inference_decisions WHERE run_id=? ORDER BY ordinal', (ident,))]
+        return public | {'steps': steps, 'reservations': reservations, 'decisions': decisions, 'limits': contract.contract()['limits']}

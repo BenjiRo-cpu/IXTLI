@@ -6,7 +6,7 @@ from time import time
 from .catalog import CATALOG
 
 WORKFLOW = 'guided_review'
-VERSION = 'guided-synthetic-v1'
+VERSION = 'guided-synthetic-v2'
 
 
 @dataclass(frozen=True)
@@ -30,8 +30,11 @@ def plan_for(asset):
 
 
 def contract():
+    from . import inference
     return {'operation': WORKFLOW, 'version': VERSION, 'mode': 'PASSIVE_PROD',
-            'limits': asdict(LIMITS), 'inference': 'disabled', 'synthetic_only': True}
+            'limits': asdict(LIMITS), 'inference': inference.VERSION, 'synthetic_only': True,
+            'provider_reservation': {'tokens': inference.TOKEN_RESERVATION,
+                'cost_micro_usd': inference.COST_RESERVATION}, 'real_provider_enabled': False}
 
 
 def canonical(value):

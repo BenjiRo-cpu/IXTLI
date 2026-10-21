@@ -42,12 +42,15 @@ def test_guided_review_all_exact_resources_and_scenarios(client,asset,scenario,e
     job=stored(ident)
     assert job['state']=='COMPLETED',client.get(f'/api/jobs/{ident}/workflow').text
     result=json.loads(job['result'])
-    assert result['status']==expected and result['current_posture']=='UNKNOWN' and result['inference']=='disabled'
+    assert result['status']==expected and result['current_posture']=='UNKNOWN' and result['inference']=='scripted-context-v1'
     assert [r['operation'] for r in result['steps']]==w.plan_for(asset)
     detail=client.get(f'/api/jobs/{ident}/workflow').json()
     assert detail['phase']=='FINALIZE'
-    assert detail['steps_reserved']==detail['tools_reserved']==len(w.plan_for(asset))
-    assert detail['providers_reserved']==detail['tokens_reserved']==detail['cost_reserved']==0
+    assert detail['tools_reserved']==detail['providers_reserved']==len(w.plan_for(asset))
+    assert detail['steps_reserved']==2*len(w.plan_for(asset))
+    assert detail['tokens_reserved']==2048*len(w.plan_for(asset))
+    assert detail['cost_reserved']==4096*len(w.plan_for(asset))
+    assert len(detail['decisions'])==len(w.plan_for(asset))
     assert all(s['state']=='COMPLETED' and s['result'] for s in detail['steps'])
     assert all(r['state']=='CONSUMED' for r in detail['reservations'])
     assert 'idempotency_key' not in detail

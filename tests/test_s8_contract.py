@@ -37,8 +37,8 @@ def test_unregistered_resources_cannot_be_planned(asset):
 
 def test_v5_migration_is_transactional_and_preserves_v4(database,monkeypatch):
     with storage.connect() as db:
-        for table in ('workflow_reservations','workflow_steps','workflow_runs'): db.execute('DROP TABLE '+table)
-        db.execute('DELETE FROM migrations WHERE version=5')
+        for table in ('inference_decisions','workflow_reservations','workflow_steps','workflow_runs'): db.execute('DROP TABLE '+table)
+        db.execute('DELETE FROM migrations WHERE version>=5')
         db.execute("INSERT INTO jobs(id,asset,operation,mode,config_hash,state,created_at,result) VALUES('historic','demo.example.test','fixture_certificate','PASSIVE_PROD','old','COMPLETED',1,'historic safe result')")
         before=[tuple(r) for r in db.execute('SELECT * FROM jobs')]
     original=w.migrate
@@ -51,7 +51,7 @@ def test_v5_migration_is_transactional_and_preserves_v4(database,monkeypatch):
         assert [tuple(r) for r in db.execute('SELECT * FROM jobs')]==before
     monkeypatch.setattr(w,'migrate',original); storage.initialize(); storage.initialize()
     with storage.connect() as db:
-        assert [r[0] for r in db.execute('SELECT version FROM migrations')]==[1,2,3,4,5]
+        assert [r[0] for r in db.execute('SELECT version FROM migrations')]==[1,2,3,4,5,6]
         assert [tuple(r) for r in db.execute('SELECT * FROM jobs')]==before
         assert db.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
         assert not db.execute('PRAGMA foreign_key_check').fetchall()

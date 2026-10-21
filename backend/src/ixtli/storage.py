@@ -110,6 +110,9 @@ def _initialize():
         if not db.execute('SELECT 1 FROM migrations WHERE version=5').fetchone():
             from .workflow_contract import migrate
             migrate(db)
+        if not db.execute('SELECT 1 FROM migrations WHERE version=6').fetchone():
+            from .inference import migrate
+            migrate(db)
 
 def event(db, job_id, kind, message):
     from .evidence import redact
