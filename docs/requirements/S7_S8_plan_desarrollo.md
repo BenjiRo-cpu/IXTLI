@@ -1,6 +1,6 @@
 # Semanas 7 y 8 — plan de desarrollo por fases
 
-Preparación y ejecución efectiva: 21/10/2026, America/Mexico_City. Fases 0 y 1 cerradas; Fases 2–7 pendientes. El usuario autorizó Fase 1 después del cierre de Fase 0. El inicio de Fase 2 requiere una aprobación nueva.
+Preparación y ejecución efectiva: 21/10/2026, America/Mexico_City. Fases 0–2 cerradas; Fases 3–7 pendientes. El usuario autorizó cada incremento después del cierre anterior. El inicio de Fase 3 requiere una aprobación nueva.
 
 ## Fuentes, calendario y alcance
 
@@ -8,7 +8,7 @@ La autoridad de alcance sigue en [especificación S2](SEMANA_02_especificacion_v
 
 La semana calendario 8 corresponde al 19–23 de octubre. Los periodos técnicos originales son S7: 20–29 de octubre y S8: 30 de octubre–5 de noviembre. Se mantienen; la preparación del 21 de octubre no acredita ejecución futura. Riesgo/confianza corresponde a S9 (6–13 de noviembre), fuera de este incremento.
 
-El plan completo cubrirá capacidades 5/6, orquestación acotada e inferencia simulada con conector preparado. No requiere llamadas reales a AWS ni gasto para cerrar S8. Fase 0 preparó la recuperación; Fase 1 incorporó contratos y permisos, sin adaptadores nuevos, migraciones, dependencias ni cambios visuales. Las cuatro capacidades anteriores continúan siendo las únicas ejecutables.
+El plan completo cubrirá capacidades 5/6, orquestación acotada e inferencia simulada con conector preparado. No requiere llamadas reales a AWS ni gasto para cerrar S8. Fase 0 preparó recuperación; Fase 1 incorporó contratos/permisos y Fase 2 el adaptador offline de identidades y normalización. Las cuatro capacidades anteriores continúan siendo las únicas ejecutables por API/worker; las nuevas esperan integración en Fase 4. No hay migraciones, dependencias o cambios visuales nuevos en Fase 2.
 
 ## Invariantes de arquitectura
 
@@ -48,9 +48,9 @@ Salida realizada: contratos y permisos verificados; ninguna consulta externa. Co
 3. Excluir contraseñas, datos crudos y afirmaciones de compromiso actual no demostradas.
 4. Verificar agregación, cobertura, entradas inválidas y evidencia HMAC sin datos sensibles.
 
-Salida: F13–F15 y rechazos en verde. Commit sugerido: `feat: implement synthetic identity exposure adapter`.
+Salida realizada: F13–F15 y rechazos verificados, commit `060281d` (`feat: implement synthetic identity exposure adapter`). Suite final: 230 casos backend correctos en Windows y Linux y 17 frontend. [Acta Fase 2](../evidence/S7_fase_2_2026-10-21.md).
 
-La [propuesta detallada de Fase 2](S7_fase_2_identidades.md) queda preparada para aprobación; aún no se implementó el adaptador ni se crearon los fixtures funcionales F13–F15.
+El [plan detallado de Fase 2](S7_fase_2_identidades.md) conserva sus criterios y enlaza la evidencia ejecutada. La operación sigue bloqueada en API/worker hasta Fase 4.
 
 ### Fase 3 — señales en repositorios
 
@@ -60,6 +60,8 @@ La [propuesta detallada de Fase 2](S7_fase_2_identidades.md) queda preparada par
 4. Probar límites, contenido adversarial, falsos positivos, procedencia y ausencia del material original en salidas persistidas.
 
 Salida: F16–F18 y pruebas de no filtración. Commit sugerido: `feat: implement redacted repository signal adapter`.
+
+La [propuesta detallada de Fase 3](S7_fase_3_repositorios.md) está lista para aprobación; todavía no hay detector ni adaptador de repositorios implementados.
 
 ### Fase 4 — integración y cierre técnico S7
 
@@ -103,18 +105,18 @@ Salida: revisión guiada sintética acotada, trazable y recuperable. Commits sug
 
 ## Matriz de trazabilidad y aceptación
 
-| Requisito | Fase | Evidencia de salida | Estado al cerrar Fase 1 |
+| Requisito | Fase | Evidencia de salida | Estado al cerrar Fase 2 |
 | --- | --- | --- | --- |
 | Línea base y recuperación | 0 | Suites existentes, integridad/hash del backup, guía y commit | Verificado; ver acta de Fase 0 |
 | Alcance exacto de identidad/repositorio | 1 | Rechazos de permiso, catálogo versionado, compatibilidad | Verificado; commit 2d4291f y acta Fase 1 |
-| Capacidad 5 | 2 | F13–F15, cobertura/procedencia, no datos crudos | Lista para aprobación de inicio |
-| Capacidad 6 | 3 | F16–F18, redacción previa, no filtración | Pendiente |
+| Capacidad 5 | 2 | F13–F15, cobertura/procedencia, no datos crudos | Adaptador/normalización verificados; activación pendiente en Fase 4 |
+| Capacidad 6 | 3 | F16–F18, redacción previa, no filtración | Lista para aprobación de inicio |
 | S7 integrada | 4 | F01–F18 API/worker, UI seis capacidades, Docker y capturas | Pendiente |
 | Política externa y presupuestos | 5 | Denegación de pasos ilegales y reservas antes de llamadas | Pendiente |
 | Persistencia/reclamación | 5 | Migración v5, fencing, cancelación e idempotencia tras caída | Pendiente |
 | Inferencia simulada/conector | 6 | Proveedor contextual, fixtures adversariales, stubs Converse | Pendiente |
 | S8 integrada | 7 | Flujo guiado, referencias, límites, regresión y ronda visual | Pendiente |
 
-## Puerta de entrada a Fase 2
+## Puerta de entrada a Fase 3
 
-Revisar la propuesta detallada de identidades y autorizar explícitamente Fase 2. Al iniciarla, confirmar Git limpio y runtime sobre el checkpoint de Fase 1; cualquier cambio posterior exige revisar el diferencial y crear otro checkpoint si corresponde. Cada commit posterior debe contener únicamente su incremento verificado. Los mensajes propuestos para fases futuras no son commits existentes.
+Revisar la propuesta de repositorios y autorizar explícitamente Fase 3. Al iniciarla, confirmar Git limpio y runtime sobre el checkpoint de Fase 2; cualquier cambio posterior exige revisar el diferencial y crear otro checkpoint si corresponde. Cada commit posterior debe contener únicamente su incremento verificado. Los mensajes propuestos para fases futuras no son commits existentes.

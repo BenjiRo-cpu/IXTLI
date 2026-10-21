@@ -1,8 +1,8 @@
-# S7 — Fase 2 preparada para aprobación
+# S7 — Fase 2: adaptador de identidades
 
-Fecha: 21/10/2026, America/Mexico_City. **Estado: propuesta lista; ejecución no autorizada ni iniciada.** Prerrequisito cumplido: contratos/permisos de Fase 1, commit `2d4291f` y [acta verificada](../evidence/S7_fase_1_2026-10-21.md).
+Fecha: 21/10/2026, America/Mexico_City. **Estado: autorizada por el usuario e implementada; verificación cerrada.** Prerrequisito: contratos/permisos de Fase 1, commit `2d4291f` y [acta verificada](../evidence/S7_fase_1_2026-10-21.md). Checkpoint Fase 2: `060281d`; [resultados observados](../evidence/S7_fase_2_2026-10-21.md).
 
-## Resultado propuesto
+## Resultado entregado
 
 Implementar un adaptador determinista de metadatos de exposición de la identidad exacta `identity:synthetic/persona-01`, sobre la fuente propia `owned-identity-export-v1`. No recibe correos reales, contraseñas, hashes de contraseñas, respuestas crudas ni instrucciones externas. Esta fase no incluye repositorios, IA, proveedores reales ni interfaz nueva.
 
@@ -18,7 +18,7 @@ Se reutilizan `IdentityDataset`, `IdentityDetails`, `Result`, la cobertura y las
 6. Conservar el bloqueo de ejecución y la ausencia de esta capacidad en el formulario hasta la integración de Fase 4. No activar por accidente una operación sólo por añadirla al registro de adaptadores. La política seguirá rechazando trabajos nuevos o manipulados para esa operación mientras esté preparada.
 7. Verificar pruebas de adaptador/normalización y regresión; actualizar acta, matriz, recuperación, Notion técnico y grafo. Crear checkpoints locales y dejar Fase 3 para aprobación.
 
-## Matriz de aceptación a implementar
+## Matriz de aceptación verificada
 
 | Caso | Entrada controlada | Resultado exigido |
 | --- | --- | --- |
@@ -40,6 +40,6 @@ Una observación histórica puede describir una exposición reportada en su fech
 - `feat: implement synthetic identity exposure adapter`: adaptador, fixtures y pruebas de clasificación/contrato.
 - `test: verify and document S7 identity metadata`: normalización/HMAC, pruebas adversariales y documentación final.
 
-Los nombres son propuestos, no checkpoints existentes. Fase 2 sólo se considerará cerrada con F13–F15 ejecutados y documentados, regresión Windows/Linux, evidencia de no filtración y las cuatro capacidades actuales intactas. La activación conjunta de capacidades 5/6 y su inspección visual permanecen en Fase 4.
+Los mensajes anteriores son la separación propuesta originalmente. El checkpoint implementado es `060281d` (`feat: implement synthetic identity exposure adapter`); el cierre documental se identifica por `docs: close S7 phase 2 and prepare repository adapter approval`. F13–F15 se ejecutaron y documentaron con regresión Windows/Linux, pruebas de no filtración y las cuatro capacidades actuales intactas. La activación conjunta de capacidades 5/6 y su inspección visual permanecen en Fase 4.
 
-**Decisión pendiente del usuario:** aprobar el inicio de esta Fase 2. La aprobación de Fase 1 no autoriza implementarla.
+**Decisión siguiente del usuario:** aprobar [Fase 3, señales en repositorios](S7_fase_3_repositorios.md). Su adaptador todavía no está implementado.

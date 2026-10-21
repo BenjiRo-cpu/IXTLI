@@ -21,7 +21,8 @@ La instancia local se compone de app (FastAPI y bundle React), worker y un volum
 - worker.py: ciclo de ejecución y heartbeat.
 - adapters.py: fachada y registro de adaptadores; descubrimiento/correlación y certificados sintéticos.
 - passive_contracts.py: contratos acotados de los conjuntos y detalles de evidencia pasiva.
-- exposure_contracts.py: contratos preparados de metadatos de identidades y proyecciones seguras de repositorios; todavía no hay adaptadores ejecutables para ellos.
+- exposure_contracts.py: contratos de metadatos de identidades y proyecciones seguras de repositorios.
+- identity_exposure.py / identity_fixtures.py: adaptador offline y fixtures F13–F15; proyección canónica y comprobación de resultados/digest antes de normalizar. Sigue separado del registro ejecutable hasta Fase 4.
 - email_posture.py: interpretación sintética de SPF/DMARC exactos y metadatos DKIM conocidos.
 - indexed_services.py: interpretación de servicios/tecnologías reportados en conjuntos sintéticos.
 - week6_fixtures.py: datos propios de correo y servicios para escenarios positivos, negativos y ambiguos.
@@ -32,7 +33,7 @@ La aprobación no se amplía a activos descubiertos. UNKNOWN no implica éxito n
 
 Desde Fase 1 de S7, `synthetic-catalog-v4` incorpora a la huella pasiva el alcance, fuente y habilitación de las capacidades declaradas. Las aprobaciones previas no se reescriben; su reutilización se rechaza por huella distinta. La identidad sintética se autoriza por separado y no participa en descubrimiento. `/api/health` distingue `capabilities` de `prepared_capabilities`; estas últimas no se ejecutan ni aparecen como opciones del formulario. La base conserva esquema v4.
 
-Los contratos nuevos sólo admiten metadatos enumerados, referencias simbólicas, fechas y una huella HMAC prevista para coincidencias redactadas de repositorio. No admiten contraseñas, hashes de contraseña, contenido de archivo o fragmentos reutilizables. La clasificación F13–F18 y la integración al normalizador siguen pendientes; ver [acta de Fase 1](../evidence/S7_fase_1_2026-10-21.md) y [propuesta Fase 2](../requirements/S7_fase_2_identidades.md).
+Los contratos nuevos sólo admiten metadatos enumerados, referencias simbólicas, fechas y una huella HMAC prevista para coincidencias redactadas de repositorio. No admiten contraseñas, hashes de contraseña, contenido de archivo o fragmentos reutilizables. Fase 2 implementa clasificación y normalización offline de identidades, con corte `as_of` autenticado y postura actual desconocida. La aceptación de evidencia no concede permiso de ejecución: API/worker siguen bloqueando esa operación. Repositorios y F16–F18 permanecen pendientes; ver [acta de Fase 2](../evidence/S7_fase_2_2026-10-21.md) y [propuesta Fase 3](../requirements/S7_fase_3_repositorios.md).
 
 ## Presentación y estado de la interfaz
 
