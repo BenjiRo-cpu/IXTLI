@@ -85,7 +85,7 @@ def test_committed_decisions_are_reused_after_tool_crash(client,monkeypatch):
 def test_v6_migration_transaction_and_historical_workflow_preservation(client,monkeypatch):
     ident=queue(client); worker.process_one(); old=stored(ident)
     with storage.connect() as db:
-        db.execute('DROP TABLE inference_decisions'); db.execute('DELETE FROM migrations WHERE version=6')
+        db.execute('DROP TABLE assessments'); db.execute('DROP TABLE inference_decisions'); db.execute('DELETE FROM migrations WHERE version>=6')
         before=[tuple(r) for r in db.execute('SELECT * FROM workflow_runs')]
     original=i.migrate
     def fail(db): original(db); raise RuntimeError('synthetic migration interruption')

@@ -100,7 +100,7 @@ def _initialize():
             for row in db.execute('SELECT job_id,payload FROM evidence').fetchall():
                 legacy = {'synthetic': True, 'source': 'synthetic-fixture-v1',
                           'redaction_policy': 'legacy-synthetic-allowlist',
-                          'finding': 'Señal sintética de certificado', 'validity': 'UNKNOWN'}
+                          'finding': 'SeÃ±al sintÃ©tica de certificado', 'validity': 'UNKNOWN'}
                 payload = json.dumps(legacy)
                 db.execute('UPDATE evidence SET payload=? WHERE job_id=?', (payload,row[0]))
                 db.execute('UPDATE jobs SET result=? WHERE id=?', (payload,row[0]))
@@ -112,6 +112,10 @@ def _initialize():
             migrate(db)
         if not db.execute('SELECT 1 FROM migrations WHERE version=6').fetchone():
             from .inference import migrate
+            migrate(db)
+
+        if not db.execute('SELECT 1 FROM migrations WHERE version=7').fetchone():
+            from .assessment_store import migrate
             migrate(db)
 
 def event(db, job_id, kind, message):
