@@ -130,3 +130,9 @@ Ningún módulo operativo los importa todavía. API/worker, envelope firmado, ca
 `corpus_audit.py` y `scripts/build_s9_corpus.py` incorporan auditoría/reproducción stdlib de 360 casos sintéticos separados en inputs/oráculo/manifest, protocolo y freeze, más 16 supplemental fuera del ajuste. No están integrados en API/worker/UI ni entrenan un modelo. La proyección experimental declara independencia simulada, no la atribuye a exports existentes; los datos no demuestran riesgo o postura actual.
 
 [Protocolo](../requirements/S9_corpus_protocolo.md), [acta F2](../evidence/S9_fase_2_2026-10-22.md) y [F3 propuesta](../requirements/S9_fase_3_confianza.md). Dos estratos de desarrollo carecen de clase negativa y exigirán abstención. Los hashes/control de particiones no sustituyen revisión experta ni garantizan calibración. Producción conserva catálogo v5, workflow v2, SQLite v6 y worker sin red.
+
+## Confianza experimental S9 — Fase 3 offline
+
+`confidence.py` y `scripts/fit_s9_confidence.py` implementan Laplace por estrato y mapa global PAVA mediante Fraction, con particiones dev/cal separadas y freeze/perfil fijados por digest confiable. Predictor puro sobre proyección experimental; conserva abstenciones y devuelve sólo C/motivo, sin S/E/P o autoridad. Los grupos independientes son supuestos sintéticos, no datos inferidos de exports actuales.
+
+[Perfil offline](../evidence/S9_confidence_profile_v1.json), [acta F3](../evidence/S9_fase_3_2026-10-22.md) y [F4 propuesta](../requirements/S9_fase_4_prioridad.md). Ningún módulo operativo importa o activa el perfil. Sin predicciones finales/Brier/validación experta, migración, endpoint nuevo o cambio UI; el runtime conserva S8.

@@ -1,6 +1,6 @@
 # S9 — confianza y prioridad técnica experimental
 
-Preparado el 22/10/2026, America/Mexico_City. Fases 0–2 autorizadas y verificadas; Fases 3–7 requieren aprobación por fase. Periodo técnico original: 6–13 de noviembre; no acredita ejecución futura ni horas. Base funcional: `89afaea8693d835112e74f56ed40bd3a6cbd27af`.
+Preparado el 22/10/2026, America/Mexico_City. Fases 0–3 autorizadas y verificadas; Fases 4–7 requieren aprobación por fase. Periodo técnico original: 6–13 de noviembre; no acredita ejecución futura ni horas. Base funcional: `89afaea8693d835112e74f56ed40bd3a6cbd27af`.
 
 ## Alcance y autoridad
 
@@ -53,6 +53,8 @@ Motor puro, fecha de referencia explícita y perfil inmutable. Agrupar fuentes d
 El artefacto versionado guardará corpus/parámetros/métricas/huella. La probabilidad se refiere a la afirmación en el snapshot, no a que una organización esté comprometida ahora. Los datos actuales no garantizan corroboración independiente: ver limitaciones del acta F0.
 
 Commit: `feat: implement reproducible experimental evidence confidence`.
+
+Salida realizada: [acta F3](../evidence/S9_fase_3_2026-10-22.md), motor Fraction/Laplace/PAVA y [perfil experimental offline](../evidence/S9_confidence_profile_v1.json), sin activar en producto ni evaluar predicciones finales. Dos abstenciones preservadas, 660 mismos casos backend por entorno y 34 frontend. [F4 preparada](S9_fase_4_prioridad.md), pendiente de aprobación; faltas de soporte S/E no se rellenan.
 
 ### Fase 4 — severidad, exposición y prioridad
 

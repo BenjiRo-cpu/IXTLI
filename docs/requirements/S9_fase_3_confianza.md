@@ -1,6 +1,6 @@
 # S9 Fase 3 — motor de confianza experimental
 
-Propuesta preparada el 22/10/2026 tras [F2](../evidence/S9_fase_2_2026-10-22.md). **Pendiente de aprobación; ningún ajuste/PAVA ejecutado.** Aplicar el [protocolo congelado](S9_corpus_protocolo.md), sin cambiar sus etiquetas/semilla/particiones por resultados.
+Propuesta preparada el 22/10/2026 tras [F2](../evidence/S9_fase_2_2026-10-22.md), autorizada mediante «Fase 3» e implementada ese día. **Verificada offline; F4 pendiente de aprobación.** [Acta F3](../evidence/S9_fase_3_2026-10-22.md). Se conserva el [protocolo congelado](S9_corpus_protocolo.md), sin cambiar etiquetas/semilla/particiones por resultados. Criterios originales abajo.
 
 ## Incremento y autoridad
 
@@ -28,3 +28,5 @@ La función pública retorna confianza opcional y motivo cerrado, sin S/E/P. No 
 - Baseline de desarrollo registrada, sin Brier ni ranking finales. Cobertura teórica/soporte se distingue de rendimiento observado y calibración real.
 - Regresión backend/frontend/build, integridad de datos/imagen productiva, documentación/Notion/grafo y commit `feat: implement reproducible experimental evidence confidence`.
 - F4 preparada para aprobación; sin severidad, exposición, multiplicación C×S×E ni nueva pantalla.
+
+Salida realizada: motor stdlib racional y perfil offline fijado por digest, con 180 filas de desarrollo/76 de calibración soportada. Dos estratos abstencionistas preservados; sin predicciones o métricas finales. 26 pruebas nuevas, 660 mismos casos backend Windows/Linux y 34 frontend correctos; datos/imagen v6 intactos. [Perfil](../evidence/S9_confidence_profile_v1.json), [F4 propuesta](S9_fase_4_prioridad.md). No se activa el motor en producto ni se acredita validación final/experta.
