@@ -223,3 +223,8 @@ El polling no crea entradas animadas nuevas: mismo árbol y keys de hallazgo est
 
 
 Actualización de entrega 22/10/2026: F6 desplegada y verificada en 8080 con autorización explícita; app/worker saludables, HTTP 200 y datos históricos conservados. El bloqueo de despliegue anterior está resuelto. F7 permanece preparada y requiere aprobación independiente; no se ha iniciado. Véase el cierre del acta F6.
+
+
+## S9 F7 — límite experimental verificado
+
+Evaluación sintética final completada sin superar mejora Brier/precisión. Conservar lenguaje aprobado F6 y abstención explícita, componentes numéricos ausentes y sin bandas/ranking. F7 sólo aporta evaluación offline; ninguna modificación visual u operativa. Resultados no equivalen a probabilidad de compromiso o gravedad. Acta: docs/evidence/S9_fase_7_2026-10-22.md.

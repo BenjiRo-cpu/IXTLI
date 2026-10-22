@@ -1,0 +1,37 @@
+{
+  "phase": "S9-F7",
+  "state": "COMPLETED_CONSERVATIVE_STATISTICAL_GATES_FAILED",
+  "effective_date": "2026-10-22",
+  "backend_linux_passed": 800,
+  "backend_windows_new_passed": 9,
+  "backend_windows_full_completed": false,
+  "frontend_passed": 46,
+  "typescript_vite_linux": "passed",
+  "http_individual": 18,
+  "http_guided": 15,
+  "retained_after_restart": 84,
+  "production_tables_unchanged": 11,
+  "product_image_unchanged": true,
+  "confidence_enabled": false,
+  "numeric_rubric_enabled": false,
+  "final_validated": false,
+  "expert_review": false,
+  "push": false,
+  "overall": {
+    "total": 90,
+    "covered": 76,
+    "abstained": 14,
+    "precision": 0.8289473684210527,
+    "recall": 1.0,
+    "f1": 0.9064748201438849,
+    "binary_gate_pass": false,
+    "brier": {
+      "baseline": 0.14417803768680962,
+      "baseline_sum_squared_error": 10.957530864197532,
+      "improvement_gate_pass": false,
+      "model": 0.14643106300583536,
+      "model_sum_squared_error": 11.128760788443488,
+      "n": 76
+    }
+  }
+}

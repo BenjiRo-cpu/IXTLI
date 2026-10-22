@@ -111,3 +111,8 @@ Referencias metodológicas de la planificación: [calibración](https://scikit-l
 
 
 Actualización de entrega 22/10/2026: F6 desplegada y verificada en 8080 con autorización explícita; app/worker saludables, HTTP 200 y datos históricos conservados. El bloqueo de despliegue anterior está resuelto. F7 permanece preparada y requiere aprobación independiente; no se ha iniciado. Véase el cierre del acta F6.
+
+
+## Cierre efectivo F7 — 22/10/2026
+
+F7 autorizada y ejecutada: [acta](../evidence/S9_fase_7_2026-10-22.md). Evaluación final congelada: 76/90 cubiertos, 14 abstenciones; Brier modelo 0.146431 frente a baseline 0.144178 (no mejora), precisión 82.89% (no alcanza90%), exhaustividad100%, F1 90.65%. Gates estadísticos no superados; no se ajustó el método. S9 cierra como incremento conservador con pendientes explícitos, sin validar riesgo numérico. Producto F6 en8080 conservado; confianza/rúbricas/final_validated=false. Herramienta offline y evidencia F7 no requieren despliegue. 800backend Linux/46frontend/build, 33HTTP y84derivados tras reinicio correctos; 11tablas productivas intactas. No push. Evaluación v1 consumida: futuras mejoras requieren protocolo y evaluación nueva; revisión experta/S/E/B/proveedores siguen pendientes. Las propuestas anteriores se conservan como historial.

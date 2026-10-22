@@ -59,3 +59,8 @@ Tras autorización explícita, comprobar servicios/trabajos en curso y actualiza
 El usuario autorizó explícitamente el despliegue en 8080 tras la validación visual. Se recrearon únicamente app/worker con la imagen ensayada `sha256:489267384de2fff71fd6a978f75efeff4a2fdaef13a5a9608ab2018e168e0547`; ambos saludables. HTTP 200 y bundle `/assets/index-CynCmaVP.js` con texto F6 verificados desde el host. No se crearon evaluaciones de prueba en producción.
 
 Respaldo consistente v7 nuevo: `/data/backups/pre-s9-f6-authorized-20261022.sqlite3`, copia host ignorada `runtime/backups/pre-s9-f6-authorized-20261022.sqlite3`, SHA256 `675a07c428ce59ffdba5a8c425a38a6513918267180eed822d8cf0f7ce9c07c2`. Integridad ok/FK cero. Todas las once tablas distintas de heartbeat conservan exactamente sus filas y hashes; 38 trabajos finalizados, sin trabajos activos antes del cambio. Heartbeat excluido de igualdad porque cambia normalmente. Volumen y clave existentes conservados; no hubo migración, restauración ni push. El rechazo anterior queda como antecedente resuelto mediante autorización humana. F6 entregada; F7 requiere aprobación independiente.
+
+
+## Cierre F7 — 22/10/2026
+
+Preregistro d0409db, evaluador/resultados d7ff858; cierre documental identificable por test: verify and document S9 experimental assessments. Sin cambios runtime ni nuevo despliegue: imagen F6 y respaldo autorizado conservados. Datos productivos comparados intactos. Ensayo ixtli-s9 retirado sin -v, volumen conservado. No restaurar SQLite para retirar herramientas offline. Gates estadísticos fallidos mantienen flags false; cualquier nuevo estimador necesita otro experimento no ajustado contra v1.
