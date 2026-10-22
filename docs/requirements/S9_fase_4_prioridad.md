@@ -1,6 +1,6 @@
 # S9 Fase 4 — severidad, exposición y orden técnico experimental
 
-Propuesta preparada el 22/10/2026 tras [F3](../evidence/S9_fase_3_2026-10-22.md). **Pendiente de aprobación; sin prioridad implementada.** Seguir [plan S9](S9_plan_desarrollo.md), [interpretación](S9_interpretacion.md) y protocolo F2 inalterado.
+Propuesta preparada el 22/10/2026 tras [F3](../evidence/S9_fase_3_2026-10-22.md), autorizada mediante «Fase 4» e implementada ese día. **Motor conservador y ensayos verificados offline; F5 pendiente de aprobación.** [Acta F4](../evidence/S9_fase_4_2026-10-22.md). Seguir [plan S9](S9_plan_desarrollo.md), [interpretación](S9_interpretacion.md) y protocolo F2 inalterado. No hay rúbricas numéricas habilitadas ni prioridad calibrada.
 
 ## Entrega y límites
 
@@ -28,6 +28,8 @@ F4 deberá declarar por separado implementación del cálculo, cobertura real de
 ## Paquete de arranque preparado
 
 Preparación adicional autorizada el 22/10/2026 mediante «Deja todo preparado para la fase 4». **Sólo documentación: no autoriza ni ejecuta F4.** Checkpoint de implementación F3: `dc06f0e71b0bff816bda2ed5a980400a13e2c680`. Perfil confiable `72aabc3576404105107093c22a6f69e2af27f65f9eac1ec44c89c8f2cfe86e78`; freeze F2 `39c7b3245b5995d783c77b9dcea40b0e3df65c4055618d594cbebc264af2e7a1`. La base histórica de pruebas es 660 backend y 34 frontend de F3; no son pruebas nuevas ejecutadas por esta preparación.
+
+El párrafo anterior describe el checkpoint documental b1d4fa7; la autorización posterior «Fase 4» permitió ejecutar los criterios siguientes. Resultado: [rúbricas/requisitos](S9_rubricas.md), composición que se abstiene sin perfil S/E y trials explícitos de producto/orden/sensibilidad. 53 pruebas nuevas; 713 mismos casos backend Windows/Linux y 34 frontend. [F5 preparada](S9_fase_5_integracion.md) sin comenzar integración.
 
 ### Orden de ejecución después de aprobar F4
 

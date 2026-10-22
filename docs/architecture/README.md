@@ -136,3 +136,9 @@ Ningún módulo operativo los importa todavía. API/worker, envelope firmado, ca
 `confidence.py` y `scripts/fit_s9_confidence.py` implementan Laplace por estrato y mapa global PAVA mediante Fraction, con particiones dev/cal separadas y freeze/perfil fijados por digest confiable. Predictor puro sobre proyección experimental; conserva abstenciones y devuelve sólo C/motivo, sin S/E/P o autoridad. Los grupos independientes son supuestos sintéticos, no datos inferidos de exports actuales.
 
 [Perfil offline](../evidence/S9_confidence_profile_v1.json), [acta F3](../evidence/S9_fase_3_2026-10-22.md) y [F4 propuesta](../requirements/S9_fase_4_prioridad.md). Ningún módulo operativo importa o activa el perfil. Sin predicciones finales/Brier/validación experta, migración, endpoint nuevo o cambio UI; el runtime conserva S8.
+
+## Composición conservadora S9 — Fase 4 offline
+
+`priority.py` vincula C a proyección/perfil F3, revalida contexto y descarta componentes recibidos. Catálogo de 18 requisitos y cero rúbricas numéricas habilitadas: S/E/P siguen ausentes, con informativos/pendientes y motivos/referencias. `rank_assessment` no transforma P externa en autoridad ni da recomendaciones sin soporte. La vinculación estructural no acredita HMAC o permiso.
+
+Producto racional, orden estable/Top 3 y sensibilidad ±5% se verifican únicamente mediante ArithmeticVector/trials marcados CONSTRUCTED_ARITHMETIC_ONLY, separados de Findings/rúbricas. [Requisitos](../requirements/S9_rubricas.md), [acta F4](../evidence/S9_fase_4_2026-10-22.md) y [F5 propuesta](../requirements/S9_fase_5_integracion.md). No cambia producto/API/UI/SQLite, corpus o perfil. La integración futura no habilitará números sin evidencia/calibración correspondientes.

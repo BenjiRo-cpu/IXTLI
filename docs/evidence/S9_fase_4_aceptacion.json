@@ -1,0 +1,23 @@
+{
+  "backend_linux_same_cases": 713,
+  "backend_windows": 713,
+  "confidence_refit": false,
+  "execution_date": "2026-10-22",
+  "final_evaluation": false,
+  "frontend": 34,
+  "frontend_build": "passed-cache-reused",
+  "historical_tables_identical": 9,
+  "new_priority_tests": 53,
+  "numeric_rules_enabled": 0,
+  "order_changes": 12,
+  "rubric_codes": 18,
+  "runtime_changed": false,
+  "sample_product": [
+    3,
+    32
+  ],
+  "schema_version": 6,
+  "scope": "CONSTRUCTED_ARITHMETIC_ONLY",
+  "sensitivity_trials": 24,
+  "top3_changes": 12
+}

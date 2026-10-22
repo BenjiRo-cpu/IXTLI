@@ -1,6 +1,6 @@
 # S9 — confianza y prioridad técnica experimental
 
-Preparado el 22/10/2026, America/Mexico_City. Fases 0–3 autorizadas y verificadas; Fases 4–7 requieren aprobación por fase. Periodo técnico original: 6–13 de noviembre; no acredita ejecución futura ni horas. Base funcional: `89afaea8693d835112e74f56ed40bd3a6cbd27af`.
+Preparado el 22/10/2026, America/Mexico_City. Fases 0–4 autorizadas y verificadas en el alcance conservador/experimental descrito; Fases 5–7 requieren aprobación por fase. Periodo técnico original: 6–13 de noviembre; no acredita ejecución futura ni horas. Base funcional: `89afaea8693d835112e74f56ed40bd3a6cbd27af`.
 
 ## Alcance y autoridad
 
@@ -63,6 +63,8 @@ Rúbricas por tipo, basadas únicamente en campos permitidos y consecuencia pote
 Ordenar sólo candidatos calculables del recurso/evaluación; separar informativos e inciertos. Desempate estable por ID de hallazgo; hasta tres recomendaciones, sin rellenar. Analizar sensibilidad e inversiones de orden. Las bandas crítica/alta/media/baja permanecerán deshabilitadas hasta umbrales evaluados y revisión experta documentada.
 
 Commit: `feat: add explainable experimental technical prioritization`.
+
+Salida realizada: [acta F4](../evidence/S9_fase_4_2026-10-22.md), 18 requisitos de rúbrica y cero reglas numéricas habilitadas; composición conservadora sin P y trials explícitos de producto/orden/sensibilidad. 53 nuevas pruebas, 713 mismos casos backend por entorno y 34 frontend. No se acredita calibración S/E. [F5 preparada](S9_fase_5_integracion.md), pendiente de aprobación.
 
 ### Fase 5 — persistencia e integración
 
