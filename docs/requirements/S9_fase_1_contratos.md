@@ -1,6 +1,6 @@
 # S9 Fase 1 — contratos de hallazgos y evaluación
 
-Propuesta preparada el 22/10/2026. **Pendiente de aprobación; no implementada.** Depende de [F0](../evidence/S9_fase_0_2026-10-22.md) y sigue el [plan S9](S9_plan_desarrollo.md). El plan general no autoriza comenzar esta fase automáticamente.
+Propuesta preparada el 22/10/2026, autorizada mediante «Fase 1» e implementada ese día. **Verificada; Fase 2 pendiente de aprobación.** Depende de [F0](../evidence/S9_fase_0_2026-10-22.md) y sigue el [plan S9](S9_plan_desarrollo.md). Los criterios propuestos se conservan abajo; [acta de resultados](../evidence/S9_fase_1_2026-10-22.md).
 
 ## Incremento propuesto
 
@@ -44,3 +44,5 @@ La tabla final enumerará códigos soportados y campos normalizados que los just
 - Acta, grafo y commit `feat: define versioned finding and assessment contracts`; F2 se prepara, no se ejecuta sin aprobación.
 
 F1 no incorpora C estadística, PAVA, corpus de 360 casos, rúbricas numéricas, migración v7, endpoint, cambios de consentimiento ni pantalla nueva. Se preserva el producto 8080 y su comportamiento S8.
+
+Salida realizada: contratos y 18 interpretaciones cerradas, 107 pruebas nuevas; 576 casos backend correctos en Windows y los mismos en Linux, 34 frontend, build Docker con caché y nueve tablas productivas intactas. [Catálogo implementado](S9_interpretacion.md). [Fase 2](S9_fase_2_corpus.md) preparada sin comenzar el corpus. Commit identificable por `feat: define versioned finding and assessment contracts`.

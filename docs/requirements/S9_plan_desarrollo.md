@@ -1,6 +1,6 @@
 # S9 — confianza y prioridad técnica experimental
 
-Preparado el 22/10/2026, America/Mexico_City. Fase 0 autorizada y verificada; Fases 1–7 requieren aprobación por fase. Periodo técnico original: 6–13 de noviembre; no acredita ejecución futura ni horas. Base funcional: `89afaea8693d835112e74f56ed40bd3a6cbd27af`.
+Preparado el 22/10/2026, America/Mexico_City. Fases 0 y 1 autorizadas y verificadas; Fases 2–7 requieren aprobación por fase. Periodo técnico original: 6–13 de noviembre; no acredita ejecución futura ni horas. Base funcional: `89afaea8693d835112e74f56ed40bd3a6cbd27af`.
 
 ## Alcance y autoridad
 
@@ -33,6 +33,8 @@ Commit: `docs: establish S9 baseline and recovery plan`.
 Implementar modelos estrictos de hallazgo y evaluación, estados de disponibilidad y tabla de interpretación por capacidad. Validar valores/fechas/referencias sintácticas/versiones; distinguir validación estructural de verificación de evidencia. `FOUND` no implica riesgo; desconocido no es cero. No calcular C/S/E/P ni integrar API, worker, DB o UI. [Criterios detallados](S9_fase_1_contratos.md).
 
 Commit: `feat: define versioned finding and assessment contracts`.
+
+Salida realizada: [acta F1](../evidence/S9_fase_1_2026-10-22.md), 18 códigos de interpretación y 107 pruebas nuevas; 576 casos backend por entorno y 34 frontend. Contratos no conectados a API/worker/UI; SQLite v6 sin cambios. [F2 preparada](S9_fase_2_corpus.md), pendiente de aprobación.
 
 ### Fase 2 — corpus y protocolo independiente
 

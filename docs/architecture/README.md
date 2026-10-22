@@ -118,3 +118,9 @@ Sin modificaciones de backend, API, esquema v6 o política de red. `main.tsx` co
 El polling del detalle corresponde sólo a la evaluación seleccionada, descarta respuestas obsoletas y conserva formulario/selección/fondo. Desconexión no produce una conclusión basada en datos anteriores. API/worker siguen separando propuesta simulada y autoridad externa; no hay AWS real.
 
 S8 cerrada técnicamente en su alcance sintético después de aceptación API/worker/presentación, despliegue y comprensión del usuario. [Acta y límites](../evidence/S8_fase_7_2026-10-21.md). Vite fijado en 7.3.7 como herramienta de build; no servidor de desarrollo en producción.
+
+## Contratos S9 — Fase 1 preparatoria
+
+`assessment_contracts.py` incorpora modelos estrictos de referencias, hallazgos, componentes opcionales y evaluación experimental. Valida recurso/capacidad/operación/plan, identidad estable, fechas y disponibilidad; no extrae evidencia, verifica HMAC/consentimiento ni calcula probabilidades o riesgo. Los 18 códigos separan información, observaciones revisables e incertidumbre. Sólo revisables pueden representar una prioridad futura; B sigue null y current_posture UNKNOWN.
+
+Ningún módulo operativo los importa todavía. API/worker, envelope firmado, catálogo v5, workflow v2, SQLite v6 y UI mantienen el comportamiento S8; no hay endpoint assessment ni perfil entrenado. [Interpretación](../requirements/S9_interpretacion.md), [acta F1](../evidence/S9_fase_1_2026-10-22.md) y [propuesta F2](../requirements/S9_fase_2_corpus.md). La futura integración deberá comprobar evidencia/políticas/retención además de la forma del contrato.
