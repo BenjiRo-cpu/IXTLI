@@ -1,6 +1,6 @@
 # S9 — confianza y prioridad técnica experimental
 
-Preparado el 22/10/2026, America/Mexico_City. Fases 0–5 autorizadas y verificadas en el alcance conservador/experimental descrito; Fases 6–7 requieren aprobación por fase. Periodo técnico original: 6–13 de noviembre; no acredita ejecución futura ni horas. Base funcional: `89afaea8693d835112e74f56ed40bd3a6cbd27af`.
+Preparado el 22/10/2026, America/Mexico_City. Fases 0–5 autorizadas y verificadas en el alcance conservador/experimental descrito; Fase 6 autorizada e implementada en ensayo, con lenguaje aprobado y validación visual pendiente por bloqueo del navegador; Fase 7 no autorizada. Periodo técnico original: 6–13 de noviembre; no acredita ejecución futura ni horas. Base funcional: `89afaea8693d835112e74f56ed40bd3a6cbd27af`.
 
 ## Alcance y autoridad
 
@@ -81,6 +81,8 @@ Salida realizada: [acta F5](../evidence/S9_fase_5_2026-10-22.md), SQLite v7 adit
 Resultados mostrará «Qué conviene revisar primero», aviso experimental, observación/motivo/qué falta y hasta tres elementos. Números, fórmulas y referencias en Vista técnica. Sin ranking válido: «No hay información suficiente para ordenar estas observaciones». No afirmar seguridad ante lista vacía. Mantener formulario, consentimiento, foco y descarte de respuestas obsoletas. Inspeccionar temas, móvil, teclado, reflujo y movimiento reducido; ronda conjunta, corrección en lote y confirmación.
 
 Commit: `feat: present experimental review priorities in plain language`.
+
+Salida parcial F6: [acta](../evidence/S9_fase_6_2026-10-22.md), 46 frontend, 791 backend Linux y 33 derivados/60 observaciones contrastados; lenguaje aprobado. Sin despliegue F6 o cierre visual acreditado. [F7 preparada condicionalmente](S9_fase_7_evaluacion.md); no iniciarla hasta cerrar F6 y recibir aprobación.
 
 ### Fase 7 — evaluación congelada, despliegue y cierre
 

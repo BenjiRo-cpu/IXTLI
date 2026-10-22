@@ -1,6 +1,6 @@
 # S9 Fase 6 — presentación y comprensión
 
-Propuesta preparada el 22/10/2026 tras [integración F5](S9_fase_5_integracion.md). **Pendiente de aprobación; no implementada.** [Plan S9](S9_plan_desarrollo.md), [acta F5](../evidence/S9_fase_5_2026-10-22.md). La API está disponible en 8080; este incremento no activará puntuaciones ni modificará backend/consentimiento.
+Propuesta preparada el 22/10/2026 tras [integración F5](S9_fase_5_integracion.md). **Autorizada e implementada en ensayo; pendiente de completar validación visual y despliegue.** [Acta y bloqueo](../evidence/S9_fase_6_2026-10-22.md). El lenguaje fue aprobado por el usuario; la inspección restante fue bloqueada por revisión automática del navegador. [Plan S9](S9_plan_desarrollo.md), [acta F5](../evidence/S9_fase_5_2026-10-22.md). La API está disponible en 8080; este incremento no activará puntuaciones ni modificará backend/consentimiento.
 
 ## Resultado y vocabulario
 

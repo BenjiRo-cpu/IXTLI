@@ -1,0 +1,20 @@
+export const meanings={
+ ASSET_ASSOCIATION:['asset_discovery','asset_correlation','FOUND','INFORMATIONAL'],ASSET_NO_CORROBORATION:['asset_discovery','asset_correlation','NO_SIGNAL','INFORMATIONAL'],ASSET_UNCERTAIN:['asset_discovery','asset_correlation','UNKNOWN','UNCERTAIN'],
+ CT_HISTORICAL_SIGNAL:['certificate_evidence','certificates_ct','FOUND','INFORMATIONAL'],CT_NO_HISTORICAL_SIGNAL:['certificate_evidence','certificates_ct','NO_SIGNAL','INFORMATIONAL'],CT_UNCERTAIN:['certificate_evidence','certificates_ct','UNKNOWN','UNCERTAIN'],
+ MAIL_RECORD_SIGNAL:['email_posture','email_posture','FOUND','REVIEWABLE'],MAIL_NO_SUPPORTED_SIGNAL:['email_posture','email_posture','NO_SIGNAL','INFORMATIONAL'],MAIL_UNCERTAIN:['email_posture','email_posture','UNKNOWN','UNCERTAIN'],
+ SERVICE_INDEX_SIGNAL:['indexed_services','indexed_services','FOUND','REVIEWABLE'],SERVICE_NO_INDEXED_SIGNAL:['indexed_services','indexed_services','NO_SIGNAL','INFORMATIONAL'],SERVICE_UNCERTAIN:['indexed_services','indexed_services','UNKNOWN','UNCERTAIN'],
+ IDENTITY_REPORTED_EXPOSURE:['identity_exposure','identity_exposure','FOUND','REVIEWABLE'],IDENTITY_NO_SUPPORTED_SIGNAL:['identity_exposure','identity_exposure','NO_SIGNAL','INFORMATIONAL'],IDENTITY_UNCERTAIN:['identity_exposure','identity_exposure','UNKNOWN','UNCERTAIN'],
+ REPOSITORY_REDACTED_SIGNAL:['repository_signals','repository_signals','FOUND','REVIEWABLE'],REPOSITORY_NO_SUPPORTED_SIGNAL:['repository_signals','repository_signals','NO_SIGNAL','INFORMATIONAL'],REPOSITORY_UNCERTAIN:['repository_signals','repository_signals','UNKNOWN','UNCERTAIN'],
+};
+export function fixture(code='MAIL_RECORD_SIGNAL',now=Date.now()){
+ const [operation,capability,conclusion,classification]=meanings[code];
+ const asset=operation==='identity_exposure'?'identity:synthetic/persona-01':operation==='repository_signals'?'repo:synthetic/demo':'demo.example.test';
+ const job={id:'synthetic-assessment-id',operation,asset,mode:'PASSIVE_PROD',state:'COMPLETED',result:null,created_at:now/1000-60};
+ const components={confidence:null,severity:null,exposure:null,technical_priority:null,business_criticality:null,profile_version:null,absence_reason:'PROFILE_NOT_AVAILABLE'};
+ const references=[{job_id:job.id,asset,operation,kind:'INDIVIDUAL',ordinal:null,observation_index:null,observed_at:new Date(now-86400000).toISOString(),expires_at:new Date(now+86400000).toISOString(),input_digest:'a'.repeat(64)}];
+ const finding={id:'b'.repeat(64),asset,capability,code,conclusion,classification,references,components};
+ const reference_at=new Date(now-1000).toISOString();const state=classification==='INFORMATIONAL'?'NOT_APPLICABLE':'INSUFFICIENT_INFORMATION';
+ const row={...finding,components:{...components,absence_reason:classification==='INFORMATIONAL'?'UNSUPPORTED_FINDING':'INSUFFICIENT_EVIDENCE'},reason:classification==='INFORMATIONAL'?'NOT_APPLICABLE':classification==='UNCERTAIN'?'INSUFFICIENT_INFORMATION':'CONFIDENCE_UNAVAILABLE',confidence_profile_sha256:null,rubric_version:'rubric-requirements-v1',numeric_rubric_sha256:null};
+ const payload={descriptor:{version:'assessment-persistence-v1',assessment_version:'assessment-synthetic-v1',method_version:'priority-synthetic-v1',rubric_version:'rubric-requirements-v1',prepared_confidence_sha256:'72aabc3576404105107093c22a6f69e2af27f65f9eac1ec44c89c8f2cfe86e78',confidence_enabled:false,numeric_rubric_enabled:false,final_validated:false},assessment:{version:'assessment-synthetic-v1',synthetic:true,current_posture:'UNKNOWN',business_criticality:null,job_id:job.id,asset,operation,mode:'PASSIVE_PROD',reference_at,state,findings:[finding]},summary:{version:'priority-synthetic-v1',job_id:job.id,asset,reference_at,state,current_posture:'UNKNOWN',business_criticality:null,calculable:[],informational:classification==='INFORMATIONAL'?[row]:[],pending:classification==='INFORMATIONAL'?[]:[row],recommendations:[]}};
+ return {job,snapshot:{jobId:job.id,data:{version:'assessment-read-v1',job_id:job.id,availability:'AVAILABLE',reason:'EXPERIMENTAL_NO_NUMERIC_PRIORITY',assessment:payload},loading:false,error:false}};
+}

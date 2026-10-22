@@ -151,3 +151,8 @@ assessment_store.py conecta contratos F1/composición F4 con evidencia verificad
 GET /api/jobs/{id}/assessment es de lectura: valida sello/contrato, estado y consentimiento original, y referencias vigentes; no rellena históricos, purga o calcula ranking. assessment-read-v1 distingue disponibilidad del estado de ejecución, con motivos fijos. Purga elimina payload/sello sin conservar crudos; no publica claves/HMAC. Fecha snapshot/export separada de cálculo y ejecución. Fuente íntegra no implica verdad/actualidad ni independencia acreditada.
 
 [Acta F5](../evidence/S9_fase_5_2026-10-22.md) y [F6 propuesta](../requirements/S9_fase_6_presentacion.md). Imagen 8080 desplegada y nueve tablas previas intactas; cero derivados históricos/ensayos productivos. La UI no cambia hasta aprobación F6. Perfil offline y corpus congelado permanecen separados del mundo de exports; prioridades numéricas/validación final pendientes.
+
+
+## S9 Fase 6 — presentación derivada en ensayo
+
+assessment.ts valida el contrato de lectura, descriptor fijo/flags false, semántica y referencias sin calcular riesgo. AssessmentResult explica los 18 códigos y las ausencias; metadatos/datos originales validados sólo en Vista técnica. watchAssessment usa GET cancelable, generación, timeout, polling secuencial/deduplicado y vencimiento independiente. No cambia backend, permisos, almacenamiento, corpus o perfil. [Acta parcial F6](../evidence/S9_fase_6_2026-10-22.md): lenguaje aprobado, 46 frontend y 791 backend Linux correctos; 33 derivados reales/60 observaciones contrastados. Inspección visual incompleta por bloqueo de autoridad del navegador, sin despliegue F6. F7 propuesta condicionada a cierre visual y aprobación.

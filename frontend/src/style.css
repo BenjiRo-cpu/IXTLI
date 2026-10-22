@@ -141,3 +141,15 @@ dt{color:var(--secondary);line-height:1.7}dd{margin:4px 0 0;line-height:1.7;over
 .guided-observation[open]>summary .guided-chevron{transform:rotate(180deg)}
 .guided-observation .friendly-result{margin-top:12px;padding-top:16px;padding-bottom:20px}
 @media(max-width:540px){.guided-observation>summary{flex-wrap:wrap;gap:8px}.guided-observation>summary span:first-child{flex-basis:100%}.guided-observation>summary span:last-child{flex:1}}
+
+/* S9: reading rhythm, no severity colors or repeated entrance on polling. */
+.assessment-result{margin-top:32px;padding-top:28px;border-top:1px solid var(--border)}
+.assessment-result h2{margin:0 0 12px}.assessment-result p{max-width:72ch}
+.assessment-notice{color:var(--caption-accent);font-size:13px}
+.assessment-message{font-size:18px;line-height:1.5;color:var(--foreground);margin-top:20px}
+.assessment-observations{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:24px}
+.assessment-observations li{padding-bottom:22px;border-bottom:1px solid var(--separator);min-width:0}
+.assessment-observations li:last-child{border-bottom:0;padding-bottom:0}
+.assessment-observations h3{font-family:inherit;font-size:16px;font-weight:600;margin:0 0 8px;line-height:1.5}
+.assessment-observations p{margin:8px 0}.assessment-missing{color:var(--secondary)}
+.assessment-result,.assessment-observations{overflow-wrap:anywhere}

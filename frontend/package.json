@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc --noEmit && vite build",
-    "test": "node scripts/test-presentation.mjs && node scripts/test-ui.mjs && node scripts/test-guided.mjs"
+    "test": "node scripts/test-presentation.mjs && node scripts/test-ui.mjs && node scripts/test-guided.mjs && node scripts/test-assessment.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dropdown-menu": "2.1.24",

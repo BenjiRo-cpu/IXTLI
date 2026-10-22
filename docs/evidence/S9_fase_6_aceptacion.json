@@ -1,0 +1,42 @@
+{
+  "phase": "S9-F6",
+  "state": "IMPLEMENTED_VISUAL_VALIDATION_PENDING",
+  "effective_date": "2026-10-22",
+  "frontend_passed": 46,
+  "frontend_new": 12,
+  "backend_linux": {
+    "passed": 791,
+    "warning": 1,
+    "seconds": 24.74
+  },
+  "backend_windows_repeated_this_phase": false,
+  "actual_api_assessments_rendered": 33,
+  "observations": 60,
+  "build": "passed",
+  "comprehension": "user approved: Sí, se entiende; conservarlo",
+  "visual": {
+    "desktop_dark": "partial intermediate capture",
+    "light": false,
+    "mobile": false,
+    "low_height": false,
+    "zoom_200": false,
+    "keyboard": false,
+    "reduced_motion": false,
+    "final_confirmation": false,
+    "blocker": "browser automatic approval authority/usage limit"
+  },
+  "product": {
+    "phase": "S9-F5",
+    "http": 200,
+    "schema": 7,
+    "historical_tables_equal": 9,
+    "new_assessments": 0,
+    "F6_deployed": false
+  },
+  "trial_image": "sha256:89281de73b850150fe318f9428d5a9dd5b48a0781b0f2005e0ea3466433cb762",
+  "confidence_enabled": false,
+  "numeric_rubric_enabled": false,
+  "final_evaluation": false,
+  "push": false,
+  "next_phase": "F7 proposed; requires F6 closure and independent approval"
+}
