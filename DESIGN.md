@@ -220,3 +220,6 @@ Aprobación real del lenguaje: «Sí, se entiende; conservarlo». El bloqueo ini
 La ronda encontró un overlay Radix cerrado que seguía visible al cambiar modalidad/movimiento. Los overlays cerrados no interceptan puntero; en teclado/reduced-motion una salida de opacidad de 0.001 ms conserva el evento que permite desmontar/restaurar foco, con respuesta prácticamente inmediata. El cierre normal conserva sus 120 ms. La confirmación verificó cero menús tras Escape y foco en Apariencia; Enter abre Vista técnica y regresar devuelve su foco. Producto 8080 sigue F5: la revisión automática exige autorización explícita antes de desplegar F6.
 
 El polling no crea entradas animadas nuevas: mismo árbol y keys de hallazgo estables. El selector resumen/técnica y el formulario permanecen en el estado de App. GET cancelable al cambiar evaluación, invalidación de datos ajenos/desconectados/vencidos y anuncio moderado del mensaje, sin pedir consentimiento adicional o iniciar trabajo. [Acta F6](docs/evidence/S9_fase_6_2026-10-22.md).
+
+
+Actualización de entrega 22/10/2026: F6 desplegada y verificada en 8080 con autorización explícita; app/worker saludables, HTTP 200 y datos históricos conservados. El bloqueo de despliegue anterior está resuelto. F7 permanece preparada y requiere aprobación independiente; no se ha iniciado. Véase el cierre del acta F6.

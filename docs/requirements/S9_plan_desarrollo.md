@@ -108,3 +108,6 @@ Commit: `test: verify and document S9 experimental assessments`.
 Cada fase requiere aprobación independiente. No hacer push automático. El cierre distinguirá implementación, evaluación sintética y validación experta; B desconocida y bandas bloqueadas no deben ocultarse como cumplimiento total del anteproyecto. El benchmark de dos modelos y datos reales pertenece a incrementos posteriores, no se acredita con este corpus.
 
 Referencias metodológicas de la planificación: [calibración](https://scikit-learn.org/1.1/modules/calibration.html) y [CVSS/severidad](https://www.first.org/cvss/v4.0/specification-document). No se adopta CVSS para puntuar universalmente las seis capacidades.
+
+
+Actualización de entrega 22/10/2026: F6 desplegada y verificada en 8080 con autorización explícita; app/worker saludables, HTTP 200 y datos históricos conservados. El bloqueo de despliegue anterior está resuelto. F7 permanece preparada y requiere aprobación independiente; no se ha iniciado. Véase el cierre del acta F6.

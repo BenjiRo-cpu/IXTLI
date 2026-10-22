@@ -1,6 +1,6 @@
 {
   "phase": "S9-F6",
-  "state": "VALIDATED_PENDING_DEPLOYMENT_APPROVAL",
+  "state": "DEPLOYED_VERIFIED",
   "effective_date": "2026-10-22",
   "frontend_passed": 46,
   "frontend_new": 12,
@@ -32,25 +32,29 @@
     "overlay_regression": "closed menu removed, focus returned under reduced motion; confirmed"
   },
   "product": {
-    "phase": "S9-F5",
+    "phase": "S9-F6",
     "http": 200,
     "schema": 7,
-    "historical_tables_equal": 9,
+    "historical_tables_equal": 11,
     "new_assessments": 0,
-    "F6_deployed": false
+    "F6_deployed": true
   },
   "trial_image": "sha256:489267384de2fff71fd6a978f75efeff4a2fdaef13a5a9608ab2018e168e0547",
   "confidence_enabled": false,
   "numeric_rubric_enabled": false,
   "final_evaluation": false,
   "push": false,
-  "next_phase": "F7 prepared; requires F6 deployment and independent approval",
+  "next_phase": "F7 prepared; requires independent approval",
   "deployment": {
-    "performed": false,
-    "blocker": "automatic approval requires explicit user authorization to deploy to 8080",
-    "command_executed": false,
-    "backup_sha256": "7d873749bda37b55a314ae70815631cde0e909d5d73f443e47b82d0feb3acc6f",
+    "performed": true,
+    "blocker": null,
+    "command_executed": true,
+    "backup_sha256": "675a07c428ce59ffdba5a8c425a38a6513918267180eed822d8cf0f7ce9c07c2",
     "backup_bytes": 204800,
-    "backup_schema": 7
+    "backup_schema": 7,
+    "user_authorized": true,
+    "http_verified": true,
+    "app_healthy": true,
+    "worker_healthy": true
   }
 }

@@ -52,3 +52,10 @@ Checkpoint de implementación 7e2730e y corrección/cierre por commit `fix: comp
 Preparación de recuperación permitida: tag ixtli:s9-f6-baseline-7e2730e preserva la imagen actual F5; snapshot consistente v7 /data/backups/pre-s9-f6-7e2730e-20261022.sqlite3 y copia host ignorada runtime/backups del mismo nombre. 204800 bytes, SHA-256 7d873749bda37b55a314ae70815631cde0e909d5d73f443e47b82d0feb3acc6f, integridad ok/FK cero. No se copió la clave. No hay migración o restauración nueva; retirar el frontend del ensayo no requiere restaurar datos.
 
 Tras autorización explícita, comprobar servicios/trabajos en curso y actualizar snapshot si cambió el estado; recrear únicamente app/worker con imagen verificada y volumen conservado. Comparar tablas históricas y health/huella, sin pruebas que siembren producción. Retirar contenedores del ensayo sin -v después de su cierre y conservar el volumen por defecto.
+
+
+## Despliegue autorizado de F6 — 22/10/2026
+
+El usuario autorizó explícitamente el despliegue en 8080 tras la validación visual. Se recrearon únicamente app/worker con la imagen ensayada `sha256:489267384de2fff71fd6a978f75efeff4a2fdaef13a5a9608ab2018e168e0547`; ambos saludables. HTTP 200 y bundle `/assets/index-CynCmaVP.js` con texto F6 verificados desde el host. No se crearon evaluaciones de prueba en producción.
+
+Respaldo consistente v7 nuevo: `/data/backups/pre-s9-f6-authorized-20261022.sqlite3`, copia host ignorada `runtime/backups/pre-s9-f6-authorized-20261022.sqlite3`, SHA256 `675a07c428ce59ffdba5a8c425a38a6513918267180eed822d8cf0f7ce9c07c2`. Integridad ok/FK cero. Todas las once tablas distintas de heartbeat conservan exactamente sus filas y hashes; 38 trabajos finalizados, sin trabajos activos antes del cambio. Heartbeat excluido de igualdad porque cambia normalmente. Volumen y clave existentes conservados; no hubo migración, restauración ni push. El rechazo anterior queda como antecedente resuelto mediante autorización humana. F6 entregada; F7 requiere aprobación independiente.

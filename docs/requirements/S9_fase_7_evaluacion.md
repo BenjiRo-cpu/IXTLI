@@ -17,3 +17,6 @@ Propuesta preparada tras la implementación F6. **No autorizada ni iniciada.** R
 ## Puerta de salida
 
 F6 visual cerrada, cálculos reproducibles sin contaminación del conjunto final, gates informados honestamente, datos conservados y límites visibles. Fallar un gate no autoriza ajustar contra la misma evaluación; proponer versión/experimento separado si hace falta. S/E/B, datos externos/proveedores reales y revisión experta permanecen explícitos como pendientes cuando correspondan.
+
+
+Actualización de entrega 22/10/2026: F6 desplegada y verificada en 8080 con autorización explícita; app/worker saludables, HTTP 200 y datos históricos conservados. El bloqueo de despliegue anterior está resuelto. F7 permanece preparada y requiere aprobación independiente; no se ha iniciado. Véase el cierre del acta F6.
