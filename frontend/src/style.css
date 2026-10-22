@@ -153,3 +153,9 @@ dt{color:var(--secondary);line-height:1.7}dd{margin:4px 0 0;line-height:1.7;over
 .assessment-observations h3{font-family:inherit;font-size:16px;font-weight:600;margin:0 0 8px;line-height:1.5}
 .assessment-observations p{margin:8px 0}.assessment-missing{color:var(--secondary)}
 .assessment-result,.assessment-observations{overflow-wrap:anywhere}
+
+/* Keep Radix exit lifecycle complete when reduced motion/modality changes mid-exit. */
+@keyframes overlay-hide{from{opacity:1}to{opacity:0}}
+.overlay[data-state=closed]{pointer-events:none}
+:root[data-input=keyboard] .overlay[data-state=closed]{animation:overlay-hide .001ms linear both}
+@media(prefers-reduced-motion:reduce){.overlay[data-state=closed]{animation:overlay-hide .001ms linear both!important}}

@@ -1,6 +1,6 @@
 # S9 — vocabulario de los resúmenes derivados
 
-Presentación implementada F6, validación visual pendiente. No cambia evidencia, permisos o conclusiones del backend. «Sí, se entiende; conservarlo» es la respuesta real del usuario sobre observación/abstención/qué falta.
+Presentación implementada y validada F6 en ensayo; despliegue pendiente de autorización. No cambia evidencia, permisos o conclusiones del backend. «Sí, se entiende; conservarlo» es la respuesta real del usuario sobre observación/abstención/qué falta.
 
 | Concepto técnico | Lenguaje de la interfaz |
 | --- | --- |

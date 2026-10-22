@@ -1,10 +1,10 @@
 # S9 Fase 7 — evaluación congelada y cierre experimental
 
-Propuesta preparada tras la implementación F6. **No autorizada ni iniciada.** Requiere primero cerrar la validación visual pendiente de [F6](S9_fase_6_presentacion.md). [Plan S9](S9_plan_desarrollo.md), [acta F6](../evidence/S9_fase_6_2026-10-22.md), [protocolo congelado](S9_corpus_protocolo.md).
+Propuesta preparada tras la implementación F6. **No autorizada ni iniciada.** Requiere primero autorizar y ejecutar el despliegue pendiente de [F6](S9_fase_6_presentacion.md). [Plan S9](S9_plan_desarrollo.md), [acta F6](../evidence/S9_fase_6_2026-10-22.md), [protocolo congelado](S9_corpus_protocolo.md).
 
 ## Pasos y evidencia de salida
 
-1. Cerrar F6: resolver acceso autorizado del navegador, inspeccionar claro/oscuro/móvil/ventana baja/zoom 200 %/teclado/reduced-motion; corregir hallazgos en un lote y confirmar. Lenguaje ya aprobado, no inventar otra aprobación. Verificar formulario/consentimiento, selección resumen/técnica y respuesta obsoleta; desplegar sólo después de esas verificaciones, con imagen/snapshot nuevos y comparación de datos. No sembrar 8080.
+1. Cerrar el despliegue F6: su ronda visual y comprensión ya están verificadas; no repetirlas salvo cambios/hallazgos nuevos. Obtener la autorización explícita de 8080 exigida por revisión automática, revisar snapshot/trabajos en curso, desplegar imagen verificada conservando volumen y comparar datos/salud. No sembrar 8080.
 2. Verificar freeze/digests/particiones, perfil F3 y método F4 sin reajustar. Preservar copias de recuperación y separar el evaluador offline del producto. No modificar el corpus congelado para mejorar el resultado.
 3. Escribir herramienta reproducible que entregue exclusivamente los inputs de evaluación al predictor, sin etiquetas/IDs de familia/partición. El evaluador los vinculará después con el oráculo/manifest; ningún dato del oráculo entra al predictor. Los 90 casos finales sólo se consumen en esta fase autorizada, no durante F6.
 4. Registrar antes de leer etiquetas cualquier detalle clasificatorio faltante mediante adenda versionada/hash, sin reescribir el protocolo F2. Propuesta explícita para métricas binarias: C>=0.5 estima la afirmación observada como válida; abstenciones no se imputan a cero ni como acierto. Este umbral es criterio del ensayo, no banda de riesgo ni probabilidad de incidente. Informar también cobertura total y por capacidad/estrato y casos excluidos/indefinidos.

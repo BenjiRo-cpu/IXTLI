@@ -1,6 +1,6 @@
 # S9 — confianza y prioridad técnica experimental
 
-Preparado el 22/10/2026, America/Mexico_City. Fases 0–5 autorizadas y verificadas en el alcance conservador/experimental descrito; Fase 6 autorizada e implementada en ensayo, con lenguaje aprobado y validación visual pendiente por bloqueo del navegador; Fase 7 no autorizada. Periodo técnico original: 6–13 de noviembre; no acredita ejecución futura ni horas. Base funcional: `89afaea8693d835112e74f56ed40bd3a6cbd27af`.
+Preparado el 22/10/2026, America/Mexico_City. Fases 0–5 autorizadas y verificadas en el alcance conservador/experimental descrito; Fase 6 autorizada, implementada y validada en ensayo, con lenguaje aprobado; despliegue en 8080 pendiente de autorización explícita exigida por revisión automática; Fase 7 no autorizada. Periodo técnico original: 6–13 de noviembre; no acredita ejecución futura ni horas. Base funcional: `89afaea8693d835112e74f56ed40bd3a6cbd27af`.
 
 ## Alcance y autoridad
 
@@ -82,7 +82,7 @@ Resultados mostrará «Qué conviene revisar primero», aviso experimental, obse
 
 Commit: `feat: present experimental review priorities in plain language`.
 
-Salida parcial F6: [acta](../evidence/S9_fase_6_2026-10-22.md), 46 frontend, 791 backend Linux y 33 derivados/60 observaciones contrastados; lenguaje aprobado. Sin despliegue F6 o cierre visual acreditado. [F7 preparada condicionalmente](S9_fase_7_evaluacion.md); no iniciarla hasta cerrar F6 y recibir aprobación.
+Salida verificada F6 en ensayo: [acta](../evidence/S9_fase_6_2026-10-22.md), 46 frontend, 791 backend Linux y 33 derivados/60 observaciones contrastados; lenguaje aprobado. Ronda visual completada y corregido cierre Radix con movimiento reducido; zoom/reflujo emulados documentados. Sin despliegue F6: requiere autorización explícita de 8080. [F7 preparada condicionalmente](S9_fase_7_evaluacion.md); no iniciarla hasta desplegar/cerrar F6 y recibir aprobación independiente.
 
 ### Fase 7 — evaluación congelada, despliegue y cierre
 

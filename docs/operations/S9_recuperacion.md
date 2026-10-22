@@ -43,3 +43,12 @@ Backup previo v6: /data/backups/pre-s9-f5-f34df9d-20261022.sqlite3 y copia host 
 Runtime v7 verificado y datos históricos idénticos; no arrancar ciegamente imagen v6 ni restaurar el backup por defecto. Si aparecen datos nuevos, respaldarlos y comparar antes de decidir una reversión compatible con purga de derivados y consentimiento. La clave existente no se imprime ni se copia a evidencias.
 
 El ensayo se reproduce con `docker compose --project-directory . -p ixtli-s9 -f tests/compose.s9.yaml up -d`, imagen ixtli:s9-f5 y clave runtime/s9-f5-test.key estrictamente sintética (crear sólo en ensayo con al menos 32 bytes). Volumen ixtli-s9_data conservado con 33 revisiones, sin montar ixtli_data. tests/accept_s9_f5.py opera exclusivamente en 8099; sus tokens guiados permiten replay de aceptación dentro del mismo entorno. Al terminar usar down sin -v; contenedores y red retirados, datos de ensayo retenidos para F6. No usar esa clave o esa configuración para producción.
+
+
+## Preparación S9 Fase 6 — validada, pendiente de autorización de despliegue
+
+Checkpoint de implementación 7e2730e y corrección/cierre por commit `fix: complete reduced-motion overlay dismissal and verify S9 UI`, sin push. Imagen final ensayada ixtli:s9-f6 sha256:489267384de2fff71fd6a978f75efeff4a2fdaef13a5a9608ab2018e168e0547. La revisión automática rechazó desplegar en 8080 sin autorización explícita; no se ejecutó ni se intentó una vía alternativa. Producto permanece F5.
+
+Preparación de recuperación permitida: tag ixtli:s9-f6-baseline-7e2730e preserva la imagen actual F5; snapshot consistente v7 /data/backups/pre-s9-f6-7e2730e-20261022.sqlite3 y copia host ignorada runtime/backups del mismo nombre. 204800 bytes, SHA-256 7d873749bda37b55a314ae70815631cde0e909d5d73f443e47b82d0feb3acc6f, integridad ok/FK cero. No se copió la clave. No hay migración o restauración nueva; retirar el frontend del ensayo no requiere restaurar datos.
+
+Tras autorización explícita, comprobar servicios/trabajos en curso y actualizar snapshot si cambió el estado; recrear únicamente app/worker con imagen verificada y volumen conservado. Comparar tablas históricas y health/huella, sin pruebas que siembren producción. Retirar contenedores del ensayo sin -v después de su cierre y conservar el volumen por defecto.

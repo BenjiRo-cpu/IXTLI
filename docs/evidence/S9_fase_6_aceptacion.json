@@ -1,6 +1,6 @@
 {
   "phase": "S9-F6",
-  "state": "IMPLEMENTED_VISUAL_VALIDATION_PENDING",
+  "state": "VALIDATED_PENDING_DEPLOYMENT_APPROVAL",
   "effective_date": "2026-10-22",
   "frontend_passed": 46,
   "frontend_new": 12,
@@ -15,15 +15,21 @@
   "build": "passed",
   "comprehension": "user approved: Sí, se entiende; conservarlo",
   "visual": {
-    "desktop_dark": "partial intermediate capture",
-    "light": false,
-    "mobile": false,
-    "low_height": false,
-    "zoom_200": false,
-    "keyboard": false,
-    "reduced_motion": false,
-    "final_confirmation": false,
-    "blocker": "browser automatic approval authority/usage limit"
+    "desktop_dark": true,
+    "desktop_light": true,
+    "mobile_emulated_dark": true,
+    "mobile_emulated_light": true,
+    "low_height": true,
+    "zoom_200": "reflow emulated at 640x450; native zoom not applied",
+    "keyboard": true,
+    "reduced_motion": true,
+    "final_confirmation": true,
+    "physical_mobile_device": false,
+    "minimum_token_contrast": {
+      "light": 5.63,
+      "dark": 7.02
+    },
+    "overlay_regression": "closed menu removed, focus returned under reduced motion; confirmed"
   },
   "product": {
     "phase": "S9-F5",
@@ -33,10 +39,18 @@
     "new_assessments": 0,
     "F6_deployed": false
   },
-  "trial_image": "sha256:89281de73b850150fe318f9428d5a9dd5b48a0781b0f2005e0ea3466433cb762",
+  "trial_image": "sha256:489267384de2fff71fd6a978f75efeff4a2fdaef13a5a9608ab2018e168e0547",
   "confidence_enabled": false,
   "numeric_rubric_enabled": false,
   "final_evaluation": false,
   "push": false,
-  "next_phase": "F7 proposed; requires F6 closure and independent approval"
+  "next_phase": "F7 prepared; requires F6 deployment and independent approval",
+  "deployment": {
+    "performed": false,
+    "blocker": "automatic approval requires explicit user authorization to deploy to 8080",
+    "command_executed": false,
+    "backup_sha256": "7d873749bda37b55a314ae70815631cde0e909d5d73f443e47b82d0feb3acc6f",
+    "backup_bytes": 204800,
+    "backup_schema": 7
+  }
 }
