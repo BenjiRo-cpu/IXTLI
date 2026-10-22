@@ -1,6 +1,6 @@
 # S9 — confianza y prioridad técnica experimental
 
-Preparado el 22/10/2026, America/Mexico_City. Fases 0 y 1 autorizadas y verificadas; Fases 2–7 requieren aprobación por fase. Periodo técnico original: 6–13 de noviembre; no acredita ejecución futura ni horas. Base funcional: `89afaea8693d835112e74f56ed40bd3a6cbd27af`.
+Preparado el 22/10/2026, America/Mexico_City. Fases 0–2 autorizadas y verificadas; Fases 3–7 requieren aprobación por fase. Periodo técnico original: 6–13 de noviembre; no acredita ejecución futura ni horas. Base funcional: `89afaea8693d835112e74f56ed40bd3a6cbd27af`.
 
 ## Alcance y autoridad
 
@@ -43,6 +43,8 @@ Crear al menos 360 casos etiquetados, 180 desarrollo/90 calibración/90 evaluaci
 Incluir seis capacidades, información no riesgosa, fechas antiguas, duplicados, dependencia, contradicciones y cobertura parcial. Si un estrato carece de soporte, deberá abstenerse; no ampliar el corpus final después de ver sus errores para acreditar el mismo gate. Un nuevo experimento requiere versión y nueva evaluación no usada para ajustar.
 
 Commit: `test: add independent S9 calibration and evaluation corpus`.
+
+Salida realizada: [acta F2](../evidence/S9_fase_2_2026-10-22.md), 360 casos más 16 supplemental, [protocolo congelado](S9_corpus_protocolo.md) y auditoría/reproducción con 58 pruebas nuevas. 634 mismos casos backend por entorno y 34 frontend. Dos estratos no estimables por ausencia de clase negativa; sin ajuste/métricas finales. [F3 preparada](S9_fase_3_confianza.md), pendiente de aprobación.
 
 ### Fase 3 — confianza experimental
 

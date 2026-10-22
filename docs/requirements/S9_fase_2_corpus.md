@@ -1,6 +1,6 @@
 # S9 Fase 2 — corpus y protocolo experimental
 
-Propuesta preparada el 22/10/2026 tras contratos de F1. **Pendiente de aprobación; no se creó ni etiquetó el corpus.** [Plan S9](S9_plan_desarrollo.md), [interpretación](S9_interpretacion.md) y [acta F1](../evidence/S9_fase_1_2026-10-22.md).
+Propuesta preparada el 22/10/2026 tras contratos de F1, autorizada mediante «Arranca fase 2» e implementada ese día. **Verificada; Fase 3 pendiente de aprobación.** [Plan S9](S9_plan_desarrollo.md), [interpretación](S9_interpretacion.md) y [acta F1](../evidence/S9_fase_1_2026-10-22.md). Los criterios originales se conservan abajo; resultados en [acta F2](../evidence/S9_fase_2_2026-10-22.md).
 
 ## Entrega propuesta
 
@@ -29,3 +29,5 @@ Protocolo de evaluación previsto: baseline constante con prevalencia de desarro
 - Sin corpus real, contraseñas, credenciales ni copias de bases; no se invocan AWS/proveedores o modelos.
 - Pruebas backend/frontend y documentación; commit `test: add independent S9 calibration and evaluation corpus`; grafo y Notion actualizados.
 - F3 preparada para su aprobación, sin entrenamiento/calibración automática como parte de F2.
+
+Salida realizada: 360 casos/360 familias y 16 supplemental, particiones 180/90/90, hashes/reproducción y 58 pruebas nuevas. Suite final: 634 mismos casos backend Windows/Linux y 34 frontend. [Protocolo congelado](S9_corpus_protocolo.md), [aceptación](../evidence/S9_fase_2_aceptacion.json) y [propuesta F3](S9_fase_3_confianza.md). Dos estratos sin clase negativa deberán abstenerse; no se forzó su soporte. No se ajustaron probabilidades ni se calcularon métricas finales.

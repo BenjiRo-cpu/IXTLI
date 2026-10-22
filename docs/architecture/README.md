@@ -124,3 +124,9 @@ S8 cerrada técnicamente en su alcance sintético después de aceptación API/wo
 `assessment_contracts.py` incorpora modelos estrictos de referencias, hallazgos, componentes opcionales y evaluación experimental. Valida recurso/capacidad/operación/plan, identidad estable, fechas y disponibilidad; no extrae evidencia, verifica HMAC/consentimiento ni calcula probabilidades o riesgo. Los 18 códigos separan información, observaciones revisables e incertidumbre. Sólo revisables pueden representar una prioridad futura; B sigue null y current_posture UNKNOWN.
 
 Ningún módulo operativo los importa todavía. API/worker, envelope firmado, catálogo v5, workflow v2, SQLite v6 y UI mantienen el comportamiento S8; no hay endpoint assessment ni perfil entrenado. [Interpretación](../requirements/S9_interpretacion.md), [acta F1](../evidence/S9_fase_1_2026-10-22.md) y [propuesta F2](../requirements/S9_fase_2_corpus.md). La futura integración deberá comprobar evidencia/políticas/retención además de la forma del contrato.
+
+## Corpus experimental S9 — Fase 2 offline
+
+`corpus_audit.py` y `scripts/build_s9_corpus.py` incorporan auditoría/reproducción stdlib de 360 casos sintéticos separados en inputs/oráculo/manifest, protocolo y freeze, más 16 supplemental fuera del ajuste. No están integrados en API/worker/UI ni entrenan un modelo. La proyección experimental declara independencia simulada, no la atribuye a exports existentes; los datos no demuestran riesgo o postura actual.
+
+[Protocolo](../requirements/S9_corpus_protocolo.md), [acta F2](../evidence/S9_fase_2_2026-10-22.md) y [F3 propuesta](../requirements/S9_fase_3_confianza.md). Dos estratos de desarrollo carecen de clase negativa y exigirán abstención. Los hashes/control de particiones no sustituyen revisión experta ni garantizan calibración. Producción conserva catálogo v5, workflow v2, SQLite v6 y worker sin red.

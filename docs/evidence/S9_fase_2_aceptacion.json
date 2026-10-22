@@ -1,0 +1,102 @@
+{
+  "cases": 360,
+  "development_support": {
+    "asset_correlation:corroborated": {
+      "estimable": true,
+      "families": 15,
+      "negative": 1,
+      "positive": 14
+    },
+    "asset_correlation:single": {
+      "estimable": true,
+      "families": 15,
+      "negative": 3,
+      "positive": 12
+    },
+    "certificates_ct:corroborated": {
+      "estimable": true,
+      "families": 15,
+      "negative": 2,
+      "positive": 13
+    },
+    "certificates_ct:single": {
+      "estimable": true,
+      "families": 15,
+      "negative": 2,
+      "positive": 13
+    },
+    "email_posture:corroborated": {
+      "estimable": true,
+      "families": 15,
+      "negative": 1,
+      "positive": 14
+    },
+    "email_posture:single": {
+      "estimable": true,
+      "families": 15,
+      "negative": 5,
+      "positive": 10
+    },
+    "identity_exposure:corroborated": {
+      "estimable": false,
+      "families": 15,
+      "negative": 0,
+      "positive": 15
+    },
+    "identity_exposure:single": {
+      "estimable": true,
+      "families": 15,
+      "negative": 3,
+      "positive": 12
+    },
+    "indexed_services:corroborated": {
+      "estimable": false,
+      "families": 15,
+      "negative": 0,
+      "positive": 15
+    },
+    "indexed_services:single": {
+      "estimable": true,
+      "families": 15,
+      "negative": 2,
+      "positive": 13
+    },
+    "repository_signals:corroborated": {
+      "estimable": true,
+      "families": 15,
+      "negative": 1,
+      "positive": 14
+    },
+    "repository_signals:single": {
+      "estimable": true,
+      "families": 15,
+      "negative": 2,
+      "positive": 13
+    }
+  },
+  "evaluation_metrics_computed": false,
+  "execution_date": "2026-10-22",
+  "families": 360,
+  "fit_performed": false,
+  "freeze_sha256": "39c7b3245b5995d783c77b9dcea40b0e3df65c4055618d594cbebc264af2e7a1",
+  "partitions": {
+    "calibration": 90,
+    "development": 180,
+    "evaluation": 90
+  },
+  "supplemental": {
+    "eligibility": 8,
+    "invalid": 8
+  },
+  "verification": {
+    "backend_linux_same_cases": 634,
+    "backend_windows": 634,
+    "frontend": 34,
+    "frontend_build": "passed-cache-reused",
+    "historical_tables_identical": 9,
+    "new_corpus_tests": 58,
+    "runtime_changed": false,
+    "schema_version": 6
+  },
+  "version": "s9-corpus-v1"
+}
