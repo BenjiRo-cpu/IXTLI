@@ -1,5 +1,7 @@
 """HTTP acceptance restricted to the isolated ixtli-s9 port. No production writes."""
 import json
+import argparse
+import re
 import time
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
@@ -28,7 +30,8 @@ def wait(ident):
     raise AssertionError('Isolated review timed out')
 
 
-def main():
+def main(run_id='baseline'):
+    assert re.fullmatch(r'[a-z0-9-]{1,40}', run_id), 'Invalid isolated acceptance run ID'
     health=call('/api/health')
     assert health['assessment']['version']=='assessment-persistence-v1'
     assert not health['assessment']['confidence_enabled'] and not health['assessment']['numeric_rubric_enabled']
@@ -39,7 +42,7 @@ def main():
         auth=call('/api/authorizations',authbody)
         for scenario,conclusion in [('positive','FOUND'),('negative','NO_SIGNAL'),('ambiguous','UNKNOWN')]:
             body={'authorization_id':auth['id'],'asset':asset,'operation':operation,'scenario':scenario}
-            if operation=='guided_review': body['idempotency_key']=f's9-{ASSETS.index(asset)}-{scenario}'
+            if operation=='guided_review': body['idempotency_key']=f's9-{run_id}-{ASSETS.index(asset)}-{scenario}'
             queued=call('/api/jobs',body)
             wait(queued['id'])
             result=call('/api/jobs/'+queued['id']+'/assessment')
@@ -59,4 +62,7 @@ def main():
         'guided_replay_reuses_job':True,'external_provider_used':False},sort_keys=True))
 
 
-if __name__=='__main__': main()
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--run-id', default='baseline', help='Unique namespace when retaining the isolated volume')
+    main(parser.parse_args().run_id)
