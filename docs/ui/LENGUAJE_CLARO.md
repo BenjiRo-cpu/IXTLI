@@ -104,3 +104,19 @@ Para volver al estado anterior conservando historia, revertir esos tres commits 
 La presentación valida metadatos tipados, cobertura, fechas y conteos. Una negativa parcial, un detalle ausente o versión desconocida no se convierten en resultado favorable. La decisión y el permiso siguen en backend. Las fechas de ejecución, exportación, corte y observación tienen etiquetas distintas.
 
 12 pruebas de presentación, 10 SSR y puente con los 18 resultados API/worker correctos. Usuario aprobó «Sí, conservar este lenguaje» en ronda conjunta. [Acta, capturas y límites](../evidence/S7_fase_4_2026-10-21.md). Este apartado actualiza el estado posterior; los registros anteriores son evidencia histórica.
+
+## Ampliación S8 — revisión guiada, 21/10/2026
+
+| Concepto técnico | Texto de uso | Límite |
+| --- | --- | --- |
+| guided_review | Revisión guiada | Un recurso exacto, datos de demostración |
+| Selección individual/guiada | Cómo quieres revisar | El flujo necesita su consentimiento específico |
+| workflow_steps COMPLETED | N de M comprobaciones terminadas | Avance real, no porcentaje inventado |
+| Referencias a pasos | Lo que se revisó | Cada explicación corresponde a evidencia vigente |
+| scripted-context-v1 | Decisiones simuladas | No modelo real ni autorización otorgada por él |
+| Presupuesto del proveedor | Unidades y coste simulados, en Vista técnica | No cargos ni precio AWS |
+| Resultado incompleto/expirado | No contamos con todas las comprobaciones vigentes para explicar una conclusión | No equivale a ausencia de problemas |
+
+Los eventos WORKFLOW_OBSERVE/PLAN/VALIDATE/EXECUTE/EVALUATE/FINALIZE se describen como avances de la revisión guiada, sin copiar códigos al Historial cotidiano. Motivos de detención tienen explicación neutral; desconocidos remiten a Vista técnica sin exponer mensajes arbitrarios.
+
+34 tests frontend: 12 presentación, 10 SSR individual y 12 guiados/intención. Puente con 15 resultados reales API/worker y 15 fixtures v1 derivados; estos últimos no son ejecuciones históricas. Usuario aprobó «Sí, se entiende; conservarlo». Capturas, dos rondas y límites en el [acta Fase 7](../evidence/S8_fase_7_2026-10-21.md). Este registro no reemplaza las pruebas históricas anteriores.

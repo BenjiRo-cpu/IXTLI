@@ -1,0 +1,582 @@
+{
+  "executed_at_utc": "2026-10-21T23:51:10.528591+00:00",
+  "project": "ixtli-s8-f7-accept",
+  "migration_rehearsal": {
+    "all_historical_tables_unchanged": {
+      "jobs": true,
+      "events": true,
+      "evidence": true,
+      "authorizations": true,
+      "approvals": true,
+      "workflow_runs": true,
+      "workflow_steps": true,
+      "workflow_reservations": true,
+      "inference_decisions": true
+    },
+    "migration": "v6-preserved",
+    "jobs_before": 38
+  },
+  "scenarios": [
+    {
+      "asset": "demo.example.test",
+      "scenario": "positive",
+      "expected": "FOUND",
+      "provider_calls": 4,
+      "reserved_tokens": 8192,
+      "reserved_cost_micro_usd": 16384,
+      "declared_usage": [
+        {
+          "cost_micro_usd": 688,
+          "input_tokens": 201,
+          "output_tokens": 143
+        },
+        {
+          "cost_micro_usd": 842,
+          "input_tokens": 276,
+          "output_tokens": 145
+        },
+        {
+          "cost_micro_usd": 1002,
+          "input_tokens": 344,
+          "output_tokens": 157
+        },
+        {
+          "cost_micro_usd": 1132,
+          "input_tokens": 415,
+          "output_tokens": 151
+        }
+      ],
+      "observed": "FOUND",
+      "tool_calls": 4
+    },
+    {
+      "asset": "demo.example.test",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL",
+      "provider_calls": 4,
+      "reserved_tokens": 8192,
+      "reserved_cost_micro_usd": 16384,
+      "declared_usage": [
+        {
+          "cost_micro_usd": 696,
+          "input_tokens": 205,
+          "output_tokens": 143
+        },
+        {
+          "cost_micro_usd": 858,
+          "input_tokens": 284,
+          "output_tokens": 145
+        },
+        {
+          "cost_micro_usd": 1026,
+          "input_tokens": 356,
+          "output_tokens": 157
+        },
+        {
+          "cost_micro_usd": 1164,
+          "input_tokens": 431,
+          "output_tokens": 151
+        }
+      ],
+      "observed": "NO_SIGNAL",
+      "tool_calls": 4
+    },
+    {
+      "asset": "demo.example.test",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN",
+      "provider_calls": 4,
+      "reserved_tokens": 8192,
+      "reserved_cost_micro_usd": 16384,
+      "declared_usage": [
+        {
+          "cost_micro_usd": 690,
+          "input_tokens": 203,
+          "output_tokens": 142
+        },
+        {
+          "cost_micro_usd": 848,
+          "input_tokens": 280,
+          "output_tokens": 144
+        },
+        {
+          "cost_micro_usd": 1012,
+          "input_tokens": 350,
+          "output_tokens": 156
+        },
+        {
+          "cost_micro_usd": 1148,
+          "input_tokens": 423,
+          "output_tokens": 151
+        }
+      ],
+      "observed": "UNKNOWN",
+      "tool_calls": 4
+    },
+    {
+      "asset": "api.demo.example.test",
+      "scenario": "positive",
+      "expected": "FOUND",
+      "provider_calls": 4,
+      "reserved_tokens": 8192,
+      "reserved_cost_micro_usd": 16384,
+      "declared_usage": [
+        {
+          "cost_micro_usd": 704,
+          "input_tokens": 205,
+          "output_tokens": 147
+        },
+        {
+          "cost_micro_usd": 858,
+          "input_tokens": 280,
+          "output_tokens": 149
+        },
+        {
+          "cost_micro_usd": 1018,
+          "input_tokens": 348,
+          "output_tokens": 161
+        },
+        {
+          "cost_micro_usd": 1148,
+          "input_tokens": 419,
+          "output_tokens": 155
+        }
+      ],
+      "observed": "FOUND",
+      "tool_calls": 4
+    },
+    {
+      "asset": "api.demo.example.test",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL",
+      "provider_calls": 4,
+      "reserved_tokens": 8192,
+      "reserved_cost_micro_usd": 16384,
+      "declared_usage": [
+        {
+          "cost_micro_usd": 712,
+          "input_tokens": 209,
+          "output_tokens": 147
+        },
+        {
+          "cost_micro_usd": 874,
+          "input_tokens": 288,
+          "output_tokens": 149
+        },
+        {
+          "cost_micro_usd": 1042,
+          "input_tokens": 360,
+          "output_tokens": 161
+        },
+        {
+          "cost_micro_usd": 1180,
+          "input_tokens": 435,
+          "output_tokens": 155
+        }
+      ],
+      "observed": "NO_SIGNAL",
+      "tool_calls": 4
+    },
+    {
+      "asset": "api.demo.example.test",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN",
+      "provider_calls": 4,
+      "reserved_tokens": 8192,
+      "reserved_cost_micro_usd": 16384,
+      "declared_usage": [
+        {
+          "cost_micro_usd": 706,
+          "input_tokens": 207,
+          "output_tokens": 146
+        },
+        {
+          "cost_micro_usd": 864,
+          "input_tokens": 284,
+          "output_tokens": 148
+        },
+        {
+          "cost_micro_usd": 1028,
+          "input_tokens": 354,
+          "output_tokens": 160
+        },
+        {
+          "cost_micro_usd": 1164,
+          "input_tokens": 427,
+          "output_tokens": 155
+        }
+      ],
+      "observed": "UNKNOWN",
+      "tool_calls": 4
+    },
+    {
+      "asset": "192.0.2.10",
+      "scenario": "positive",
+      "expected": "FOUND",
+      "provider_calls": 3,
+      "reserved_tokens": 6144,
+      "reserved_cost_micro_usd": 12288,
+      "declared_usage": [
+        {
+          "cost_micro_usd": 628,
+          "input_tokens": 178,
+          "output_tokens": 136
+        },
+        {
+          "cost_micro_usd": 788,
+          "input_tokens": 253,
+          "output_tokens": 141
+        },
+        {
+          "cost_micro_usd": 918,
+          "input_tokens": 324,
+          "output_tokens": 135
+        }
+      ],
+      "observed": "FOUND",
+      "tool_calls": 3
+    },
+    {
+      "asset": "192.0.2.10",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL",
+      "provider_calls": 3,
+      "reserved_tokens": 6144,
+      "reserved_cost_micro_usd": 12288,
+      "declared_usage": [
+        {
+          "cost_micro_usd": 636,
+          "input_tokens": 182,
+          "output_tokens": 136
+        },
+        {
+          "cost_micro_usd": 804,
+          "input_tokens": 261,
+          "output_tokens": 141
+        },
+        {
+          "cost_micro_usd": 942,
+          "input_tokens": 336,
+          "output_tokens": 135
+        }
+      ],
+      "observed": "NO_SIGNAL",
+      "tool_calls": 3
+    },
+    {
+      "asset": "192.0.2.10",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN",
+      "provider_calls": 3,
+      "reserved_tokens": 6144,
+      "reserved_cost_micro_usd": 12288,
+      "declared_usage": [
+        {
+          "cost_micro_usd": 630,
+          "input_tokens": 180,
+          "output_tokens": 135
+        },
+        {
+          "cost_micro_usd": 794,
+          "input_tokens": 257,
+          "output_tokens": 140
+        },
+        {
+          "cost_micro_usd": 930,
+          "input_tokens": 330,
+          "output_tokens": 135
+        }
+      ],
+      "observed": "UNKNOWN",
+      "tool_calls": 3
+    },
+    {
+      "asset": "repo:synthetic/demo",
+      "scenario": "positive",
+      "expected": "FOUND",
+      "provider_calls": 2,
+      "reserved_tokens": 4096,
+      "reserved_cost_micro_usd": 8192,
+      "declared_usage": [
+        {
+          "cost_micro_usd": 618,
+          "input_tokens": 166,
+          "output_tokens": 143
+        },
+        {
+          "cost_micro_usd": 748,
+          "input_tokens": 239,
+          "output_tokens": 135
+        }
+      ],
+      "observed": "FOUND",
+      "tool_calls": 2
+    },
+    {
+      "asset": "repo:synthetic/demo",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL",
+      "provider_calls": 2,
+      "reserved_tokens": 4096,
+      "reserved_cost_micro_usd": 8192,
+      "declared_usage": [
+        {
+          "cost_micro_usd": 626,
+          "input_tokens": 170,
+          "output_tokens": 143
+        },
+        {
+          "cost_micro_usd": 764,
+          "input_tokens": 247,
+          "output_tokens": 135
+        }
+      ],
+      "observed": "NO_SIGNAL",
+      "tool_calls": 2
+    },
+    {
+      "asset": "repo:synthetic/demo",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN",
+      "provider_calls": 2,
+      "reserved_tokens": 4096,
+      "reserved_cost_micro_usd": 8192,
+      "declared_usage": [
+        {
+          "cost_micro_usd": 620,
+          "input_tokens": 168,
+          "output_tokens": 142
+        },
+        {
+          "cost_micro_usd": 756,
+          "input_tokens": 243,
+          "output_tokens": 135
+        }
+      ],
+      "observed": "UNKNOWN",
+      "tool_calls": 2
+    },
+    {
+      "asset": "identity:synthetic/persona-01",
+      "scenario": "positive",
+      "expected": "FOUND",
+      "provider_calls": 1,
+      "reserved_tokens": 2048,
+      "reserved_cost_micro_usd": 4096,
+      "declared_usage": [
+        {
+          "cost_micro_usd": 590,
+          "input_tokens": 159,
+          "output_tokens": 136
+        }
+      ],
+      "observed": "FOUND",
+      "tool_calls": 1
+    },
+    {
+      "asset": "identity:synthetic/persona-01",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL",
+      "provider_calls": 1,
+      "reserved_tokens": 2048,
+      "reserved_cost_micro_usd": 4096,
+      "declared_usage": [
+        {
+          "cost_micro_usd": 598,
+          "input_tokens": 163,
+          "output_tokens": 136
+        }
+      ],
+      "observed": "NO_SIGNAL",
+      "tool_calls": 1
+    },
+    {
+      "asset": "identity:synthetic/persona-01",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN",
+      "provider_calls": 1,
+      "reserved_tokens": 2048,
+      "reserved_cost_micro_usd": 4096,
+      "declared_usage": [
+        {
+          "cost_micro_usd": 594,
+          "input_tokens": 161,
+          "output_tokens": 136
+        }
+      ],
+      "observed": "UNKNOWN",
+      "tool_calls": 1
+    }
+  ],
+  "restart_persistence": "PASS",
+  "idempotency_replayed": true,
+  "changed_request_rejected": true,
+  "missing_consent_rejected": true,
+  "queued_cancellation": "PASS",
+  "database": {
+    "integrity": "ok",
+    "fk": 0,
+    "workflow_runs": 16,
+    "raw_canaries_absent": true
+  },
+  "egress_errno": {
+    "app": 1,
+    "worker": 101
+  },
+  "provider_calls": 42,
+  "reserved_cost_micro_usd": 172032,
+  "individual_scenarios": [
+    {
+      "operation": "asset_discovery",
+      "scenario": "positive",
+      "expected": "FOUND"
+    },
+    {
+      "operation": "asset_discovery",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL"
+    },
+    {
+      "operation": "asset_discovery",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN"
+    },
+    {
+      "operation": "certificate_evidence",
+      "scenario": "positive",
+      "expected": "FOUND"
+    },
+    {
+      "operation": "certificate_evidence",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL"
+    },
+    {
+      "operation": "certificate_evidence",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN"
+    },
+    {
+      "operation": "email_posture",
+      "scenario": "positive",
+      "expected": "FOUND"
+    },
+    {
+      "operation": "email_posture",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL"
+    },
+    {
+      "operation": "email_posture",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN"
+    },
+    {
+      "operation": "indexed_services",
+      "scenario": "positive",
+      "expected": "FOUND"
+    },
+    {
+      "operation": "indexed_services",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL"
+    },
+    {
+      "operation": "indexed_services",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN"
+    },
+    {
+      "operation": "identity_exposure",
+      "scenario": "positive",
+      "expected": "FOUND"
+    },
+    {
+      "operation": "identity_exposure",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL"
+    },
+    {
+      "operation": "identity_exposure",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN"
+    },
+    {
+      "operation": "repository_signals",
+      "scenario": "positive",
+      "expected": "FOUND"
+    },
+    {
+      "operation": "repository_signals",
+      "scenario": "negative",
+      "expected": "NO_SIGNAL"
+    },
+    {
+      "operation": "repository_signals",
+      "scenario": "ambiguous",
+      "expected": "UNKNOWN"
+    }
+  ],
+  "real_aws_calls": 0,
+  "production_seeded": false,
+  "presentation_bridge": {
+    "actual_guided_api_results": 15,
+    "expected_conclusions_rendered": 15,
+    "derived_v1_fixtures": 15,
+    "note": "Derived v1 fixtures are presentation tests, not historical executions."
+  },
+  "suites": {
+    "backend_windows": 469,
+    "backend_linux_same_cases": 469,
+    "presentation": 12,
+    "individual_ssr": 10,
+    "guided_presentation_ssr_intent": 12,
+    "frontend_total": 34,
+    "build": "TypeScript/Vite 7.3.7 Docker PASS",
+    "npm_audit_reported_vulnerabilities_after_patch": 0
+  },
+  "ui_checks": {
+    "lost_creation_response_retry": "one workflow before/after UI retry",
+    "keyboard_cancellation": "PASS; focus returned to selected result button",
+    "scope_change_clears_consent": true,
+    "appearance_keeps_consent": true,
+    "disconnect_reconnect_keeps_form_and_consent": true,
+    "keyboard_typeahead_escape": true,
+    "technical_summary_selection_and_focus": true,
+    "desktop_and_mobile_both_themes": "PASS",
+    "low_window_and_2x_reflow": "720x500 emulated reflow, not native zoom certification",
+    "reduced_motion": "reflection display none; stage animation none",
+    "svg_node_id_before_after_polls": [
+      13,
+      13
+    ],
+    "user_comprehension": "Sí, se entiende; conservarlo",
+    "visual_rounds": 2
+  },
+  "production_verification": {
+    "port": 8080,
+    "http": 200,
+    "healthy": true,
+    "migrations": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "all_nine_historical_tables_unchanged": true,
+    "integrity": "ok",
+    "foreign_key_violations": 0,
+    "jobs": 38,
+    "events": 141,
+    "evidence": 0,
+    "authorizations": 18,
+    "approvals": 18,
+    "workflow_runs": 0,
+    "inference_decisions": 0,
+    "worker_network": "none",
+    "real_provider_enabled": false,
+    "image": "sha256:5417637c534ea576d7144c8de6786331ab15e4ae692380c6da9c35e50fd966f7"
+  }
+}

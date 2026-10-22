@@ -1,6 +1,6 @@
 # Semanas 7 y 8 — plan de desarrollo por fases
 
-Preparación y ejecución efectiva: 21/10/2026, America/Mexico_City. Fases 0–6 completadas técnicamente; Fase 7 pendiente de aprobación. El usuario autorizó cada incremento, incluida Fase 6. S8 completa todavía está en curso.
+Preparación y ejecución efectiva: 21/10/2026, America/Mexico_City. Fases 0–7 completadas técnicamente; usuario autorizó cada incremento y aprobó comprensión de la interfaz guiada. S7 y S8 cerradas técnicamente dentro del alcance sintético.
 
 ## Fuentes, calendario y alcance
 
@@ -103,11 +103,11 @@ Salida verificada: [acta Fase 6](../evidence/S8_fase_6_2026-10-21.md), proveedor
 4. Verificar suites, compilación, Docker y ronda visual conjunta; corregir hallazgos y confirmar en segunda ronda.
 5. Actualizar reporte técnico S8, documentación, grafo y puntos de recuperación. No publicar sin instrucción.
 
-Salida: revisión guiada sintética acotada, trazable y recuperable. Commits sugeridos: `feat: integrate guided reviews into the plain-language UI`, `test: verify and document bounded S8 reviews`.
+Salida verificada: [acta Fase 7](../evidence/S8_fase_7_2026-10-21.md), revisión guiada sintética integrada en UI, 469 mismos casos backend por entorno, 34 frontend, 15 workflows y 18 individuales Docker, presentación real e históricos preservados. Comprensión aprobada. Commits `cb80c0b`, `b45696e` y cierre documental (consultar git log).
 
 ## Matriz de trazabilidad y aceptación
 
-| Requisito | Fase | Evidencia de salida | Estado al cerrar Fase 6 |
+| Requisito | Fase | Evidencia de salida | Estado al cerrar Fase 7 |
 | --- | --- | --- | --- |
 | Línea base y recuperación | 0 | Suites existentes, integridad/hash del backup, guía y commit | Verificado; ver acta de Fase 0 |
 | Alcance exacto de identidad/repositorio | 1 | Rechazos de permiso, catálogo versionado, compatibilidad | Verificado; commit 2d4291f y acta Fase 1 |
@@ -117,8 +117,8 @@ Salida: revisión guiada sintética acotada, trazable y recuperable. Commits sug
 | Política externa y presupuestos | 5 | Denegación de pasos ilegales y reservas antes de llamadas | Verificado con límites simulados, sin proveedor |
 | Persistencia/reclamación | 5 | Migración v5, fencing, cancelación e idempotencia tras caída | Verificado; ver acta Fase 5 |
 | Inferencia simulada/conector | 6 | Proveedor contextual, fixtures adversariales, stubs Converse y SQLite v6 | Verificado; acta Fase 6, sin AWS real |
-| S8 integrada | 7 | Flujo guiado, referencias, límites, regresión y ronda visual | Pendiente |
+| S8 integrada | 7 | Flujo guiado, referencias, límites, regresión y ronda visual | Verificado; acta Fase 7 y comprensión aprobada |
 
-## Puerta de entrada a Fase 7
+## Cierre del alcance S7/S8
 
-La [integración de Fase 7](S8_fase_7_integracion.md) está preparada para aprobación explícita. Fase 6 cerró simulación contextual, migración v6 y contrato Converse con stubs, 469 casos backend por entorno y 22 frontend; sin SDK ni llamadas AWS reales. Confirmar checkpoint y preservar otro respaldo antes de integrar la interfaz guiada. S8 sigue en curso.
+[Integración de Fase 7](S8_fase_7_integracion.md) autorizada, implementada, desplegada y verificada. Nueve tablas anteriores intactas, SQLite v6 sin nueva migración, worker sin red y ningún proveedor AWS real. Fechas originales del cronograma conservadas; ejecución efectiva y evidencias en las actas. No se inicia S9 ni se habilita ingesta real por este cierre.

@@ -1,6 +1,6 @@
-# S8 — Fase 7 preparada para aprobación
+# S8 — Fase 7 implementada y verificada
 
-Preparada el 21/10/2026 después de [Fase 6](../evidence/S8_fase_6_2026-10-21.md). **No autorizada ni implementada.** S8 permanece en curso hasta verificar esta integración.
+Autorizada mediante «Fase 7» y verificada el 21/10/2026. Usuario aprobó comprensión: «Sí, se entiende; conservarlo». [Acta técnica](../evidence/S8_fase_7_2026-10-21.md): 469 casos backend por entorno, 34 frontend y 15 guiados/18 individuales Docker con históricos intactos. **S8 cerrada técnicamente dentro de su alcance sintético.** Se conservan abajo los criterios originales como trazabilidad.
 
 ## Resultado
 
@@ -19,4 +19,4 @@ Integrar la revisión guiada sintética en la interfaz existente de 8080, conser
 9. Regresión Windows/Linux, frontend y build; aceptación Docker sobre copia v6. Desplegar sin pruebas sembradas en producción, comparar históricos, salud/red y persistencia. No restaurar backups como parte de despliegue.
 10. Actualizar DESIGN.md, vocabulario, arquitectura, README, acta/reporte técnico Notion y grafo. Crear commits locales por cambios verificables, sin push. Declarar S8 cerrada sólo al cumplir aceptación y registrar los límites de verificación.
 
-Commits propuestos: `feat: integrate guided reviews into the plain-language UI` y `test: verify and document bounded S8 reviews`. No existen todavía. Un proveedor AWS real requiere otro alcance explícito: transporte/SDK fijado, modelo/región, precio vigente y tokenización, privacidad, IAM, egreso y consentimiento.
+Commits locales: `cb80c0b` UI, `b45696e` parche Vite y cierre `test: verify and document bounded S8 reviews` (resolver hash con git log). Sin push. Un proveedor AWS real requiere otro alcance explícito: transporte/SDK fijado, modelo/región, precio vigente y tokenización, privacidad, IAM, egreso y consentimiento.

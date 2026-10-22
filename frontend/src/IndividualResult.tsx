@@ -1,14 +1,14 @@
 import {SelectField} from './SelectField';
 import {evaluationLabel,categoryName,metadataExplanation,resourceLabel,asRecord,capabilityName,checkName,conclusion,coverageName,eventDescription,formatDate,readResult,reasonDescription,resultSummary,serviceName,stateName,text,type AuditEvent,type Health,type Job} from './presentation';
-export function IndividualResult({job}:{job:Job}){
+export function IndividualResult({job,withinGuided=false}:{job:Job;withinGuided?:boolean}){
   const parsed=readResult(job.result),details=parsed.details;
   const rows=details?.kind==='email_posture'?details.checks:details?.kind==='indexed_services'?details.services:null;
   return <section className="friendly-result" aria-label="Explicación del resultado">
-    <div className="job-heading"><h2>{capabilityName(job.operation??'')}</h2><span className="tag">{stateName(job.state)}</span></div>
+    {!withinGuided&&<><div className="job-heading"><h2>{capabilityName(job.operation??'')}</h2><span className="tag">{stateName(job.state)}</span></div>
     <p className="resource-name">{resourceLabel(job.asset||text(parsed.envelope?.asset))}</p>
-    <p className="result-conclusion" role="status" aria-live="polite">{resultSummary(job)}</p>
+    <p className="result-conclusion" role="status" aria-live="polite">{resultSummary(job)}</p></>}
     {parsed.adapter&&(!Array.isArray(rows)||rows.length===0)&&<p>{reasonDescription(text(parsed.adapter.reason))}</p>}
-    <dl className="result-dates"><div><dt>Inicio de la evaluación</dt><dd>{formatDate(job.created_at)}</dd></div>{parsed.envelope&&<div><dt>Exportación del ejemplo</dt><dd>{formatDate(parsed.envelope.observed_at)}</dd></div>}{parsed.envelope?.as_of!=null&&<div><dt>Información considerada hasta</dt><dd>{formatDate(parsed.envelope.as_of)}</dd></div>}</dl>
+    <dl className="result-dates">{!withinGuided&&<div><dt>Inicio de la evaluación</dt><dd>{formatDate(job.created_at)}</dd></div>}{parsed.envelope&&<div><dt>Exportación del ejemplo</dt><dd>{formatDate(parsed.envelope.observed_at)}</dd></div>}{parsed.envelope?.as_of!=null&&<div><dt>Información considerada hasta</dt><dd>{formatDate(parsed.envelope.as_of)}</dd></div>}</dl>
     {details&&<p>{coverageName(text(details.coverage))}</p>}
     {Array.isArray(rows)&&rows.length>0&&<ul className="friendly-checks">{rows.map((value,index)=>{const row=asRecord(value)!;return <li key={index}>
       <h3>{details?.kind==='email_posture'?checkName(text(row.kind)):serviceName(text(row.service))}</h3><p className="check-conclusion">{conclusion(text(row.status))}</p><p>{reasonDescription(text(row.reason))}</p>

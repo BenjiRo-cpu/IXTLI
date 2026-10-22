@@ -14,7 +14,7 @@ Un MVP local con resultados en lenguaje cotidiano y una vista técnica para prof
 
 [Comenzar](#arranque-local) · [Interfaz](#una-identidad-propia) · [Arquitectura](#del-permiso-a-la-evidencia) · [Desarrollo agéntico](#cómo-construimos-ixtli) · [Documentación](#explora-el-proyecto)
 
-**6 capacidades** &nbsp; / &nbsp; **18 individuales + 15 guiados** &nbsp; / &nbsp; **469 pruebas backend + 22 frontend**
+**6 capacidades** &nbsp; / &nbsp; **18 individuales + 15 guiados** &nbsp; / &nbsp; **469 pruebas backend + 34 frontend**
 
 </div>
 
@@ -51,7 +51,7 @@ La versión actual implementa ese recorrido con conjuntos sintéticos propios. P
 | **Servicios registrados** | Examina servicios y tecnologías reportados en conjuntos sintéticos. | Puerto, transporte, versión reportada y conflictos; no comprueba CVE ni exposición actual. |
 | **Exposición de identidades** | Explica metadatos de exposición de una identidad de ejemplo, sin contraseñas ni comprobación de acceso actual. | Categorías, fechas, cobertura y permiso exclusivo para esa identidad. |
 | **Señales en repositorios** | Detecta señales en archivos sintéticos en memoria y oculta valores antes de guardar evidencia. | Metadatos redactados y huellas privadas; no clona repositorios ni valida credenciales. |
-| **Orquestación acotada · API** | Coordina revisiones compatibles con propuestas guionadas contextuales y validación determinista externa. | Permiso guiado independiente, evidencia, reservas y decisiones persistentes. Interfaz guiada en Fase 7; sin modelos ni AWS reales. |
+| **Orquestación acotada · API** | Coordina revisiones compatibles con propuestas guionadas contextuales y validación determinista externa. | Permiso guiado independiente, evidencia, reservas y decisiones persistentes. Resumen guiado, avance, cancelación y Vista técnica ya en la interfaz; sin modelos ni AWS reales. |
 | **Ejecución autorizada** | Exige operador, consentimiento y permiso por activo/modo; el worker revalida. | Aprobación independiente y bitácora de ejecución. |
 | **Evidencia trazable** | Normaliza campos permitidos, aplica HMAC y referencia duplicados. | Fuente, vigencia, huellas y retención sintética. |
 | **Operación local** | Permite seguir evaluaciones, solicitar cancelación y consultar el historial. | Estado del trabajo y eventos persistentes; infraestructura disponible en Vista técnica. |
@@ -188,19 +188,19 @@ SQLite se conserva en el volumen `ixtli_data`. **No uses `docker compose down -v
 
 ## Verificación reproducible
 
-Última aceptación registrada el **21 de octubre de 2026**, con inferencia simulada S8/Fase 6. La verificación de S6 y Morphicons permanece como antecedente documentado.
+Última aceptación registrada el **21 de octubre de 2026**, con revisión guiada integrada S8/Fase 7. La verificación de S6 y Morphicons permanece como antecedente documentado.
 
 | Capa | Evidencia |
 | :--- | :--- |
 | **Backend** | 469 casos aprobados en Windows y los mismos 469 en Linux; son los mismos casos en dos entornos. |
-| **Frontend** | 22 pruebas: doce de presentación y diez de renderizado SSR, incluidos los iconos. |
-| **Integración** | 18 escenarios individuales y 15 guiados con inferencia simulada verificados en Docker aislado en Fase 6, más migración v5→v6, permisos, idempotencia, cancelación, egreso y persistencia. |
+| **Frontend** | 34 pruebas: doce presentación individual, diez SSR y doce guiadas/intención; incluidos los iconos. |
+| **Integración** | 18 escenarios individuales y 15 guiados con inferencia simulada verificados en Docker aislado en Fase 7, más preservación v6, permisos, idempotencia, cancelación, egreso y persistencia. |
 | **Interfaz** | Claro/oscuro, escritorio/móvil, ventana baja, teclado, retorno de foco y movimiento reducido revisados; lenguaje aprobado por el usuario. |
 | **Compilación y datos** | TypeScript/Vite Docker aprobados; despliegue 8080 saludable y tablas de producción idénticas al respaldo previo. |
 
 Resultados ligados a fixtures y ejecuciones identificadas, sin evaluar recursos reales. Se comprobó zoom 2× emulado y reflujo; no se acredita certificación WCAG completa, zoom nativo universal ni pruebas físicas de lector de pantalla o toque. Los controles del laboratorio conservan su autorización independiente y cobertura backend; no se habilitó LAB en la instancia principal.
 
-[Inferencia simulada S8/Fase 6 →](docs/evidence/S8_fase_6_2026-10-21.md) · [Orquestador S8/Fase 5 →](docs/evidence/S8_fase_5_2026-10-21.md) · [Aceptación de Semana 7 →](docs/evidence/S7_fase_4_2026-10-21.md) · [Resultados históricos de Semana 6 →](docs/evidence/SEMANA_06_verificacion.md) · [Validación de la interfaz →](docs/ui/LENGUAJE_CLARO.md)
+[Revisión guiada S8/Fase 7 →](docs/evidence/S8_fase_7_2026-10-21.md) · [Inferencia simulada S8/Fase 6 →](docs/evidence/S8_fase_6_2026-10-21.md) · [Orquestador S8/Fase 5 →](docs/evidence/S8_fase_5_2026-10-21.md) · [Aceptación de Semana 7 →](docs/evidence/S7_fase_4_2026-10-21.md) · [Resultados históricos de Semana 6 →](docs/evidence/SEMANA_06_verificacion.md) · [Validación de la interfaz →](docs/ui/LENGUAJE_CLARO.md)
 
 <details>
 <summary><strong>Ejecutar pruebas e integración</strong></summary>
@@ -342,8 +342,8 @@ La coordinación de Codex pertenece al desarrollo del proyecto. IXTLI coordina r
 
 | Etapa | Alcance |
 | :--- | :--- |
-| **Implementado y verificado** | Seis capacidades sintéticas, permisos explícitos, ejecución persistente, resumen comprensible y Vista técnica; orquestación con inferencia simulada por API y contrato Converse probado con stubs. |
-| **Próximo incremento planificado** | [Fase 7: revisión guiada en la interfaz](docs/requirements/S8_fase_7_integracion.md). Requiere aprobación. Fase 6 ya integra simulación contextual y contrato Converse con stubs; AWS real permanece deshabilitado. |
+| **Implementado y verificado** | Seis capacidades sintéticas, permisos explícitos, ejecución persistente, resumen comprensible y Vista técnica; revisión guiada integrada, inferencia simulada y contrato Converse probado con stubs. |
+| **S8 cerrada técnicamente** | [Revisión guiada verificada](docs/evidence/S8_fase_7_2026-10-21.md): alcance sintético, permisos y referencias; comprensión aprobada. Los siguientes incrementos requieren su propia planificación. |
 | **Pendiente de implementación** | Ingesta real, proveedores externos, modelos de IA operativos, priorización completa y publicación de reportes. |
 
 Multiusuario permanece fuera del alcance actual y requeriría una decisión de arquitectura. Cada ampliación debe conservar autorización explícita, trazabilidad y distinción entre señal e incertidumbre.

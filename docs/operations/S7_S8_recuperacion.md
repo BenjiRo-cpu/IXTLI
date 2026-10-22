@@ -107,3 +107,15 @@ La migración v5→v6 se prueba primero sobre otra copia/volumen, con ocho tabla
 El conector real no se activa con una variable: `IXTLI_INFERENCE_PROVIDER` sólo admite `scripted`; cualquier otro valor falla. No cambiar red, precios o credenciales para «reparar» un fallo de reserva. Una reserva abandonada permanece cobrada en unidades simuladas; agotamiento tras una caída es un cierre seguro y no se corrige borrando filas.
 
 [Acta Fase 6](../evidence/S8_fase_6_2026-10-21.md) · [Fase 7 pendiente de aprobación](../requirements/S8_fase_7_integracion.md).
+
+## Checkpoint adicional de Fase 7
+
+Imagen previa `ixtli:s8-f7-baseline-24e994c`. Snapshot v6 consistente `/data/backups/pre-s8-f7-24e994c-20261021.sqlite3` y host ignorado `runtime/backups/pre-s8-f7-24e994c-20261021.sqlite3`, 192512 bytes, SHA-256 `f056f24cdc7e115ef53798d416a83ef9e37009dafefaa42a51607a97636507ce`; integridad correcta y cero violaciones FK. No contiene resultados ya eliminados por retención.
+
+Commits `cb80c0b` interfaz, `b45696e` parche de Vite y cierre `test: verify and document bounded S8 reviews` (resolver hash con git log). Antes de revertir, preservar cambios posteriores y revisar conflictos; revertir sólo incrementos pertinentes en orden inverso. No se ejecutó una reversión. Esta fase no cambia backend ni esquema v6 y no requiere restaurar datos o eliminar tablas.
+
+Volver a UI anterior oculta el acceso guiado, pero conserva trabajos, evidencia y decisiones existentes; no confundirlo con desactivar backend v2. Volver a imagen de Fase 5 sí requiere revisar compatibilidad de v6 y permisos, según el checkpoint anterior. Revertir Vite 7.3.7 reintroduce los avisos documentados: preferir corrección hacia delante de la UI conservando el parche.
+
+Nueve tablas productivas quedaron idénticas al respaldo. Ensayos UI y API separados, sin pruebas en producción. La intención/idempotencia del navegador sólo dura en memoria; recargar la página inicia otra sesión y no recupera consentimiento. No introducir almacenamiento de permisos como supuesto arreglo de recuperación.
+
+[Acta Fase 7](../evidence/S8_fase_7_2026-10-21.md). Sin push, restauraciones ni borrado de volúmenes. Herramientas/proxy y payloads del ensayo permanecen ignorados.

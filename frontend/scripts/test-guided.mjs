@@ -98,3 +98,11 @@ test('retry identity reuses consent and key until intent changes or is invalidat
   const changed=intents.prepare('different-scope');assert.notEqual(changed.key,first.key);assert.equal(changed.authorization,undefined);
   intents.invalidate();assert.notEqual(intents.prepare('different-scope').key,changed.key);
 });
+
+test('guided disclosures retain evidence dates without duplicating execution headings',()=>{
+  const f=guidedFixture();const html=render(FriendlyResult,{job:f.job,workflow:f.snapshot});
+  assert.equal((html.match(/Inicio de la evaluación/g)||[]).length,1);
+  assert.equal((html.match(/Explicación del resultado/g)||[]).length,4);
+  assert.equal((html.match(/Exportación del ejemplo/g)||[]).length,4);
+  assert.doesNotMatch(html,/<h2>Configuración del correo/);
+});

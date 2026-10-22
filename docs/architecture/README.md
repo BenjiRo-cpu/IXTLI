@@ -108,3 +108,13 @@ Cada propuesta reserva 2048 unidades (1536 entrada/512 salida), 4096 micro-USD f
 Cambiar el contrato guiado invalida permisos guiados v1 sin reescribirlos. La huella individual del catálogo v5 y los controles LAB se conservan. `GET /api/jobs/{id}/workflow` expone también decisiones validadas; el cliente no envía plan, prompts, presupuesto o herramientas libres.
 
 [Acta Fase 6](../evidence/S8_fase_6_2026-10-21.md) · [Integración UI propuesta para Fase 7](../requirements/S8_fase_7_integracion.md).
+
+## Integración frontend guiada — Fase 7 actual
+
+Sin modificaciones de backend, API, esquema v6 o política de red. `main.tsx` consulta el workflow de health, presenta elección individual/guiada y pide aprobación específica. `review-request.ts` mantiene intención/idempotencia en memoria para reintento guiado. Cambios de alcance/flujo/contrato invalidan consentimiento; LAB permanece individual. Una selección frontend nunca sustituye la validación del servidor.
+
+`guided.ts` comprueba coherencia de resultado/trabajo/plan/referencias, versión v1/v2, estados y expiración antes de mostrar conclusión. No verifica HMAC ni concede permisos; esas garantías permanecen en backend. `GuidedResult.tsx` muestra avance desde filas reales y disclosures de evidencia; `IndividualResult.tsx` reutiliza las seis explicaciones en modo compacto. `Results.tsx` enruta resumen/registro técnico; `JobRow.tsx` mantiene cancelación y foco. Los presupuestos se explican como simulados.
+
+El polling del detalle corresponde sólo a la evaluación seleccionada, descarta respuestas obsoletas y conserva formulario/selección/fondo. Desconexión no produce una conclusión basada en datos anteriores. API/worker siguen separando propuesta simulada y autoridad externa; no hay AWS real.
+
+S8 cerrada técnicamente en su alcance sintético después de aceptación API/worker/presentación, despliegue y comprensión del usuario. [Acta y límites](../evidence/S8_fase_7_2026-10-21.md). Vite fijado en 7.3.7 como herramienta de build; no servidor de desarrollo en producción.

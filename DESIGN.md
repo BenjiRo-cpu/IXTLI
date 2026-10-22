@@ -195,3 +195,17 @@ Las seis capacidades usan el mismo formulario y los mismos componentes. En resum
 Resultados separa inicio de evaluación, exportación del ejemplo, corte de información y fecha de cada observación. Las categorías de identidad se explican sin mostrar contraseñas; repositorios distingue clave de ejemplo, marcador inocuo en documentación y contexto insuficiente. Ninguna señal confirma compromiso, gravedad o situación actual. La Vista técnica muestra exclusivamente la proyección redactada y sus huellas, nunca contenido original.
 
 Estado BLOCKED se presenta como «No autorizada» con recuperación mediante nueva evaluación y consentimiento. Se preservan paleta, composición, scroll, tipografía, controles Radix, piedras, Morphicons y barrido SMIL descendente de siete segundos. Ver [acta S7](docs/evidence/S7_fase_4_2026-10-21.md) para comprobaciones y límites de la inspección.
+
+## Revisión guiada — S8/Fase 7
+
+El formulario permite **Cómo quieres revisar: Una comprobación / Revisión guiada**. Se conserva el selector Radix y el resto de la identidad. Guiada reúne las capacidades compatibles del catálogo para un recurso exacto; se ofrece sólo si health anuncia workflow sintético v2. Su descripción explica que las decisiones son simuladas. El consentimiento nombra el flujo guiado; cambiar flujo, alcance, escenario, modo, operador o contrato lo retira. Apariencia, navegación y apertura de menús no. LAB conserva su flujo individual y aprobación adicional.
+
+Los campos se deshabilitan durante envío. La intención guiada mantiene autorización y clave opaca sólo en memoria para reintentar tras pérdida de respuesta; una intención nueva tiene otra clave. No hay permisos persistidos en el navegador. Desconexión conserva los campos y consentimiento, pero no permite iniciar guiada sin contrato disponible.
+
+El seguimiento muestra **N de M comprobaciones terminadas**, contando filas reales, sin porcentaje artificial. Cancelar tiene estado de envío; cuando desaparece la acción, el foco vuelve a Ver resultado del mismo trabajo. La consulta cada dos segundos no remonta el fondo ni reinicia feedback ya visto.
+
+Resultados agrupa **Lo que se revisó** en disclosures nativos, con nombre de comprobación y conclusión visible. Al abrir, se reutiliza la explicación individual sin repetir recurso, título ni fecha de ejecución. Fechas de exportación, corte y observación mantienen etiquetas propias. Los grupos usan separadores y tipografía de cuerpo; sin tarjetas anidadas. Chevron SVG decorativo y foco visible; objetivos mínimos de 44px, texto ajustable en móvil.
+
+La conclusión guiada requiere resultado y referencias coherentes con todos los pasos vigentes. Ausencia, expiración, versión desconocida, error o cancelación no se convierten en una negativa favorable. El origen sintético y los límites de interpretación permanecen visibles. V1 se identifica como revisión anterior sin inferencia; v2 como simulación. Pasos, referencias originales, reservas y unidades ficticias están en Vista técnica, con advertencia de que no son cargos AWS. Volver conserva selección y foco.
+
+Ronda conjunta aprobada: «Sí, se entiende; conservarlo». Dos rondas visuales acotadas, claro/oscuro escritorio/móvil, ventana baja, reflujo 2× emulado, teclado y movimiento reducido; sin desbordamiento de documento. Contraste principal/secundario sobre superficie: oscuro 15.25/7.19, claro 14.81/6.04. Sin certificación WCAG integral ni toque/lector físico. Barrido y nodos SVG de siete segundos conservados. [Evidencias de Fase 7](docs/evidence/S8_fase_7_2026-10-21.md).
