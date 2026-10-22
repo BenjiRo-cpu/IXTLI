@@ -28,7 +28,8 @@ def complete(client):
     return ident
 
 
-def test_v7_atomic_migration_preserves_v6_and_retries(client, monkeypatch):
+@pytest.mark.parametrize('interrupt_after',[1,2,3])
+def test_v7_atomic_migration_preserves_v6_and_retries(client, monkeypatch, interrupt_after):
     ident = complete(client)
     with storage.connect() as db:
         db.execute('DROP TABLE assessments'); db.execute('DELETE FROM migrations WHERE version=7')
@@ -36,8 +37,15 @@ def test_v7_atomic_migration_preserves_v6_and_retries(client, monkeypatch):
         before = {t: [tuple(r) for r in db.execute('SELECT * FROM '+t)] for t in tables}
     original = s.migrate
     def crash(db):
-        original(db)
-        raise RuntimeError('synthetic interruption')
+        class Interrupted:
+            count = 0
+            def execute(self, *args):
+                result = db.execute(*args)
+                self.count += 1
+                if self.count == interrupt_after:
+                    raise RuntimeError('synthetic interruption')
+                return result
+        original(Interrupted())
     monkeypatch.setattr(s, 'migrate', crash)
     with pytest.raises(RuntimeError): storage.initialize()
     with storage.connect() as db:

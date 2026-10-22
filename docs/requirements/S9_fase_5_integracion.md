@@ -1,6 +1,6 @@
 # S9 Fase 5 — persistencia e integración de evaluaciones derivadas
 
-Propuesta preparada el 22/10/2026 tras [F4](../evidence/S9_fase_4_2026-10-22.md). **Pendiente de aprobación; no implementada.** [Plan S9](S9_plan_desarrollo.md), [rúbricas](S9_rubricas.md) y [recuperación](../operations/S9_recuperacion.md). No se habilitarán prioridades numéricas inexistentes para aparentar integración completa.
+Propuesta preparada el 22/10/2026 tras [F4](../evidence/S9_fase_4_2026-10-22.md). **Aprobada e implementada el 22/10/2026.** [Acta y resultados](../evidence/S9_fase_5_2026-10-22.md). La propuesta siguiente conserva sus criterios originales; F6 requiere aprobación independiente. [Plan S9](S9_plan_desarrollo.md), [rúbricas](S9_rubricas.md) y [recuperación](../operations/S9_recuperacion.md). No se habilitarán prioridades numéricas inexistentes para aparentar integración completa.
 
 ## Contrato y comportamiento
 
@@ -10,7 +10,7 @@ Sólo evidencia con recurso/operación/procedencia/HMAC/versión y retención ve
 
 No transformar los exports actuales en el mundo estadístico F2 por suposición. En este incremento `confidence_enabled=false`, `numeric_rubric_enabled=false`; registrar los perfiles preparados como metadatos, no como cálculos realizados. Ejecutar composición conservadora sin inputs C fabricados, sin S/E/P y con recomendaciones vacías. Activación de C requiere validación final y proyección de procedencia compatible documentada; la rúbrica numérica exige además su revisión/calibración. Los motores offline siguen disponibles para pruebas controladas.
 
-## Migración v7 propuesta
+## Migración v7 implementada
 
 Nueva tabla `assessments`, sin alterar filas o columnas previas:
 

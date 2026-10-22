@@ -32,3 +32,14 @@ Reservar proyecto `ixtli-s9`, puerto local 8099 y volumen independiente sólo cu
 Sembrar sólo fixtures propios en el ensayo; nunca crear pruebas de aceptación en producción. Si se usa una copia de SQLite, conservar sus restricciones y no añadir al corpus secretos, DB, runtime o identidad del operador. No relajar la política Origin del producto para automatizar UI; usar un mecanismo local de ensayo documentado si resulta necesario.
 
 Al cerrar cada ensayo: registrar resultados sanitizados, detener/eliminar sólo sus contenedores, conservar volúmenes por defecto y revisar imágenes/backups antes de su eliminación. No usar `docker system prune`, `volume prune`, `down -v` ni borrado global. Los futuros checkpoints se registrarán con hash real en sus actas y Notion, sin editar retrospectivamente esta base.
+
+
+## Checkpoint S9 Fase 5 — 22/10/2026
+
+Persistencia: commit 4255f04. Integración: commit `feat: integrate assessments with authorized review execution` identificable por git log; sin push. [Acta F5](../evidence/S9_fase_5_2026-10-22.md).
+
+Backup previo v6: /data/backups/pre-s9-f5-f34df9d-20261022.sqlite3 y copia host ignorada runtime/backups/pre-s9-f5-f34df9d-20261022.sqlite3. Ambos 192512 bytes, SHA-256 d3961572c576ca5f9da88376f9fcb6b3eaf436bb5e4767f3c8792d1faf875576, integridad ok/FK 0. Imagen anterior: ixtli:s9-f5-baseline-f34df9d, mismo ID S8/F0. Imagen nueva: ixtli:s9-f5/dev, sha256:472701878925ce7996f56fdc3c5d8177c65ac42559c188cf5b5ddcd59f9f798f.
+
+Runtime v7 verificado y datos históricos idénticos; no arrancar ciegamente imagen v6 ni restaurar el backup por defecto. Si aparecen datos nuevos, respaldarlos y comparar antes de decidir una reversión compatible con purga de derivados y consentimiento. La clave existente no se imprime ni se copia a evidencias.
+
+El ensayo se reproduce con `docker compose --project-directory . -p ixtli-s9 -f tests/compose.s9.yaml up -d`, imagen ixtli:s9-f5 y clave runtime/s9-f5-test.key estrictamente sintética (crear sólo en ensayo con al menos 32 bytes). Volumen ixtli-s9_data conservado con 33 revisiones, sin montar ixtli_data. tests/accept_s9_f5.py opera exclusivamente en 8099; sus tokens guiados permiten replay de aceptación dentro del mismo entorno. Al terminar usar down sin -v; contenedores y red retirados, datos de ensayo retenidos para F6. No usar esa clave o esa configuración para producción.

@@ -126,4 +126,6 @@ def purge(db, now=None):
     for row in expired_runs:
         db.execute('UPDATE jobs SET result=NULL WHERE id=?', (row[0],))
     db.execute('UPDATE workflow_steps SET result=NULL WHERE expires_at<=?', (now,))
+    from .assessment_store import purge as purge_assessments
+    purge_assessments(db, now)
     return len(rows)

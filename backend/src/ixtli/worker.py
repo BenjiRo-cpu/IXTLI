@@ -82,6 +82,19 @@ def process_one():
             fixture['duplicate_of'] = duplicate[0] if duplicate else None
             db.execute("INSERT OR IGNORE INTO evidence(job_id,source,observed_at,payload,expires_at,dedup_hmac,hmac_key_id) VALUES(?,?,?,?,?,?,?)",
                        (job["id"], fixture["source"], fixture["observed_at"], json.dumps(fixture),fixture['expires_at'],fixture['dedup_hmac'],fixture['hmac_key_id']))
+            from .assessment_store import persist
+            persist(db, current)
+            # Derivation is deterministic but can still cross a permission/lease deadline.
+            latest = db.execute('SELECT * FROM jobs WHERE id=?', (job['id'],)).fetchone()
+            reason = denial(latest, storage.authorization(db, job['authorization_id']))
+            if (latest['state'] != 'RUNNING' or latest['attempts'] != claim_attempt
+                    or latest['lease_until'] is None or latest['lease_until'] <= time.time() or reason):
+                db.execute('DELETE FROM assessments WHERE job_id=?', (job['id'],))
+                db.execute('DELETE FROM evidence WHERE job_id=?', (job['id'],))
+                if reason and latest['state'] == 'RUNNING' and latest['attempts'] == claim_attempt:
+                    db.execute("UPDATE jobs SET state='BLOCKED',lease_until=NULL WHERE id=?", (job['id'],))
+                    storage.event(db, job['id'], 'DENIED', reason)
+                return True
             db.execute("UPDATE jobs SET state='COMPLETED',lease_until=NULL,result=? WHERE id=?",
                        (json.dumps(fixture), job["id"]))
             storage.event(db, job["id"], "COMPLETED", "Evidencia sintética persistida")

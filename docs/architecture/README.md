@@ -142,3 +142,12 @@ Ningún módulo operativo los importa todavía. API/worker, envelope firmado, ca
 `priority.py` vincula C a proyección/perfil F3, revalida contexto y descarta componentes recibidos. Catálogo de 18 requisitos y cero rúbricas numéricas habilitadas: S/E/P siguen ausentes, con informativos/pendientes y motivos/referencias. `rank_assessment` no transforma P externa en autoridad ni da recomendaciones sin soporte. La vinculación estructural no acredita HMAC o permiso.
 
 Producto racional, orden estable/Top 3 y sensibilidad ±5% se verifican únicamente mediante ArithmeticVector/trials marcados CONSTRUCTED_ARITHMETIC_ONLY, separados de Findings/rúbricas. [Requisitos](../requirements/S9_rubricas.md), [acta F4](../evidence/S9_fase_4_2026-10-22.md) y [F5 propuesta](../requirements/S9_fase_5_integracion.md). No cambia producto/API/UI/SQLite, corpus o perfil. La integración futura no habilitará números sin evidencia/calibración correspondientes.
+
+
+## S9 Fase 5 — derivados conservadores persistidos
+
+assessment_store.py conecta contratos F1/composición F4 con evidencia verificada al finalizar, sin habilitar C/S/E/P. Tabla assessments SQLite v7 aditiva, HMAC con dominio propio sobre metadatos/payload, referencias exactas y retención mínima. Guarda con COMPLETED en la transacción del worker y revalida permiso/fencing/plazo; derivación pura fallida es neutral, SQLite falla con rollback. La huella PASSIVE incorpora descriptor/versiones/perfil preparado y flags false; LAB independiente intacto.
+
+GET /api/jobs/{id}/assessment es de lectura: valida sello/contrato, estado y consentimiento original, y referencias vigentes; no rellena históricos, purga o calcula ranking. assessment-read-v1 distingue disponibilidad del estado de ejecución, con motivos fijos. Purga elimina payload/sello sin conservar crudos; no publica claves/HMAC. Fecha snapshot/export separada de cálculo y ejecución. Fuente íntegra no implica verdad/actualidad ni independencia acreditada.
+
+[Acta F5](../evidence/S9_fase_5_2026-10-22.md) y [F6 propuesta](../requirements/S9_fase_6_presentacion.md). Imagen 8080 desplegada y nueve tablas previas intactas; cero derivados históricos/ensayos productivos. La UI no cambia hasta aprobación F6. Perfil offline y corpus congelado permanecen separados del mundo de exports; prioridades numéricas/validación final pendientes.

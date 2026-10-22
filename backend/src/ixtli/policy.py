@@ -14,9 +14,10 @@ def config_hash(mode, asset=ASSET, workflow=None):
             raise ValueError('Workflow fuera del catálogo')
         return hashlib.sha256(json.dumps({'base':config_hash(mode,asset),'workflow':contract()},sort_keys=True).encode()).hexdigest()
     if mode == MODE:
+        from .assessment_store import descriptor
         return hashlib.sha256(json.dumps({'asset':asset,'operations':[OPERATION,*OPERATIONS],
             'mode':MODE,'fixture_version':3,'catalog_version':CATALOG_VERSION,
-            'contracts':authorization_catalog()},sort_keys=True).encode()).hexdigest()
+            'contracts':authorization_catalog(), 'assessment': descriptor()},sort_keys=True).encode()).hexdigest()
     return hashlib.sha256(b'lab.example.test|LAB_VERIFY|fixture_lab|/lab/fixture.sock|v1').hexdigest()
 
 CONFIG_HASH = config_hash(MODE)

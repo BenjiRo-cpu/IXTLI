@@ -179,7 +179,7 @@ def test_previous_guided_contract_requires_new_consent_without_rewriting_rows(cl
     monkeypatch.setattr(w,'contract',original)
     response=client.post('/api/jobs',json={'authorization_id':auth['id'],'operation':w.WORKFLOW,'idempotency_key':'stale-guided-key'})
     assert response.status_code==403
-    assert policy.config_hash('PASSIVE_PROD')=='4057cceae124610dce02f4e692cbfdfd96ace45ea8911516bbb262e4bc2c8257'
+    assert policy.config_hash('PASSIVE_PROD')!='4057cceae124610dce02f4e692cbfdfd96ace45ea8911516bbb262e4bc2c8257'  # S9 descriptor requires renewed consent
     with storage.connect() as db:
         assert tuple(db.execute('SELECT * FROM authorizations WHERE id=?',(auth['id'],)).fetchone())==before
 

@@ -249,6 +249,11 @@ def process_claim(job, attempt):
         result = {'synthetic': True, 'workflow': contract.WORKFLOW, 'version': contract.VERSION,
             'asset': job['asset'], 'status': conclusion, 'current_posture': 'UNKNOWN',
             'steps': references, 'inference': inference.VERSION}
+        from .assessment_store import persist
+        persist(db, dict(db.execute('SELECT * FROM jobs WHERE id=?', (ident,)).fetchone()))
+        if not guard(db, ident, attempt, deadline):
+            db.execute('DELETE FROM assessments WHERE job_id=?', (ident,))
+            return True
         phase(db, ident, 'FINALIZE')
         db.execute("UPDATE jobs SET state='COMPLETED',lease_until=NULL,result=? WHERE id=?", (json.dumps(result), ident))
         storage.event(db, ident, 'COMPLETED', 'Revisión guiada sintética finalizada')

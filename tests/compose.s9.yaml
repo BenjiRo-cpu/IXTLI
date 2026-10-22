@@ -1,0 +1,34 @@
+# Isolated acceptance only: explicit -p ixtli-s9 --project-directory .
+name: ixtli-s9
+x-runtime: &runtime
+  image: ixtli:s9-f5
+  user: "10001:10001"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:rw,noexec,nosuid,size=64m"]
+  pids_limit: 128
+  mem_limit: 512m
+  cpus: 1.0
+  environment:
+    IXTLI_DATABASE_PATH: /data/ixtli.sqlite3
+    IXTLI_HMAC_KEY_FILE: /run/secrets/evidence_hmac
+  secrets: [evidence_hmac]
+  volumes: ["data:/data"]
+services:
+  app:
+    <<: *runtime
+    security_opt: ['no-new-privileges:true', 'seccomp=./security/seccomp-app.json']
+    ports: ["127.0.0.1:8099:8080"]
+    networks: [local]
+  worker:
+    <<: *runtime
+    command: ["python", "-m", "ixtli.worker"]
+    network_mode: none
+volumes:
+  data: {}
+networks:
+  local: {}
+secrets:
+  evidence_hmac:
+    file: ./runtime/s9-f5-test.key

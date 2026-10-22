@@ -1,6 +1,6 @@
 # S9 — confianza y prioridad técnica experimental
 
-Preparado el 22/10/2026, America/Mexico_City. Fases 0–4 autorizadas y verificadas en el alcance conservador/experimental descrito; Fases 5–7 requieren aprobación por fase. Periodo técnico original: 6–13 de noviembre; no acredita ejecución futura ni horas. Base funcional: `89afaea8693d835112e74f56ed40bd3a6cbd27af`.
+Preparado el 22/10/2026, America/Mexico_City. Fases 0–5 autorizadas y verificadas en el alcance conservador/experimental descrito; Fases 6–7 requieren aprobación por fase. Periodo técnico original: 6–13 de noviembre; no acredita ejecución futura ni horas. Base funcional: `89afaea8693d835112e74f56ed40bd3a6cbd27af`.
 
 ## Alcance y autoridad
 
@@ -73,6 +73,8 @@ Migración v7 aditiva, transaccional y comprobada sobre copia de v6. Evaluación
 Proponer `GET /api/jobs/{id}/assessment`, de lectura, y anunciar versión experimental en health. No recalcular al consultar ni modificar históricos: evaluaciones anteriores no incluyen priorización. Perfil activo en huella de aprobación para nuevas revisiones; cambiarlo requiere consentimiento renovado. Purga coordinada de derivados al vencer referencias. Detalles de migración, esquema y compatibilidad deberán estar concretados en la propuesta de F5 antes de su aprobación.
 
 Commits: `feat: persist versioned technical assessments` y `feat: integrate assessments with authorized review execution`.
+
+Salida realizada: [acta F5](../evidence/S9_fase_5_2026-10-22.md), SQLite v7 aditiva, derivados sellados, consentimiento renovado PASSIVE y GET de lectura; 791 mismos casos backend por entorno (78 nuevos), 34 frontend y 33 revisiones HTTP aisladas. Desplegada en 8080 conservando nueve tablas históricas, sin números habilitados. [F6 preparada](S9_fase_6_presentacion.md), pendiente de aprobación.
 
 ### Fase 6 — presentación y comprensión
 

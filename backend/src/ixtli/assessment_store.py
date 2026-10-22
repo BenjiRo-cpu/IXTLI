@@ -42,7 +42,7 @@ def iso(value):
 def retention():
     days = int(os.environ.get('IXTLI_SYNTHETIC_RETENTION_DAYS', '7'))
     if not 1 <= days <= 30:
-        raise ValueError('RetenciÃƒÆ’Ã‚Â³n invÃƒÆ’Ã‚Â¡lida')
+        raise ValueError('Retención inválida')
     return days * 86400
 
 
@@ -146,7 +146,7 @@ def persist(db, job, now=None):
         row.update(payload=canonical(payload), state=payload['assessment']['state'],
             expires_at=min(limit, *(seconds(r['expires_at']) for r in refs)), input_digest=digest(refs))
         row['payload_hmac'] = seal(row, material)
-    except (ValueError, TypeError, AttributeError, KeyError, OverflowError, StopIteration):
+    except Exception:
         pass  # Fixed neutral record; exception text and input never reach storage/logs.
     db.execute('INSERT INTO assessments(' + ','.join(row) + ') VALUES(' + ','.join('?' for _ in row) + ')', tuple(row.values()))
 
@@ -207,7 +207,7 @@ def read(db, ident, now=None):
                 or digest(refs) != row['input_digest']
                 or any(any(v is not None for k, v in f.components.model_dump().items()
                     if k in ('confidence','severity','exposure','technical_priority','business_criticality')) for f in value.findings)):
-            raise ValueError('EvaluaciÃƒÆ’Ã‚Â³n incompatible')
+            raise ValueError('Evaluación incompatible')
         # Validate live references against stored evidence, WITHOUT recomputing an assessment.
         verified = verified_findings(job, rows, now)
         if [f.model_dump() for f in verified] != [f.model_dump() for f in value.findings]:

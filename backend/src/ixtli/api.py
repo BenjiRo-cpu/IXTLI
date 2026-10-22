@@ -65,7 +65,8 @@ def health():
     with storage.connect() as db:
         db.execute("SELECT 1")
         h = db.execute("SELECT updated_at FROM heartbeats WHERE name='worker'").fetchone()
-    return {"status": "ok", "database": "ok", "worker": bool(h and time()-h[0]<10),
+    from .assessment_store import descriptor
+    return {"assessment": descriptor(), "status": "ok", "database": "ok", "worker": bool(h and time()-h[0]<10),
             "scope": "synthetic-only", "mode": MODE, "config_hash": CONFIG_HASH,
             "laboratory_enabled": os.environ.get('IXTLI_LAB_ENABLED') == '1',
             "evidence_policy": 'synthetic-allowlist-v1',
@@ -153,6 +154,15 @@ def workflow_detail(ident: str):
     result = details(ident)
     if result is None:
         raise HTTPException(404, 'Revisión guiada no disponible')
+    return result
+
+@app.get('/api/jobs/{ident}/assessment')
+def assessment_detail(ident: str):
+    from .assessment_store import read
+    with storage.connect() as db:
+        result = read(db, ident)
+    if result is None:
+        raise HTTPException(404, 'Evaluación no disponible')
     return result
 
 if os.path.isdir("/app/static"):

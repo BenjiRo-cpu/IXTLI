@@ -1,0 +1,54 @@
+{
+  "phase": "S9-F5",
+  "effective_date": "2026-10-22",
+  "backend": {
+    "windows": {
+      "passed": 791,
+      "warning": 1,
+      "seconds": 59.19
+    },
+    "linux": {
+      "passed": 791,
+      "warning": 1,
+      "seconds": 50.03
+    },
+    "same_cases_per_environment": true,
+    "new_cases": 78
+  },
+  "frontend_passed": 34,
+  "isolated_http": {
+    "individual": 18,
+    "guided": 15,
+    "no_consent_denied": true,
+    "guided_replay_same_job": true
+  },
+  "migration": {
+    "schema": 7,
+    "prior_versions_preserved": true,
+    "historical_tables_equal": 9,
+    "integrity": "ok",
+    "foreign_key_errors": 0
+  },
+  "live": {
+    "http": 200,
+    "healthy_services": 2,
+    "worker_network": "none",
+    "assessments": 0,
+    "test_jobs_created": 0,
+    "image": "sha256:472701878925ce7996f56fdc3c5d8177c65ac42559c188cf5b5ddcd59f9f798f"
+  },
+  "backup": {
+    "sha256": "d3961572c576ca5f9da88376f9fcb6b3eaf436bb5e4767f3c8792d1faf875576",
+    "bytes": 192512,
+    "schema": 6
+  },
+  "confidence_enabled": false,
+  "numeric_rubric_enabled": false,
+  "final_validated": false,
+  "confidence_refit": false,
+  "final_evaluation": false,
+  "real_provider_used": false,
+  "frontend_changed": false,
+  "next_phase": "F6 prepared; approval required",
+  "push": false
+}
